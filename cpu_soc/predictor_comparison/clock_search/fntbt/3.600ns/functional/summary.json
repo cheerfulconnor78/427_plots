@@ -1,0 +1,249 @@
+{
+  "predictor": "fntbt",
+  "period_ns": 3.6,
+  "passed": 40,
+  "failed": 0,
+  "results": [
+    {
+      "program": "btest1",
+      "initial_state": 0,
+      "cycles": 187,
+      "passed": true
+    },
+    {
+      "program": "btest2",
+      "initial_state": 0,
+      "cycles": 369,
+      "passed": true
+    },
+    {
+      "program": "copy",
+      "initial_state": 0,
+      "cycles": 156,
+      "passed": true
+    },
+    {
+      "program": "copy_long",
+      "initial_state": 0,
+      "cycles": 422,
+      "passed": true
+    },
+    {
+      "program": "evens",
+      "initial_state": 0,
+      "cycles": 145,
+      "passed": true
+    },
+    {
+      "program": "evens_long",
+      "initial_state": 0,
+      "cycles": 359,
+      "passed": true
+    },
+    {
+      "program": "fc_forward",
+      "initial_state": 0,
+      "cycles": 123,
+      "passed": true
+    },
+    {
+      "program": "fib",
+      "initial_state": 0,
+      "cycles": 156,
+      "passed": true
+    },
+    {
+      "program": "fib_long",
+      "initial_state": 0,
+      "cycles": 428,
+      "passed": true
+    },
+    {
+      "program": "fib_rec",
+      "initial_state": 0,
+      "cycles": 2661,
+      "passed": true
+    },
+    {
+      "program": "haha",
+      "initial_state": 0,
+      "cycles": 24,
+      "passed": true
+    },
+    {
+      "program": "halt",
+      "initial_state": 0,
+      "cycles": 5,
+      "passed": true
+    },
+    {
+      "program": "insertion",
+      "initial_state": 0,
+      "cycles": 524,
+      "passed": true
+    },
+    {
+      "program": "mult_no_lsq",
+      "initial_state": 0,
+      "cycles": 459,
+      "passed": true
+    },
+    {
+      "program": "mult_orig",
+      "initial_state": 0,
+      "cycles": 586,
+      "passed": true
+    },
+    {
+      "program": "no_hazard",
+      "initial_state": 0,
+      "cycles": 20,
+      "passed": true
+    },
+    {
+      "program": "outer_product",
+      "initial_state": 0,
+      "cycles": 531,
+      "passed": true
+    },
+    {
+      "program": "parallel",
+      "initial_state": 0,
+      "cycles": 265,
+      "passed": true
+    },
+    {
+      "program": "sampler",
+      "initial_state": 0,
+      "cycles": 37,
+      "passed": true
+    },
+    {
+      "program": "saxpy",
+      "initial_state": 0,
+      "cycles": 407,
+      "passed": true
+    },
+    {
+      "program": "btest1",
+      "initial_state": 1,
+      "cycles": 187,
+      "passed": true
+    },
+    {
+      "program": "btest2",
+      "initial_state": 1,
+      "cycles": 369,
+      "passed": true
+    },
+    {
+      "program": "copy",
+      "initial_state": 1,
+      "cycles": 156,
+      "passed": true
+    },
+    {
+      "program": "copy_long",
+      "initial_state": 1,
+      "cycles": 422,
+      "passed": true
+    },
+    {
+      "program": "evens",
+      "initial_state": 1,
+      "cycles": 145,
+      "passed": true
+    },
+    {
+      "program": "evens_long",
+      "initial_state": 1,
+      "cycles": 359,
+      "passed": true
+    },
+    {
+      "program": "fc_forward",
+      "initial_state": 1,
+      "cycles": 123,
+      "passed": true
+    },
+    {
+      "program": "fib",
+      "initial_state": 1,
+      "cycles": 156,
+      "passed": true
+    },
+    {
+      "program": "fib_long",
+      "initial_state": 1,
+      "cycles": 428,
+      "passed": true
+    },
+    {
+      "program": "fib_rec",
+      "initial_state": 1,
+      "cycles": 2661,
+      "passed": true
+    },
+    {
+      "program": "haha",
+      "initial_state": 1,
+      "cycles": 24,
+      "passed": true
+    },
+    {
+      "program": "halt",
+      "initial_state": 1,
+      "cycles": 5,
+      "passed": true
+    },
+    {
+      "program": "insertion",
+      "initial_state": 1,
+      "cycles": 524,
+      "passed": true
+    },
+    {
+      "program": "mult_no_lsq",
+      "initial_state": 1,
+      "cycles": 459,
+      "passed": true
+    },
+    {
+      "program": "mult_orig",
+      "initial_state": 1,
+      "cycles": 586,
+      "passed": true
+    },
+    {
+      "program": "no_hazard",
+      "initial_state": 1,
+      "cycles": 20,
+      "passed": true
+    },
+    {
+      "program": "outer_product",
+      "initial_state": 1,
+      "cycles": 531,
+      "passed": true
+    },
+    {
+      "program": "parallel",
+      "initial_state": 1,
+      "cycles": 265,
+      "passed": true
+    },
+    {
+      "program": "sampler",
+      "initial_state": 1,
+      "cycles": 37,
+      "passed": true
+    },
+    {
+      "program": "saxpy",
+      "initial_state": 1,
+      "cycles": 407,
+      "passed": true
+    }
+  ],
+  "timing": "Zero-delay functional gate checks at the selected clock; no SDF timing signoff"
+}

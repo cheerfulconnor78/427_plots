@@ -1,0 +1,102 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage[RPvoltages]{circuitikz}
+\usetikzlibrary{positioning,calc}
+
+\begin{document}
+\begin{circuitikz}[
+    scale=0.92, transform shape,
+    every node/.style={font=\small, text=black},
+    line width=0.8pt
+]
+\ctikzset{
+    tripoles/mos style/arrows,
+    tripoles/pmos style/emptycircle,
+    transistors/scale=0.84,
+    logic ports=ieee,
+    logic ports/scale=0.76
+}
+
+% ==================== LEFT-TOP: 4T TG XNOR (X = Y0 xnor Y1) ====================
+\begin{scope}[yshift=3.75cm]
+\draw (0.0, 2.15) node[pmos, rotate=-90] (xp1) {};
+\draw (0.0, 1.35) node[nmos, rotate=90]  (xn1) {};
+\draw (0.0,-1.35) node[pmos, rotate=-90] (xp2) {};
+\draw (0.0,-2.15) node[nmos, rotate=90]  (xn2) {};
+\draw (xp1.D) -- ++(-0.28,0) node[left] {$Y_0$};
+\draw (xn1.D) -- ++(-0.28,0) node[left] {$Y_0$};
+\draw (xp2.D) -- ++(-0.28,0) node[left] {$\overline{Y}_0$};
+\draw (xn2.D) -- ++(-0.28,0) node[left] {$\overline{Y}_0$};
+\draw (xp1.G) -- ++(0, 0.14) node[above] {$\overline{Y}_1$};
+\draw (xn1.G) -- ++(0,-0.08) node[below] {$Y_1$};
+\draw (xp2.G) -- ++(0, 0.08) node[above] {$Y_1$};
+\draw (xn2.G) -- ++(0,-0.14) node[below] {$\overline{Y}_1$};
+
+\draw (xp1.S) -- ++(0.38,0) coordinate (xt) -- (xt |- xn2.S) -- (xn2.S);
+\draw (xn1.S) -- (xt |- xn1.S) node[circ] {};
+\draw (xp2.S) -- (xt |- xp2.S) node[circ] {};
+\coordinate (x_out) at ($(xt |- xn1.S)!0.5!(xt |- xp2.S)$);
+\end{scope}
+
+% ==================== LEFT-BOTTOM: 4T TG XOR (Z = Y1 xor Y2) ====================
+\begin{scope}[yshift=-3.45cm]
+\draw (0.0, 2.15) node[pmos, rotate=-90] (zp1) {};
+\draw (0.0, 1.35) node[nmos, rotate=90]  (zn1) {};
+\draw (0.0,-1.35) node[pmos, rotate=-90] (zp2) {};
+\draw (0.0,-2.15) node[nmos, rotate=90]  (zn2) {};
+\draw (zp1.D) -- ++(-0.28,0) node[left] {$Y_1$};
+\draw (zn1.D) -- ++(-0.28,0) node[left] {$Y_1$};
+\draw (zp2.D) -- ++(-0.28,0) node[left] {$\overline{Y}_1$};
+\draw (zn2.D) -- ++(-0.28,0) node[left] {$\overline{Y}_1$};
+\draw (zp1.G) -- ++(0, 0.14) node[above] {$Y_2$};
+\draw (zn1.G) -- ++(0,-0.08) node[below] {$\overline{Y}_2$};
+\draw (zp2.G) -- ++(0, 0.08) node[above] {$\overline{Y}_2$};
+\draw (zn2.G) -- ++(0,-0.14) node[below] {$Y_2$};
+
+\draw (zp1.S) -- ++(0.38,0) coordinate (zt) -- (zt |- zn2.S) -- (zn2.S);
+\draw (zn1.S) -- (zt |- zn1.S) node[circ] {};
+\draw (zp2.S) -- (zt |- zp2.S) node[circ] {};
+\coordinate (z_out) at ($(zt |- zn1.S)!0.5!(zt |- zp2.S)$);
+\end{scope}
+
+% ==================== RIGHT: COHERENTLY WIRED OUTPUT STAGES (ONE, TWO, NEG) ====================
+% 1. Top-Right: X -> INV -> ONE
+\draw (x_out) node[circ] {} -- ++(1.30,0) coordinate (x_tap) node[circ] {} -- (7.55, 0 |- x_out) node[not port, anchor=in] (inv_one) {};
+\node[above=2pt] at ($(x_out)+(0.65,0)$) {$X$};
+\draw (inv_one.out) -- ++(0.65,0) node[right] {$\text{ONE}$};
+
+% 2. Mid-Right: 4T CMOS NAND2(X, Z) -> INV -> TWO (clean non-crossing gate routing!)
+\draw (4.45, 0.90) node[pmos] (na_p0) {};
+\draw (5.85, 0.90) node[pmos, xscale=-1] (na_p1) {};
+\draw (5.15,-1.15) node[nmos] (na_n1) {};
+\draw (5.15,-2.45) node[nmos] (na_n0) {};
+\draw (na_p0.S) -- (4.45, 1.95) node[circ] {};
+\draw (na_p1.S) -- (5.85, 1.95) node[circ] {};
+\draw (4.05, 1.95) -- (6.25, 1.95) node[midway, above=2pt] {$V_{\text{DD}}$};
+\draw (na_p0.D) -- (4.45,-0.25) -- (5.85,-0.25) -- (na_p1.D);
+\draw (5.15,-0.25) node[circ] {} -- (na_n1.D);
+\draw (na_n1.S) -- (na_n0.D);
+\draw (na_n0.S) -- (5.15,-3.35) node[ground] {};
+
+% Wire X down left side of NAND2 into na_p0.G and na_n0.G (zero crossings!)
+\draw (x_tap) |- (na_n0.G);
+\draw (x_tap |- na_p0.G) node[circ] {} -- (na_p0.G);
+
+% Wire Z into na_n1.G AND cleanly around right of NAND2 up to na_p1.G (zero transistor crossings!)
+\draw (z_out) node[circ] {} -- ++(1.90,0) coordinate (z_tap) node[circ] {};
+\node[above=2pt] at ($(z_out)+(0.90,0)$) {$Z$};
+\draw (z_tap) |- (na_n1.G);
+\draw (z_tap) -- (6.75, 0 |- z_tap) |- (na_p1.G);
+
+% Output inverter NAND2 -> TWO (aligned with ONE!)
+\draw (7.55, -0.25) node[not port, anchor=in] (inv_two) {};
+\draw (5.85, -0.25) node[circ] {} -- (inv_two.in);
+\draw (inv_two.out) -- ++(0.65,0) node[right] {$\text{TWO}$};
+
+% 3. Bottom-Right: Y2_bar -> INV -> NEG (aligned with ONE & TWO!)
+\draw (7.55, -5.05) node[not port, anchor=in] (inv_neg) {};
+\draw (inv_neg.in) -- ++(-0.75,0) node[left] {$\overline{Y}_2$};
+\draw (inv_neg.out) -- ++(0.65,0) node[right] {$\text{NEG}$};
+
+\end{circuitikz}
+\end{document}

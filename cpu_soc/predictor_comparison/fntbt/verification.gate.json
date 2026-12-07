@@ -1,0 +1,128 @@
+{
+  "mode": "gate",
+  "predictor": "fntbt",
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "program": "btest1",
+      "status": "PASS",
+      "reference_instructions": 177,
+      "cycles": 187
+    },
+    {
+      "program": "btest2",
+      "status": "PASS",
+      "reference_instructions": 351,
+      "cycles": 369
+    },
+    {
+      "program": "copy",
+      "status": "PASS",
+      "reference_instructions": 154,
+      "cycles": 156
+    },
+    {
+      "program": "copy_long",
+      "status": "PASS",
+      "reference_instructions": 420,
+      "cycles": 422
+    },
+    {
+      "program": "evens",
+      "status": "PASS",
+      "reference_instructions": 135,
+      "cycles": 145
+    },
+    {
+      "program": "evens_long",
+      "status": "PASS",
+      "reference_instructions": 349,
+      "cycles": 359
+    },
+    {
+      "program": "fc_forward",
+      "status": "PASS",
+      "reference_instructions": 117,
+      "cycles": 123
+    },
+    {
+      "program": "fib",
+      "status": "PASS",
+      "reference_instructions": 154,
+      "cycles": 156
+    },
+    {
+      "program": "fib_long",
+      "status": "PASS",
+      "reference_instructions": 426,
+      "cycles": 428
+    },
+    {
+      "program": "fib_rec",
+      "status": "PASS",
+      "reference_instructions": 2217,
+      "cycles": 2661
+    },
+    {
+      "program": "haha",
+      "status": "PASS",
+      "reference_instructions": 23,
+      "cycles": 24
+    },
+    {
+      "program": "halt",
+      "status": "PASS",
+      "reference_instructions": 4,
+      "cycles": 5
+    },
+    {
+      "program": "insertion",
+      "status": "PASS",
+      "reference_instructions": 507,
+      "cycles": 524
+    },
+    {
+      "program": "mult_no_lsq",
+      "status": "PASS",
+      "reference_instructions": 457,
+      "cycles": 459
+    },
+    {
+      "program": "mult_orig",
+      "status": "PASS",
+      "reference_instructions": 584,
+      "cycles": 586
+    },
+    {
+      "program": "no_hazard",
+      "status": "PASS",
+      "reference_instructions": 19,
+      "cycles": 20
+    },
+    {
+      "program": "outer_product",
+      "status": "PASS",
+      "reference_instructions": 514,
+      "cycles": 531
+    },
+    {
+      "program": "parallel",
+      "status": "PASS",
+      "reference_instructions": 263,
+      "cycles": 265
+    },
+    {
+      "program": "sampler",
+      "status": "PASS",
+      "reference_instructions": 29,
+      "cycles": 37
+    },
+    {
+      "program": "saxpy",
+      "status": "PASS",
+      "reference_instructions": 387,
+      "cycles": 407
+    }
+  ]
+}

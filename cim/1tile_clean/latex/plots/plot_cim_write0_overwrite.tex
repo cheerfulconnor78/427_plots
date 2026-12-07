@@ -1,0 +1,194 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cred}{HTML}{9E2A2B}
+\definecolor{cgrn}{HTML}{2D6A4F}
+\definecolor{camb}{HTML}{B5651D}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{cpurp}{HTML}{6D28D9}
+\definecolor{cgray}{HTML}{475569}
+\definecolor{cgrid}{HTML}{CBD5E1}
+\begin{document}
+\begin{tikzpicture}
+
+\begin{axis}[
+  name=tr0,
+  width=10.8cm,
+  height=1.20cm,
+  scale only axis,
+  xmin=17.6,
+  xmax=20.4,
+  xtick={17.8,18.2,18.6,19.0,19.4,19.8,20.2},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={$\mathrm{WL}\langle 0\rangle$\\[-1pt]{\normalfont\scriptsize LSB [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=17.400000000000002:20.599999999999998,
+  ymajorgrids=true,
+  xticklabels={},
+  clip mode=individual,
+  title={Zoomed Post-PEX Weight Overwrite (\texttt{Write-0}: Lane 1 $W_0\ 1{\to}0$)},
+  title style={font=\normalsize\bfseries, yshift=22pt}
+]
+  \fill[cnavy!8] (axis cs:18.45,-0.15) rectangle (axis cs:19.05,1.25);
+  \node[font=\scriptsize\bfseries, camb, anchor=south] at (axis cs:18.75,1.320) {$\mathrm{WL}\langle 0\rangle$};
+  \fill[cred!8] (axis cs:19.45,-0.15) rectangle (axis cs:20.05,1.25);
+  \node[font=\scriptsize\bfseries, camb, anchor=south] at (axis cs:19.75,1.320) {$\mathrm{WL}\langle 1\rangle$};
+  \addplot[cnavy, line width=1.3pt] table[x=t_ns, y=wl0] {data/cim_pex_wave.dat};
+\end{axis}
+
+\begin{axis}[
+  name=tr1,
+  width=10.8cm,
+  height=1.20cm,
+  scale only axis,
+  xmin=17.6,
+  xmax=20.4,
+  xtick={17.8,18.2,18.6,19.0,19.4,19.8,20.2},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={$\mathrm{WL}\langle 1\rangle$\\[-1pt]{\normalfont\scriptsize MSB [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=17.400000000000002:20.599999999999998,
+  ymajorgrids=true,
+  at={($(tr0.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xticklabels={}
+]
+  \fill[cnavy!8] (axis cs:18.45,-0.15) rectangle (axis cs:19.05,1.25);
+  \fill[cred!8] (axis cs:19.45,-0.15) rectangle (axis cs:20.05,1.25);
+  \addplot[cred, line width=1.3pt] table[x=t_ns, y=wl1] {data/cim_pex_wave.dat};
+\end{axis}
+
+\begin{axis}[
+  name=tr2,
+  width=10.8cm,
+  height=1.20cm,
+  scale only axis,
+  xmin=17.6,
+  xmax=20.4,
+  xtick={17.8,18.2,18.6,19.0,19.4,19.8,20.2},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={$\mathrm{BL}\langle 1\rangle$\\[-1pt]{\normalfont\scriptsize [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=17.400000000000002:20.599999999999998,
+  ymajorgrids=true,
+  at={($(tr1.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xticklabels={}
+]
+  \fill[cnavy!8] (axis cs:18.45,-0.15) rectangle (axis cs:19.05,1.25);
+  \fill[cred!8] (axis cs:19.45,-0.15) rectangle (axis cs:20.05,1.25);
+  \addplot[cteal, line width=1.3pt] table[x=t_ns, y=bl1] {data/cim_pex_wave.dat};
+  \node[font=\scriptsize, cteal, anchor=west] at (axis cs:19.15,0.45) {Low during $\mathrm{WL}\langle 0\rangle$ (\texttt{Write-0})};
+\end{axis}
+
+\begin{axis}[
+  name=tr3,
+  width=10.8cm,
+  height=1.20cm,
+  scale only axis,
+  xmin=17.6,
+  xmax=20.4,
+  xtick={17.8,18.2,18.6,19.0,19.4,19.8,20.2},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={$\mathrm{BLB}\langle 1\rangle$\\[-1pt]{\normalfont\scriptsize [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=17.400000000000002:20.599999999999998,
+  ymajorgrids=true,
+  at={($(tr2.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xticklabels={}
+]
+  \fill[cnavy!8] (axis cs:18.45,-0.15) rectangle (axis cs:19.05,1.25);
+  \fill[cred!8] (axis cs:19.45,-0.15) rectangle (axis cs:20.05,1.25);
+  \addplot[cpurp, line width=1.3pt] table[x=t_ns, y=blb1] {data/cim_pex_wave.dat};
+\end{axis}
+
+\begin{axis}[
+  name=tr4,
+  width=10.8cm,
+  height=1.30cm,
+  scale only axis,
+  xmin=17.6,
+  xmax=20.4,
+  xtick={17.8,18.2,18.6,19.0,19.4,19.8,20.2},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={PEX $W_0$\\[-1pt]{\normalfont\scriptsize Lane 1 [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=17.400000000000002:20.599999999999998,
+  ymajorgrids=true,
+  at={($(tr3.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xticklabels={}
+]
+  \fill[cnavy!8] (axis cs:18.45,-0.15) rectangle (axis cs:19.05,1.25);
+  \fill[cred!8] (axis cs:19.45,-0.15) rectangle (axis cs:20.05,1.25);
+  \addplot[cred, line width=1.6pt] table[x=t_ns, y=l1w0] {data/cim_pex_wave.dat};
+  \node[font=\scriptsize\bfseries, cred, anchor=west] at (axis cs:18.68,0.52) {Flips $1{\to}0$ on $\mathrm{WL}\langle 0\rangle{\uparrow}$};
+\end{axis}
+
+\begin{axis}[
+  name=tr5,
+  width=10.8cm,
+  height=1.20cm,
+  scale only axis,
+  xmin=17.6,
+  xmax=20.4,
+  xtick={17.8,18.2,18.6,19.0,19.4,19.8,20.2},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={PEX $W_0$\\[-1pt]{\normalfont\scriptsize Lane 0 [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=17.400000000000002:20.599999999999998,
+  ymajorgrids=true,
+  at={($(tr4.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xlabel={Time [ns]},
+  xlabel style={font=\small}
+]
+  \fill[cnavy!8] (axis cs:18.45,-0.15) rectangle (axis cs:19.05,1.25);
+  \fill[cred!8] (axis cs:19.45,-0.15) rectangle (axis cs:20.05,1.25);
+  \addplot[cgrn, line width=1.5pt] table[x=t_ns, y=l0w0] {data/cim_pex_wave.dat};
+  \node[font=\scriptsize, cgrn, anchor=west] at (axis cs:18.68,0.45) {Held at $1.0\,\mathrm{V}$ (zero half-select disturb)};
+\end{axis}
+
+\end{tikzpicture}
+\end{document}

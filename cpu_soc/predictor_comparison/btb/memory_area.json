@@ -1,0 +1,31 @@
+{
+  "total_cell_area_um2": 29358.217159,
+  "standard_cell_area_um2": 9753.840206,
+  "memory_macro_area_um2": 19604.377225,
+  "macros": [
+    {
+      "cell": "ROM16x1024",
+      "count": 1,
+      "area_um2": 6899.76765,
+      "width_um": 85.77,
+      "height_um": 80.445
+    },
+    {
+      "cell": "RAM16x512",
+      "count": 1,
+      "area_um2": 12704.609575,
+      "width_um": 109.565,
+      "height_um": 115.955
+    }
+  ],
+  "worst_reported_setup_slack_ns": 3.29,
+  "excludes": [
+    "placement whitespace",
+    "macro channels/halos",
+    "clock tree",
+    "IO pads",
+    "power grid",
+    "routing",
+    "voltage-interface cells"
+  ]
+}

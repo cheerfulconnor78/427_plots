@@ -1,0 +1,761 @@
+{
+  "tt": {
+    "corner": "tt",
+    "temp_C": 25,
+    "vdd_V": 1.0,
+    "functional_pass": true,
+    "vectors_passed": "13/13",
+    "worst_delay_ps": 680.7,
+    "fmax_GHz": 1.469,
+    "delays_ps": {
+      "t_0to72_b6": 530.9,
+      "t_0to72_b3": 259.9,
+      "t_72to0_b6": 363.1,
+      "t_72to0_b3": 285.1,
+      "t_66to63_b0": 315.4,
+      "t_66to63_b2": 437.5,
+      "t_66to63_b3": 553.9,
+      "t_66to63_b4": 618.6,
+      "t_66to63_b5": 652.4,
+      "t_66to63_b6": 643.2,
+      "t_0to36_b5": 680.7
+    },
+    "energy_write_all1_2cyc_pJ": 0.1008,
+    "energy_write_mixed_2cyc_pJ": 0.0187,
+    "energy_mac_avg_batch1_pJ_per_8lane_op": 0.3047,
+    "energy_mac_avg_batch2_pJ_per_8lane_op": 0.2688,
+    "energy_mac_0to72_pJ": 0.3184,
+    "energy_mac_66to63_pJ": 0.1222,
+    "energy_per_2b_MAC_fJ": 33.6,
+    "static_leakage_uW": 1.252,
+    "vectors": [
+      {
+        "name": "v0_zero",
+        "A": "0x0000",
+        "W": "0xFFFF",
+        "expected": 0,
+        "got": 0,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v1_max72",
+        "A": "0xFFFF",
+        "W": "0xFFFF",
+        "expected": 72,
+        "got": 72,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "name": "v2_fall0",
+        "A": "0x0000",
+        "W": "0xFFFF",
+        "expected": 0,
+        "got": 0,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v3_24",
+        "A": "0x5555",
+        "W": "0xFFFF",
+        "expected": 24,
+        "got": 24,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v4_48",
+        "A": "0xAAAA",
+        "W": "0xFFFF",
+        "expected": 48,
+        "got": 48,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v5_66",
+        "A": "0x7FFF",
+        "W": "0xFFFF",
+        "expected": 66,
+        "got": 66,
+        "pass": true,
+        "volts": [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "name": "v6_63",
+        "A": "0x7FBF",
+        "W": "0xFFFF",
+        "expected": 63,
+        "got": 63,
+        "pass": true,
+        "volts": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v7_zero",
+        "A": "0x0000",
+        "W": "0xFFFF",
+        "expected": 0,
+        "got": 0,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v8_w2_36",
+        "A": "0xFFFF",
+        "W": "0xE41B",
+        "expected": 36,
+        "got": 36,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v9_w2_8",
+        "A": "0x1BE4",
+        "W": "0xE41B",
+        "expected": 8,
+        "got": 8,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v10_w2_28",
+        "A": "0xE41B",
+        "W": "0xE41B",
+        "expected": 28,
+        "got": 28,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v11_w2_16",
+        "A": "0xD2B4",
+        "W": "0xE41B",
+        "expected": 16,
+        "got": 16,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v12_idle",
+        "A": "0x0000",
+        "W": "0xE41B",
+        "expected": 0,
+        "got": 0,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "ff": {
+    "corner": "ff",
+    "temp_C": 0,
+    "vdd_V": 1.1,
+    "functional_pass": true,
+    "vectors_passed": "13/13",
+    "worst_delay_ps": 439.4,
+    "fmax_GHz": 2.276,
+    "delays_ps": {
+      "t_0to72_b6": 345.9,
+      "t_0to72_b3": 173.2,
+      "t_72to0_b6": 234.3,
+      "t_72to0_b3": 187.6,
+      "t_66to63_b0": 213.1,
+      "t_66to63_b2": 286.3,
+      "t_66to63_b3": 367.2,
+      "t_66to63_b4": 406.3,
+      "t_66to63_b5": 421.3,
+      "t_66to63_b6": 407.5,
+      "t_0to36_b5": 439.4
+    },
+    "energy_write_all1_2cyc_pJ": 0.1279,
+    "energy_write_mixed_2cyc_pJ": 0.0378,
+    "energy_mac_avg_batch1_pJ_per_8lane_op": 0.4459,
+    "energy_mac_avg_batch2_pJ_per_8lane_op": 0.3837,
+    "energy_mac_0to72_pJ": 0.4787,
+    "energy_mac_66to63_pJ": 0.1806,
+    "energy_per_2b_MAC_fJ": 47.96,
+    "static_leakage_uW": 6.7177,
+    "vectors": [
+      {
+        "name": "v0_zero",
+        "A": "0x0000",
+        "W": "0xFFFF",
+        "expected": 0,
+        "got": 0,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v1_max72",
+        "A": "0xFFFF",
+        "W": "0xFFFF",
+        "expected": 72,
+        "got": 72,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          1.1,
+          0.0,
+          0.0,
+          1.1
+        ]
+      },
+      {
+        "name": "v2_fall0",
+        "A": "0x0000",
+        "W": "0xFFFF",
+        "expected": 0,
+        "got": 0,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v3_24",
+        "A": "0x5555",
+        "W": "0xFFFF",
+        "expected": 24,
+        "got": 24,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          1.1,
+          1.1,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v4_48",
+        "A": "0xAAAA",
+        "W": "0xFFFF",
+        "expected": 48,
+        "got": 48,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.1,
+          1.1,
+          0.0
+        ]
+      },
+      {
+        "name": "v5_66",
+        "A": "0x7FFF",
+        "W": "0xFFFF",
+        "expected": 66,
+        "got": 66,
+        "pass": true,
+        "volts": [
+          0.0,
+          1.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.1
+        ]
+      },
+      {
+        "name": "v6_63",
+        "A": "0x7FBF",
+        "W": "0xFFFF",
+        "expected": 63,
+        "got": 63,
+        "pass": true,
+        "volts": [
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          0.0
+        ]
+      },
+      {
+        "name": "v7_zero",
+        "A": "0x0000",
+        "W": "0xFFFF",
+        "expected": 0,
+        "got": 0,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v8_w2_36",
+        "A": "0xFFFF",
+        "W": "0xE41B",
+        "expected": 36,
+        "got": 36,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          1.1,
+          0.0,
+          0.0,
+          1.1,
+          0.0
+        ]
+      },
+      {
+        "name": "v9_w2_8",
+        "A": "0x1BE4",
+        "W": "0xE41B",
+        "expected": 8,
+        "got": 8,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          1.1,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v10_w2_28",
+        "A": "0xE41B",
+        "W": "0xE41B",
+        "expected": 28,
+        "got": 28,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          1.1,
+          1.1,
+          1.1,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v11_w2_16",
+        "A": "0xD2B4",
+        "W": "0xE41B",
+        "expected": 16,
+        "got": 16,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.1,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v12_idle",
+        "A": "0x0000",
+        "W": "0xE41B",
+        "expected": 0,
+        "got": 0,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "ss": {
+    "corner": "ss",
+    "temp_C": 125,
+    "vdd_V": 0.9,
+    "functional_pass": true,
+    "vectors_passed": "13/13",
+    "worst_delay_ps": 1162.0,
+    "fmax_GHz": 0.861,
+    "delays_ps": {
+      "t_0to72_b6": 924.9,
+      "t_0to72_b3": 439.8,
+      "t_72to0_b6": 638.3,
+      "t_72to0_b3": 486.8,
+      "t_66to63_b0": 535.3,
+      "t_66to63_b2": 752.0,
+      "t_66to63_b3": 946.0,
+      "t_66to63_b4": 1064.0,
+      "t_66to63_b5": 1136.0,
+      "t_66to63_b6": 1132.0,
+      "t_0to36_b5": 1162.0
+    },
+    "energy_write_all1_2cyc_pJ": 0.0523,
+    "energy_write_mixed_2cyc_pJ": 0.0166,
+    "energy_mac_avg_batch1_pJ_per_8lane_op": 0.2411,
+    "energy_mac_avg_batch2_pJ_per_8lane_op": 0.2138,
+    "energy_mac_0to72_pJ": 0.2489,
+    "energy_mac_66to63_pJ": 0.0987,
+    "energy_per_2b_MAC_fJ": 26.73,
+    "static_leakage_uW": 1.8297,
+    "vectors": [
+      {
+        "name": "v0_zero",
+        "A": "0x0000",
+        "W": "0xFFFF",
+        "expected": 0,
+        "got": 0,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v1_max72",
+        "A": "0xFFFF",
+        "W": "0xFFFF",
+        "expected": 72,
+        "got": 72,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.9
+        ]
+      },
+      {
+        "name": "v2_fall0",
+        "A": "0x0000",
+        "W": "0xFFFF",
+        "expected": 0,
+        "got": 0,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v3_24",
+        "A": "0x5555",
+        "W": "0xFFFF",
+        "expected": 24,
+        "got": 24,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.9,
+          0.9,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v4_48",
+        "A": "0xAAAA",
+        "W": "0xFFFF",
+        "expected": 48,
+        "got": 48,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9,
+          0.9,
+          0.0
+        ]
+      },
+      {
+        "name": "v5_66",
+        "A": "0x7FFF",
+        "W": "0xFFFF",
+        "expected": 66,
+        "got": 66,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9
+        ]
+      },
+      {
+        "name": "v6_63",
+        "A": "0x7FBF",
+        "W": "0xFFFF",
+        "expected": 63,
+        "got": 63,
+        "pass": true,
+        "volts": [
+          0.9,
+          0.9,
+          0.9,
+          0.9,
+          0.9,
+          0.9,
+          0.0
+        ]
+      },
+      {
+        "name": "v7_zero",
+        "A": "0x0000",
+        "W": "0xFFFF",
+        "expected": 0,
+        "got": 0,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v8_w2_36",
+        "A": "0xFFFF",
+        "W": "0xE41B",
+        "expected": 36,
+        "got": 36,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.9,
+          0.0
+        ]
+      },
+      {
+        "name": "v9_w2_8",
+        "A": "0x1BE4",
+        "W": "0xE41B",
+        "expected": 8,
+        "got": 8,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v10_w2_28",
+        "A": "0xE41B",
+        "W": "0xE41B",
+        "expected": 28,
+        "got": 28,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.9,
+          0.9,
+          0.9,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v11_w2_16",
+        "A": "0xD2B4",
+        "W": "0xE41B",
+        "expected": 16,
+        "got": 16,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "v12_idle",
+        "A": "0x0000",
+        "W": "0xE41B",
+        "expected": 0,
+        "got": 0,
+        "pass": true,
+        "volts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage[RPvoltages]{circuitikz}
+\usetikzlibrary{positioning,calc}
+
+\begin{document}
+\begin{circuitikz}[
+    scale=0.92, transform shape,
+    every node/.style={font=\small, text=black},
+    line width=0.8pt
+]
+\ctikzset{
+    tripoles/mos style/arrows,
+    tripoles/pmos style/emptycircle,
+    transistors/scale=0.84,
+    logic ports=ieee,
+    logic ports/scale=0.76
+}
+
+% ==================== LEFT: 4T TG XOR (P = A xor B) ====================
+\draw (0.0, 2.20) node[pmos, rotate=-90] (fx_p1) {};
+\draw (0.0, 1.40) node[nmos, rotate=90]  (fx_n1) {};
+\draw (0.0,-1.40) node[pmos, rotate=-90] (fx_p2) {};
+\draw (0.0,-2.20) node[nmos, rotate=90]  (fx_n2) {};
+\draw (fx_p1.D) -- ++(-0.30,0) node[left] {$A$};
+\draw (fx_n1.D) -- ++(-0.30,0) node[left] {$A$};
+\draw (fx_p2.D) -- ++(-0.30,0) node[left] {$\overline{A}$};
+\draw (fx_n2.D) -- ++(-0.30,0) node[left] {$\overline{A}$};
+\draw (fx_p1.G) -- ++(0, 0.14) node[above] {$B$};
+\draw (fx_n1.G) -- ++(0,-0.08) node[below] {$\overline{B}$};
+\draw (fx_p2.G) -- ++(0, 0.08) node[above] {$\overline{B}$};
+\draw (fx_n2.G) -- ++(0,-0.14) node[below] {$B$};
+
+\draw (fx_p1.S) -- ++(0.38,0) coordinate (fp_top) -- (fp_top |- fx_n2.S) -- (fx_n2.S);
+\draw (fx_n1.S) -- (fp_top |- fx_n1.S) node[circ] {};
+\draw (fx_p2.S) -- (fp_top |- fx_p2.S) node[circ] {};
+\coordinate (p_node) at ($(fp_top |- fx_n1.S)!0.5!(fp_top |- fx_p2.S)$);
+
+% ==================== RIGHT-TOP: SUM MUX (4T TG 2:1) ====================
+\begin{scope}[shift={(6.85, 2.95)}]
+\draw (0.0, 2.15) node[pmos, rotate=-90] (ms_p1) {};
+\draw (0.0, 1.35) node[nmos, rotate=90]  (ms_n1) {};
+\draw (0.0,-1.25) node[pmos, rotate=-90] (ms_p2) {};
+\draw (0.0,-2.05) node[nmos, rotate=90]  (ms_n2) {};
+\draw (ms_p1.D) -- ++(-0.28,0) node[left] {$C_{\text{in}}$};
+\draw (ms_n1.D) -- ++(-0.28,0) node[left] {$C_{\text{in}}$};
+\draw (ms_p2.D) -- ++(-0.28,0) node[left] {$\overline{C}_{\text{in}}$};
+\draw (ms_n2.D) -- ++(-0.28,0) node[left] {$\overline{C}_{\text{in}}$};
+
+\draw (ms_p1.S) -- ++(0.38,0) coordinate (st) -- (st |- ms_n2.S) -- (ms_n2.S);
+\draw (ms_n1.S) -- (st |- ms_n1.S) node[circ] {};
+\draw (ms_p2.S) -- (st |- ms_p2.S) node[circ] {};
+\draw ($(st |- ms_n1.S)!0.5!(st |- ms_p2.S)$) node[circ] {} -- ++(0.55,0) node[right] {$\text{SUM}$};
+\end{scope}
+
+% ==================== RIGHT-BOTTOM: COUT MUX (4T TG 2:1) ====================
+\begin{scope}[shift={(6.85, -2.95)}]
+\draw (0.0, 2.15) node[pmos, rotate=-90] (mc_p1) {};
+\draw (0.0, 1.35) node[nmos, rotate=90]  (mc_n1) {};
+\draw (0.0,-1.25) node[pmos, rotate=-90] (mc_p2) {};
+\draw (0.0,-2.05) node[nmos, rotate=90]  (mc_n2) {};
+\draw (mc_p1.D) -- ++(-0.28,0) node[left] {$A$};
+\draw (mc_n1.D) -- ++(-0.28,0) node[left] {$A$};
+\draw (mc_p2.D) -- ++(-0.28,0) node[left] {$C_{\text{in}}$};
+\draw (mc_n2.D) -- ++(-0.28,0) node[left] {$C_{\text{in}}$};
+
+\draw (mc_p1.S) -- ++(0.38,0) coordinate (ct) -- (ct |- mc_n2.S) -- (mc_n2.S);
+\draw (mc_n1.S) -- (ct |- mc_n1.S) node[circ] {};
+\draw (mc_p2.S) -- (ct |- mc_p2.S) node[circ] {};
+\draw ($(ct |- mc_n1.S)!0.5!(ct |- mc_p2.S)$) node[circ] {} -- ++(0.55,0) node[right] {$C_{\text{out}}$};
+\end{scope}
+
+% ==================== COMPACT DUAL-SPINE ROUTING FOR P & P_bar ====================
+% 1. P flows straight right along y=0 into ONE single vertical P spine at x = 4.65 (no giant perimeter box!)
+\coordinate (p_x)  at (4.65, 0);
+\coordinate (pb_x) at (4.05, 0);
+\draw (p_node) node[circ] {} -- (1.90, 0) coordinate (p_inv_tap) node[circ] {} -- (p_x |- 0,0) node[circ] {} -- (6.85, 0) node[circ] {};
+\node[below=3pt] at (3.20, 0) {$P$};
+\draw (6.85, 0) -- (ms_n2.G);
+\draw (6.85, 0) -- (mc_p1.G);
+% Single clean vertical P spine up to ms_p1.G and down to mc_n2.G
+\draw (p_x |- 0, 6.00) -- (p_x |- 0,-6.00);
+\draw (p_x |- 0, 6.00) -| (ms_p1.G);
+\draw (p_x |- 0,-6.00) -| (mc_n2.G);
+
+% 2. Inverter neatly above P line -> ONE compact vertical P_bar spine at x = 4.05 (y = -2.90 .. +3.00)
+\draw (p_inv_tap) |- (2.30, 1.35) node[not port, anchor=in] (inv_pb) {};
+\draw (inv_pb.out) -- (pb_x |- inv_pb.out) node[circ] {};
+\node[above=3pt] at ($(inv_pb.out)+(0.28,0)$) {$\overline{P}$};
+\draw (pb_x |- 0, 3.00) -- (pb_x |- 0,-2.90);
+\draw (pb_x |- 0, 3.00) -- (6.85, 3.00) node[circ] {};
+\draw (6.85, 3.00) -- (ms_n1.G);
+\draw (6.85, 3.00) -- (ms_p2.G);
+\draw (pb_x |- 0,-2.90) -- (6.85,-2.90) node[circ] {};
+\draw (6.85,-2.90) -- (mc_n1.G);
+\draw (6.85,-2.90) -- (mc_p2.G);
+
+\end{circuitikz}
+\end{document}

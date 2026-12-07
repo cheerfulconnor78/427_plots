@@ -1,0 +1,67 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{camb}{HTML}{B5651D}
+\definecolor{cgrn}{HTML}{2D6A4F}
+\definecolor{cred}{HTML}{9E2A2B}
+\definecolor{cslat}{HTML}{64748B}
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cgrid}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  xbar stacked,
+  bar width=22pt,
+  width=12.2cm, height=4.8cm,
+  xmin=0, xmax=1120,
+  ymin=-0.65, ymax=1.75,
+  xlabel={Time from Rising CLK [ps]},
+  title={SRAM Cycle-Time Breakdown},
+  title style={font=\normalsize\bfseries},
+  ytick={0,1},
+  yticklabels={Write Cycle, Read Cycle},
+  yticklabel style={font=\small\bfseries},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true, grid style={dotted, cgrid},
+  axis lines*=left,
+  area legend,
+  legend style={at={(0.5,-0.32)}, anchor=north, legend columns=4, /tikz/every even column/.append style={column sep=8pt}, font=\footnotesize, draw=none},
+  after end axis/.code={
+    \node[white, font=\scriptsize\bfseries] at (axis cs:211,0) {422};
+    \node[white, font=\scriptsize\bfseries] at (axis cs:478,0) {112};
+    \node[white, font=\scriptsize\bfseries] at (axis cs:635,0) {203};
+    \node[white, font=\scriptsize\bfseries] at (axis cs:813,0) {153};
+    \node[white, font=\scriptsize\bfseries] at (axis cs:198,1) {397};
+    \node[white, font=\scriptsize\bfseries] at (axis cs:448,1) {102};
+    \node[white, font=\scriptsize\bfseries] at (axis cs:575,1) {152};
+    \node[white, font=\scriptsize\bfseries] at (axis cs:750,1) {198};
+    \node[cblk,  font=\scriptsize\bfseries, right=3pt] at (axis cs:890,0) {890\,ps};
+    \node[cblk,  font=\scriptsize\bfseries, right=3pt] at (axis cs:849,1) {849\,ps};
+    \draw[cred, dashed, line width=1.1pt] (axis cs:1000,-0.65) -- (axis cs:1000,1.75);
+    \node[cred, font=\footnotesize\bfseries, anchor=west] at (axis cs:1008,1.52) {1\,GHz};
+  }
+]
+
+% Stage 1: Decode + WL (CLK -> WL): Write 422 ps, Read 397 ps
+\addplot[fill=cnavy, draw=none] coordinates {(422,0) (397,1)};
+\addlegendentry{Decode + WL}
+
+% Stage 2: Array Core (BL Develop 102 ps for Read; Cell Flip 112 ps for Write)
+\addplot[fill=cteal, draw=none] coordinates {(112,0) (102,1)};
+\addlegendentry{BL Dev.\ / Flip}
+
+% Stage 3: Sense + Latch (152 ps Read) / Write Hold (203 ps Write)
+\addplot[fill=camb, draw=none] coordinates {(203,0) (152,1)};
+\addlegendentry{Sense / Hold}
+
+% Stage 4: Precharge Recovery to 95% VDD (153 ps Write, 198 ps Read)
+\addplot[fill=cgrn, draw=none] coordinates {(153,0) (198,1)};
+\addlegendentry{Precharge (95\%)}
+
+\end{axis}
+\end{tikzpicture}
+\end{document}

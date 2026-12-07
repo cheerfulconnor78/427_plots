@@ -1,0 +1,108 @@
+{
+  "status": "ESTIMATE_REQUIRES_ANNOTATION_REVIEW",
+  "scope": "Logic and IMEM/DMEM; custom SPAD power excluded",
+  "rows": [
+    {
+      "workload": "fir4_valid",
+      "cpu": {
+        "dynamic_mw": 1.3825,
+        "leakage_mw": 0.031368499999999994,
+        "total_mw": 1.4138685000000002,
+        "elapsed_ns": 10140.0,
+        "energy_nj": 14.336626590000002
+      },
+      "accel": {
+        "dynamic_mw": 2.9707000000000003,
+        "leakage_mw": 0.1189145,
+        "total_mw": 3.0896145,
+        "elapsed_ns": 2250.0,
+        "energy_nj": 6.951632625
+      },
+      "energy_ratio_excluding_spad": 2.062339505462575,
+      "spad_break_even_total_mw": 3.2822195400000007
+    },
+    {
+      "workload": "matvec_2x3",
+      "cpu": {
+        "dynamic_mw": 1.3823,
+        "leakage_mw": 0.0313806,
+        "total_mw": 1.4136806000000002,
+        "elapsed_ns": 5190.0,
+        "energy_nj": 7.337002314000001
+      },
+      "accel": {
+        "dynamic_mw": 2.9727,
+        "leakage_mw": 0.11890019999999998,
+        "total_mw": 3.0916002,
+        "elapsed_ns": 1530.0,
+        "energy_nj": 4.730148306
+      },
+      "energy_ratio_excluding_spad": 1.5511146457486995,
+      "spad_break_even_total_mw": 1.7038261490196083
+    },
+    {
+      "workload": "kalman_state_update_q14",
+      "cpu": {
+        "dynamic_mw": 1.3308,
+        "leakage_mw": 0.0312717,
+        "total_mw": 1.3620717,
+        "elapsed_ns": 10250.0,
+        "energy_nj": 13.961234925000001
+      },
+      "accel": {
+        "dynamic_mw": 2.966,
+        "leakage_mw": 0.1188355,
+        "total_mw": 3.0848355000000005,
+        "elapsed_ns": 1440.0,
+        "energy_nj": 4.442163120000001
+      },
+      "energy_ratio_excluding_spad": 3.1428910978397386,
+      "spad_break_even_total_mw": 6.610466531249999
+    },
+    {
+      "workload": "mac_bias_q14",
+      "cpu": {
+        "dynamic_mw": 1.3285,
+        "leakage_mw": 0.031272400000000006,
+        "total_mw": 1.3597724000000002,
+        "elapsed_ns": 7260.0,
+        "energy_nj": 9.871947624
+      },
+      "accel": {
+        "dynamic_mw": 2.9671,
+        "leakage_mw": 0.11881919999999999,
+        "total_mw": 3.0859191999999998,
+        "elapsed_ns": 1120.0,
+        "energy_nj": 3.456229504
+      },
+      "energy_ratio_excluding_spad": 2.8562766484618263,
+      "spad_break_even_total_mw": 5.728319750000002
+    }
+  ],
+  "source_sha256": {
+    "build/power/cpu/fir4_valid.power.rpt": "2cca9584759cb3edccf7629820aeb1f092f392e6c122b409d8a1042e9390b653",
+    "build/power/activity/fir4_valid/cpu_c10.saif": "91ac97c78b4f1371d3dd13af3c9ecb414ccb89b0a63f491a02f23ed8079ec413",
+    "build/power/cpu/fir4_valid.annotation.rpt": "3fe88917a06d79ffd7d4f2a3b0e59ba29eb98cef47b25af9593e100a465f1e8b",
+    "build/power/accel/fir4_valid.power.rpt": "f9c72a7c2135f4b2c07e3c893b95326d494acf7f7f4d01905d6c81feac01bc9e",
+    "build/power/activity/fir4_valid/accel_c10_a6_ph1.saif": "ae53595f7402b8e5d146d44c5ca8c0a699a08bdb0cad0e86fe6169c5627c91f8",
+    "build/power/accel/fir4_valid.annotation.rpt": "443b933438855c0163d71cd3f06b19b7bf80876d2d1f0c0475dd0bcffd14b43f",
+    "build/power/cpu/matvec_2x3.power.rpt": "31d1764cd7ac4b6704dafb3021a0caaf21081b8a0a47421116990a057f484507",
+    "build/power/activity/matvec_2x3/cpu_c10.saif": "60e4d6e3787d4ef9d7db8bef405a0caf98e3ecdbdba1fc3867b40a69f0991907",
+    "build/power/cpu/matvec_2x3.annotation.rpt": "7f5fc00fa2107475a4c0831ec8f3edc9cc96dbc1562328247de198d348c5a703",
+    "build/power/accel/matvec_2x3.power.rpt": "675db2f57251978205e7b540a119c74d32037b191e9b9edba328a70364994b41",
+    "build/power/activity/matvec_2x3/accel_c10_a6_ph1.saif": "921b8662b2a40793575a1125d45754ec6f413a3eaa66636fadb991a857ba996d",
+    "build/power/accel/matvec_2x3.annotation.rpt": "b2f6f1f2a838b3ae0e120f4bf3bbe380e5f4917def2e58c2862b78f8b90a6784",
+    "build/power/cpu/kalman_state_update_q14.power.rpt": "b444d532c5a0ce4580af7d60ca6696a607563aba8db301b57a850589313c2085",
+    "build/power/activity/kalman_state_update_q14/cpu_c10.saif": "b4f62a39d3c2f6f64229fc4d50fb8f174952ad911ff985858350ca0fae363b52",
+    "build/power/cpu/kalman_state_update_q14.annotation.rpt": "7f5fc00fa2107475a4c0831ec8f3edc9cc96dbc1562328247de198d348c5a703",
+    "build/power/accel/kalman_state_update_q14.power.rpt": "ed19552df3e192dfe8c81e030cd59bfad7e6c80571092bc227f7d34acbb3abae",
+    "build/power/activity/kalman_state_update_q14/accel_c10_a6_ph1.saif": "16d14c0bb8b555545d6faf066a4de576ff3b5d34fb8dae2e906dcb8aea1ff71b",
+    "build/power/accel/kalman_state_update_q14.annotation.rpt": "590996f610ae6ccbeba659d11b5040378ea7406e7b0fab25e0a099a8f1b46c34",
+    "build/power/cpu/mac_bias_q14.power.rpt": "4ad988b7d2e00497dc23aee1da2590b088dce1229a9a8c95fdc1b6691153f173",
+    "build/power/activity/mac_bias_q14/cpu_c10.saif": "d169639bbb5d44f68b2b3af778f4131c73f3d871e2df83df4b19ac58bc53f46d",
+    "build/power/cpu/mac_bias_q14.annotation.rpt": "1e0457b4c4556fb2d8d6daea4cb921c8fce116153af01345b3ce48ce3f060fc9",
+    "build/power/accel/mac_bias_q14.power.rpt": "388b5413cf33fb5418a6e680a63cd2593e271926678e58286ac9b070c538bf0b",
+    "build/power/activity/mac_bias_q14/accel_c10_a6_ph1.saif": "d1fe299ff5b7f82fcba330514dca8e146064e60f574c3eb92098d2ecfd3803a9",
+    "build/power/accel/mac_bias_q14.annotation.rpt": "90c4b859ecc69eb423e172a2b722239482bb40ff31e1d42643f943a72ef8d192"
+  }
+}

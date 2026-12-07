@@ -1,0 +1,54 @@
+{
+  "cell": "CORDICLIB/cordic_lean_flat",
+  "die_um": [
+    173.4,
+    42.2
+  ],
+  "area_um2": 7317.48,
+  "max_metal": "M6 (M7=0)",
+  "corner": "TT_1p0V_25C",
+  "p_leak_uw": 11.769,
+  "leak_runtime_s": 15.5,
+  "spectre_1ghz_mc3": {
+    "simulator": "Cadence Spectre 24.10 (+aps +mt=8 -errpreset=moderate, true SPICE)",
+    "t_clk_ns": 1.0,
+    "freq_ghz": 1.0,
+    "en_stride": 3,
+    "vdd": 1.0,
+    "runtime_s": 689.3,
+    "p_active_mw": 1.103,
+    "e_rot_pj": 42.24,
+    "e_vec_pj": 82.33,
+    "e_sqrt_pj": 99.5,
+    "all_pass": true,
+    "tests": [
+      {
+        "name": "ROT_45_DEG",
+        "ov_v": 0.9998,
+        "x_hex": "0x0B50",
+        "yz_hex": "0x0B4E",
+        "err_x_lsb": 0,
+        "err_yz_lsb": 2,
+        "pass": true
+      },
+      {
+        "name": "VEC_1_1",
+        "ov_v": 0.9996,
+        "x_hex": "0x16A1",
+        "yz_hex": "0x0C93",
+        "err_x_lsb": 0,
+        "err_yz_lsb": 2,
+        "pass": true
+      },
+      {
+        "name": "SQRT_0_5625",
+        "ov_v": 0.9997,
+        "x_hex": "0x0BF8",
+        "yz_hex": "0x0000",
+        "err_x_lsb": 8,
+        "err_yz_lsb": 0,
+        "pass": true
+      }
+    ]
+  }
+}

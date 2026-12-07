@@ -1,0 +1,69 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage[RPvoltages]{circuitikz}
+\usetikzlibrary{positioning,calc}
+
+\begin{document}
+\begin{circuitikz}[
+    scale=0.95, transform shape,
+    every node/.style={font=\small, text=black},
+    line width=0.8pt
+]
+\ctikzset{
+    tripoles/mos style/arrows,
+    tripoles/pmos style/emptycircle,
+    transistors/scale=0.88
+}
+
+% 1. 6T AOI21: G_bar = ~(G2 | (P2 & G1))
+\draw (0.0, 4.70) node[pmos] (hc_p0) {};
+\draw (1.45, 4.70) node[pmos, xscale=-1] (hc_p1) {};
+\draw (0.725, 3.35) node[pmos] (hc_p2) {};
+\draw (hc_p0.S) -- (0.0, 5.55) node[circ] {};
+\draw (hc_p1.S) -- (1.45, 5.55) node[circ] {};
+\draw (hc_p0.D) -- (0.0, 4.02) -- (1.45, 4.02) -- (hc_p1.D);
+\draw (0.725, 4.02) node[circ] {} -- (hc_p2.S);
+\draw (hc_p0.G) -- ++(-0.22,0) node[left]  {$G_1$};
+\draw (hc_p1.G) -- ++( 0.22,0) node[right] {$P_2$};
+\draw (hc_p2.G) -- ++(-0.28,0) node[left]  {$G_2$};
+
+\draw (0.0, 1.95) node[nmos] (hc_n0) {};
+\draw (0.0, 0.80) node[nmos] (hc_n1) {};
+\draw (1.45, 1.38) node[nmos, xscale=-1] (hc_n2) {};
+\draw (hc_p2.D) -- (0.725, 2.60) node[circ] {};
+\draw (0.0, 2.60) -- (1.45, 2.60);
+\draw (0.0, 2.60) -- (hc_n0.D);
+\draw (hc_n0.S) -- (hc_n1.D);
+\draw (hc_n1.S) -- (0.0, 0.10) node[circ] {};
+\draw (1.45, 2.60) -- (hc_n2.D);
+\draw (hc_n2.S) -- (1.45, 0.10) node[circ] {};
+\draw (hc_n0.G) -- ++(-0.22,0) node[left]  {$G_1$};
+\draw (hc_n1.G) -- ++(-0.22,0) node[left]  {$P_2$};
+\draw (hc_n2.G) -- ++( 0.22,0) node[right] {$G_2$};
+\draw (1.45, 2.60) node[circ] {} -- ++(0.65,0) node[right] {$\overline{G}$};
+
+% 2. 4T NAND2: P_bar = ~(P1 & P2)
+\begin{scope}[xshift=3.85cm]
+\draw (0.0, 3.85) node[pmos] (hp_p0) {};
+\draw (1.35, 3.85) node[pmos, xscale=-1] (hp_p1) {};
+\draw (0.675, 1.95) node[nmos] (hp_n0) {};
+\draw (0.675, 0.80) node[nmos] (hp_n1) {};
+\draw (hp_p0.S) -- (0.0, 5.55) node[circ] {};
+\draw (hp_p1.S) -- (1.35, 5.55) node[circ] {};
+\draw (hp_p0.D) -- (0.0, 2.75) -- (1.35, 2.75) -- (hp_p1.D);
+\draw (0.675, 2.75) node[circ] {} -- (hp_n0.D);
+\draw (hp_n0.S) -- (hp_n1.D);
+\draw (hp_n1.S) -- (0.675, 0.10) node[circ] {};
+\draw (hp_p0.G) -- ++(-0.22,0) node[left]  {$P_1$};
+\draw (hp_p1.G) -- ++( 0.22,0) node[right] {$P_2$};
+\draw (hp_n0.G) -- ++(-0.25,0) node[left]  {$P_1$};
+\draw (hp_n1.G) -- ++(-0.25,0) node[left]  {$P_2$};
+\draw (1.35, 2.75) node[circ] {} -- ++(0.55,0) node[right] {$\overline{P}$};
+\end{scope}
+
+% Top VDD & bottom VSS rails
+\draw (-0.55, 5.55) -- (5.75, 5.55) node[midway, above=2pt] {$V_{\text{DD}}$};
+\draw (-0.55, 0.10) -- (5.75, 0.10) node[midway, below=2pt] {$V_{\text{SS}}$};
+
+\end{circuitikz}
+\end{document}

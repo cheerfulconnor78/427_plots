@@ -1,0 +1,388 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cred}{HTML}{9E2A2B}
+\definecolor{cgrn}{HTML}{2D6A4F}
+\definecolor{camb}{HTML}{B5651D}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{cpurp}{HTML}{6D28D9}
+\definecolor{cgray}{HTML}{475569}
+\definecolor{cgrid}{HTML}{CBD5E1}
+\begin{document}
+\begin{tikzpicture}
+
+\begin{axis}[
+  name=tr0,
+  width=13.4cm,
+  height=1.10cm,
+  scale only axis,
+  xmin=0.0,
+  xmax=30.0,
+  xtick={0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={$\mathrm{WL}\langle 0\rangle$\\[-1pt]{\normalfont\scriptsize LSB [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=-0.2:30.2,
+  ymajorgrids=true,
+  xticklabels={},
+  clip mode=individual,
+  title={Post-Layout Calibre xRC PEX HSPICE Waveforms of \texttt{digCIM/CIM\_clean} ($t_{\mathrm{worst}}=680.7\,\mathrm{ps}$, $F_{\max}=1.47\,\mathrm{GHz}$)},
+  title style={font=\normalsize\bfseries, yshift=22pt}
+]
+  \fill[camb!10] (axis cs:1.0,-0.15) rectangle (axis cs:3.1,1.25);
+  \fill[cred!8] (axis cs:18.0,-0.15) rectangle (axis cs:20.1,1.25);
+  \fill[camb!14, draw=camb!60, line width=0.6pt, rounded corners=1.5pt] (axis cs:0.2,1.362) rectangle (axis cs:3.8,1.838);
+  \node[font=\scriptsize\bfseries, camb, anchor=center] at (axis cs:2.00,1.600) {1.\ Load $W_1$};
+  \fill[cnavy!14, draw=cnavy!60, line width=0.6pt, rounded corners=1.5pt] (axis cs:4.2,1.362) rectangle (axis cs:17.1,1.838);
+  \node[font=\scriptsize\bfseries, cnavy, anchor=center] at (axis cs:10.65,1.600) {2.\ Compute w/ $W_1$ (all 3s)};
+  \fill[cred!14, draw=cred!60, line width=0.6pt, rounded corners=1.5pt] (axis cs:17.4,1.362) rectangle (axis cs:20.7,1.838);
+  \node[font=\scriptsize\bfseries, cred, anchor=center] at (axis cs:19.05,1.600) {3.\ Write-0};
+  \fill[cgrn!14, draw=cgrn!60, line width=0.6pt, rounded corners=1.5pt] (axis cs:21.0,1.362) rectangle (axis cs:29.8,1.838);
+  \node[font=\scriptsize\bfseries, cgrn, anchor=center] at (axis cs:25.40,1.600) {4.\ Compute w/ $W_2$ (mixed)};
+  \addplot[cnavy, line width=1.3pt] table[x=t_ns, y=wl0] {data/cim_pex_wave.dat};
+\end{axis}
+
+\begin{axis}[
+  name=tr1,
+  width=13.4cm,
+  height=1.10cm,
+  scale only axis,
+  xmin=0.0,
+  xmax=30.0,
+  xtick={0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={$\mathrm{WL}\langle 1\rangle$\\[-1pt]{\normalfont\scriptsize MSB [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=-0.2:30.2,
+  ymajorgrids=true,
+  at={($(tr0.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xticklabels={}
+]
+  \fill[camb!10] (axis cs:1.0,-0.15) rectangle (axis cs:3.1,1.25);
+  \fill[cred!8] (axis cs:18.0,-0.15) rectangle (axis cs:20.1,1.25);
+  \addplot[cred, line width=1.3pt] table[x=t_ns, y=wl1] {data/cim_pex_wave.dat};
+\end{axis}
+
+\begin{axis}[
+  name=tr2,
+  width=13.4cm,
+  height=1.10cm,
+  scale only axis,
+  xmin=0.0,
+  xmax=30.0,
+  xtick={0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={$\mathrm{BL}\langle 1\rangle$\\[-1pt]{\normalfont\scriptsize [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=-0.2:30.2,
+  ymajorgrids=true,
+  at={($(tr1.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xticklabels={}
+]
+  \fill[camb!10] (axis cs:1.0,-0.15) rectangle (axis cs:3.1,1.25);
+  \fill[cred!8] (axis cs:18.0,-0.15) rectangle (axis cs:20.1,1.25);
+  \addplot[cteal, line width=1.3pt] table[x=t_ns, y=bl1] {data/cim_pex_wave.dat};
+\end{axis}
+
+\begin{axis}[
+  name=tr3,
+  width=13.4cm,
+  height=1.10cm,
+  scale only axis,
+  xmin=0.0,
+  xmax=30.0,
+  xtick={0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={$\mathrm{BLB}\langle 1\rangle$\\[-1pt]{\normalfont\scriptsize [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=-0.2:30.2,
+  ymajorgrids=true,
+  at={($(tr2.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xticklabels={}
+]
+  \fill[camb!10] (axis cs:1.0,-0.15) rectangle (axis cs:3.1,1.25);
+  \fill[cred!8] (axis cs:18.0,-0.15) rectangle (axis cs:20.1,1.25);
+  \addplot[cpurp, line width=1.3pt] table[x=t_ns, y=blb1] {data/cim_pex_wave.dat};
+\end{axis}
+
+\begin{axis}[
+  name=tr4,
+  width=13.4cm,
+  height=1.20cm,
+  scale only axis,
+  xmin=0.0,
+  xmax=30.0,
+  xtick={0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={PEX $W_0$\\[-1pt]{\normalfont\scriptsize Lane 1 [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=-0.2:30.2,
+  ymajorgrids=true,
+  at={($(tr3.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xticklabels={}
+]
+  \fill[camb!10] (axis cs:1.0,-0.15) rectangle (axis cs:3.1,1.25);
+  \fill[cred!8] (axis cs:18.0,-0.15) rectangle (axis cs:20.1,1.25);
+  \addplot[cred, line width=1.5pt] table[x=t_ns, y=l1w0] {data/cim_pex_wave.dat};
+  \node[font=\scriptsize\bfseries, cred, anchor=west] at (axis cs:20.4,0.52) {Overwrite $1{\to}0$ held};
+\end{axis}
+
+\begin{axis}[
+  name=tr5,
+  width=13.4cm,
+  height=1.10cm,
+  scale only axis,
+  xmin=0.0,
+  xmax=30.0,
+  xtick={0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={PEX $W_0$\\[-1pt]{\normalfont\scriptsize Lane 0 [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=-0.2:30.2,
+  ymajorgrids=true,
+  at={($(tr4.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xticklabels={}
+]
+  \fill[camb!10] (axis cs:1.0,-0.15) rectangle (axis cs:3.1,1.25);
+  \fill[cred!8] (axis cs:18.0,-0.15) rectangle (axis cs:20.1,1.25);
+  \addplot[cgrn, line width=1.4pt] table[x=t_ns, y=l0w0] {data/cim_pex_wave.dat};
+  \node[font=\scriptsize, cgrn, anchor=west] at (axis cs:20.4,0.42) {Zero disturb (held $1.0\,\mathrm{V}$)};
+\end{axis}
+
+\begin{axis}[
+  name=tr6,
+  width=13.4cm,
+  height=1.15cm,
+  scale only axis,
+  xmin=0.0,
+  xmax=30.0,
+  xtick={0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30},
+  ymin=0,
+  ymax=1,
+  ytick={0.5},
+  ylabel={$A\langle 15{:}0\rangle$\\[-1pt]{\normalfont\scriptsize Input [hex]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=-0.2:30.2,
+  yticklabels={},
+  ytick style={draw=none},
+  at={($(tr5.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xticklabels={}
+]
+  \fill[camb!10] (axis cs:1.0,0) rectangle (axis cs:3.1,1);
+  \fill[cred!8] (axis cs:18.0,0) rectangle (axis cs:20.1,1);
+  \fill[cgray!6] (axis cs:0.00,0.5) -- (axis cs:0.00,0.88) -- (axis cs:4.43,0.88) -- (axis cs:4.50,0.5) -- (axis cs:4.43,0.12) -- (axis cs:0.00,0.12) -- cycle;
+  \draw[cgray!70, line width=0.95pt] (axis cs:0.00,0.5) -- (axis cs:0.00,0.88) -- (axis cs:4.43,0.88) -- (axis cs:4.50,0.5) -- (axis cs:4.43,0.12) -- (axis cs:0.00,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgray, anchor=center] at (axis cs:2.25,0.5) {\texttt{0000}};
+  \fill[cnavy!10] (axis cs:4.50,0.5) -- (axis cs:4.57,0.88) -- (axis cs:6.43,0.88) -- (axis cs:6.50,0.5) -- (axis cs:6.43,0.12) -- (axis cs:4.57,0.12) -- cycle;
+  \draw[cnavy, line width=0.95pt] (axis cs:4.50,0.5) -- (axis cs:4.57,0.88) -- (axis cs:6.43,0.88) -- (axis cs:6.50,0.5) -- (axis cs:6.43,0.12) -- (axis cs:4.57,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cnavy, anchor=center] at (axis cs:5.50,0.5) {\texttt{FFFF}};
+  \fill[cgray!6] (axis cs:6.50,0.5) -- (axis cs:6.57,0.88) -- (axis cs:8.43,0.88) -- (axis cs:8.50,0.5) -- (axis cs:8.43,0.12) -- (axis cs:6.57,0.12) -- cycle;
+  \draw[cgray!70, line width=0.95pt] (axis cs:6.50,0.5) -- (axis cs:6.57,0.88) -- (axis cs:8.43,0.88) -- (axis cs:8.50,0.5) -- (axis cs:8.43,0.12) -- (axis cs:6.57,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgray, anchor=center] at (axis cs:7.50,0.5) {\texttt{0000}};
+  \fill[cnavy!10] (axis cs:8.50,0.5) -- (axis cs:8.57,0.88) -- (axis cs:10.43,0.88) -- (axis cs:10.50,0.5) -- (axis cs:10.43,0.12) -- (axis cs:8.57,0.12) -- cycle;
+  \draw[cnavy, line width=0.95pt] (axis cs:8.50,0.5) -- (axis cs:8.57,0.88) -- (axis cs:10.43,0.88) -- (axis cs:10.50,0.5) -- (axis cs:10.43,0.12) -- (axis cs:8.57,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cnavy, anchor=center] at (axis cs:9.50,0.5) {\texttt{5555}};
+  \fill[cnavy!10] (axis cs:10.50,0.5) -- (axis cs:10.57,0.88) -- (axis cs:12.43,0.88) -- (axis cs:12.50,0.5) -- (axis cs:12.43,0.12) -- (axis cs:10.57,0.12) -- cycle;
+  \draw[cnavy, line width=0.95pt] (axis cs:10.50,0.5) -- (axis cs:10.57,0.88) -- (axis cs:12.43,0.88) -- (axis cs:12.50,0.5) -- (axis cs:12.43,0.12) -- (axis cs:10.57,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cnavy, anchor=center] at (axis cs:11.50,0.5) {\texttt{AAAA}};
+  \fill[cnavy!10] (axis cs:12.50,0.5) -- (axis cs:12.57,0.88) -- (axis cs:14.43,0.88) -- (axis cs:14.50,0.5) -- (axis cs:14.43,0.12) -- (axis cs:12.57,0.12) -- cycle;
+  \draw[cnavy, line width=0.95pt] (axis cs:12.50,0.5) -- (axis cs:12.57,0.88) -- (axis cs:14.43,0.88) -- (axis cs:14.50,0.5) -- (axis cs:14.43,0.12) -- (axis cs:12.57,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cnavy, anchor=center] at (axis cs:13.50,0.5) {\texttt{7FFF}};
+  \fill[cnavy!10] (axis cs:14.50,0.5) -- (axis cs:14.57,0.88) -- (axis cs:16.43,0.88) -- (axis cs:16.50,0.5) -- (axis cs:16.43,0.12) -- (axis cs:14.57,0.12) -- cycle;
+  \draw[cnavy, line width=0.95pt] (axis cs:14.50,0.5) -- (axis cs:14.57,0.88) -- (axis cs:16.43,0.88) -- (axis cs:16.50,0.5) -- (axis cs:16.43,0.12) -- (axis cs:14.57,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cnavy, anchor=center] at (axis cs:15.50,0.5) {\texttt{7FBF}};
+  \fill[cgray!6] (axis cs:16.50,0.5) -- (axis cs:16.57,0.88) -- (axis cs:20.93,0.88) -- (axis cs:21.00,0.5) -- (axis cs:20.93,0.12) -- (axis cs:16.57,0.12) -- cycle;
+  \draw[cgray!70, line width=0.95pt] (axis cs:16.50,0.5) -- (axis cs:16.57,0.88) -- (axis cs:20.93,0.88) -- (axis cs:21.00,0.5) -- (axis cs:20.93,0.12) -- (axis cs:16.57,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgray, anchor=center] at (axis cs:18.75,0.5) {\texttt{0000}};
+  \fill[cgrn!10] (axis cs:21.00,0.5) -- (axis cs:21.07,0.88) -- (axis cs:22.93,0.88) -- (axis cs:23.00,0.5) -- (axis cs:22.93,0.12) -- (axis cs:21.07,0.12) -- cycle;
+  \draw[cgrn, line width=0.95pt] (axis cs:21.00,0.5) -- (axis cs:21.07,0.88) -- (axis cs:22.93,0.88) -- (axis cs:23.00,0.5) -- (axis cs:22.93,0.12) -- (axis cs:21.07,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgrn, anchor=center] at (axis cs:22.00,0.5) {\texttt{FFFF}};
+  \fill[cgrn!10] (axis cs:23.00,0.5) -- (axis cs:23.07,0.88) -- (axis cs:24.93,0.88) -- (axis cs:25.00,0.5) -- (axis cs:24.93,0.12) -- (axis cs:23.07,0.12) -- cycle;
+  \draw[cgrn, line width=0.95pt] (axis cs:23.00,0.5) -- (axis cs:23.07,0.88) -- (axis cs:24.93,0.88) -- (axis cs:25.00,0.5) -- (axis cs:24.93,0.12) -- (axis cs:23.07,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgrn, anchor=center] at (axis cs:24.00,0.5) {\texttt{1BE4}};
+  \fill[cgrn!10] (axis cs:25.00,0.5) -- (axis cs:25.07,0.88) -- (axis cs:26.93,0.88) -- (axis cs:27.00,0.5) -- (axis cs:26.93,0.12) -- (axis cs:25.07,0.12) -- cycle;
+  \draw[cgrn, line width=0.95pt] (axis cs:25.00,0.5) -- (axis cs:25.07,0.88) -- (axis cs:26.93,0.88) -- (axis cs:27.00,0.5) -- (axis cs:26.93,0.12) -- (axis cs:25.07,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgrn, anchor=center] at (axis cs:26.00,0.5) {\texttt{E41B}};
+  \fill[cgrn!10] (axis cs:27.00,0.5) -- (axis cs:27.07,0.88) -- (axis cs:28.93,0.88) -- (axis cs:29.00,0.5) -- (axis cs:28.93,0.12) -- (axis cs:27.07,0.12) -- cycle;
+  \draw[cgrn, line width=0.95pt] (axis cs:27.00,0.5) -- (axis cs:27.07,0.88) -- (axis cs:28.93,0.88) -- (axis cs:29.00,0.5) -- (axis cs:28.93,0.12) -- (axis cs:27.07,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgrn, anchor=center] at (axis cs:28.00,0.5) {\texttt{D2B4}};
+  \fill[cgrn!10] (axis cs:29.00,0.5) -- (axis cs:29.07,0.88) -- (axis cs:30.00,0.88) -- (axis cs:30.00,0.5) -- (axis cs:30.00,0.12) -- (axis cs:29.07,0.12) -- cycle;
+  \draw[cgrn, line width=0.95pt] (axis cs:29.00,0.5) -- (axis cs:29.07,0.88) -- (axis cs:30.00,0.88) -- (axis cs:30.00,0.5) -- (axis cs:30.00,0.12) -- (axis cs:29.07,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgrn, anchor=center] at (axis cs:29.50,0.5) {\texttt{0}};
+\end{axis}
+
+\begin{axis}[
+  name=tr7,
+  width=13.4cm,
+  height=1.15cm,
+  scale only axis,
+  xmin=0.0,
+  xmax=30.0,
+  xtick={0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30},
+  ymin=-0.15,
+  ymax=1.25,
+  ytick={0,1},
+  ylabel={$\mathrm{OUT}\langle 6\rangle$\\[-1pt]{\normalfont\scriptsize MSB [V]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=-0.2:30.2,
+  ymajorgrids=true,
+  at={($(tr6.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xticklabels={}
+]
+  \fill[camb!10] (axis cs:1.0,-0.15) rectangle (axis cs:3.1,1.25);
+  \fill[cred!8] (axis cs:18.0,-0.15) rectangle (axis cs:20.1,1.25);
+  \addplot[cnavy, line width=1.3pt] table[x=t_ns, y=o6] {data/cim_pex_wave.dat};
+  \node[font=\scriptsize, cnavy, anchor=west] at (axis cs:20.4,0.52) {Full rail-to-rail ($0/1\,\mathrm{V}$)};
+\end{axis}
+
+\begin{axis}[
+  name=tr8,
+  width=13.4cm,
+  height=1.30cm,
+  scale only axis,
+  xmin=0.0,
+  xmax=30.0,
+  xtick={0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30},
+  ymin=0,
+  ymax=1,
+  ytick={0.5},
+  ylabel={$\mathrm{OUT}\langle 6{:}0\rangle$\\[-1pt]{\normalfont\scriptsize MAC [dec]}},
+  ylabel style={rotate=-90, anchor=east, align=right, font=\footnotesize\bfseries, xshift=-4pt},
+  yticklabel style={font=\scriptsize},
+  xticklabel style={font=\footnotesize},
+  xmajorgrids=true,
+  grid style={dotted, cgrid},
+  restrict x to domain=-0.2:30.2,
+  yticklabels={},
+  ytick style={draw=none},
+  at={($(tr7.south west)-(0,0.20cm)$)},
+  anchor=north west,
+  xlabel={Time [ns]},
+  xlabel style={font=\small}
+]
+  \fill[camb!10] (axis cs:1.0,0) rectangle (axis cs:3.1,1);
+  \fill[cred!8] (axis cs:18.0,0) rectangle (axis cs:20.1,1);
+  \fill[cgray!6] (axis cs:0.00,0.5) -- (axis cs:0.00,0.88) -- (axis cs:4.42,0.88) -- (axis cs:4.50,0.5) -- (axis cs:4.42,0.12) -- (axis cs:0.00,0.12) -- cycle;
+  \draw[cgray!70, line width=0.95pt] (axis cs:0.00,0.5) -- (axis cs:0.00,0.88) -- (axis cs:4.42,0.88) -- (axis cs:4.50,0.5) -- (axis cs:4.42,0.12) -- (axis cs:0.00,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgray, anchor=center] at (axis cs:2.25,0.5) {0};
+  \fill[cgray!22] (axis cs:4.50,0.5) -- (axis cs:4.56,0.88) -- (axis cs:5.10,0.88) -- (axis cs:5.16,0.5) -- (axis cs:5.10,0.12) -- (axis cs:4.56,0.12) -- cycle;
+  \draw[cgray!70, line width=0.7pt] (axis cs:4.50,0.5) -- (axis cs:4.56,0.88) -- (axis cs:5.10,0.88) -- (axis cs:5.16,0.5) -- (axis cs:5.10,0.12) -- (axis cs:4.56,0.12) -- cycle;
+  \fill[cnavy!12] (axis cs:5.16,0.5) -- (axis cs:5.24,0.88) -- (axis cs:6.42,0.88) -- (axis cs:6.50,0.5) -- (axis cs:6.42,0.12) -- (axis cs:5.24,0.12) -- cycle;
+  \draw[cnavy, line width=0.95pt] (axis cs:5.16,0.5) -- (axis cs:5.24,0.88) -- (axis cs:6.42,0.88) -- (axis cs:6.50,0.5) -- (axis cs:6.42,0.12) -- (axis cs:5.24,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cnavy, anchor=center] at (axis cs:5.83,0.5) {72};
+  \fill[cgray!22] (axis cs:6.50,0.5) -- (axis cs:6.56,0.88) -- (axis cs:6.82,0.88) -- (axis cs:6.88,0.5) -- (axis cs:6.82,0.12) -- (axis cs:6.56,0.12) -- cycle;
+  \draw[cgray!70, line width=0.7pt] (axis cs:6.50,0.5) -- (axis cs:6.56,0.88) -- (axis cs:6.82,0.88) -- (axis cs:6.88,0.5) -- (axis cs:6.82,0.12) -- (axis cs:6.56,0.12) -- cycle;
+  \fill[cgray!6] (axis cs:6.88,0.5) -- (axis cs:6.96,0.88) -- (axis cs:8.42,0.88) -- (axis cs:8.50,0.5) -- (axis cs:8.42,0.12) -- (axis cs:6.96,0.12) -- cycle;
+  \draw[cgray!70, line width=0.95pt] (axis cs:6.88,0.5) -- (axis cs:6.96,0.88) -- (axis cs:8.42,0.88) -- (axis cs:8.50,0.5) -- (axis cs:8.42,0.12) -- (axis cs:6.96,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgray, anchor=center] at (axis cs:7.69,0.5) {0};
+  \fill[cgray!22] (axis cs:8.50,0.5) -- (axis cs:8.56,0.88) -- (axis cs:9.02,0.88) -- (axis cs:9.08,0.5) -- (axis cs:9.02,0.12) -- (axis cs:8.56,0.12) -- cycle;
+  \draw[cgray!70, line width=0.7pt] (axis cs:8.50,0.5) -- (axis cs:8.56,0.88) -- (axis cs:9.02,0.88) -- (axis cs:9.08,0.5) -- (axis cs:9.02,0.12) -- (axis cs:8.56,0.12) -- cycle;
+  \fill[cnavy!12] (axis cs:9.08,0.5) -- (axis cs:9.16,0.88) -- (axis cs:10.42,0.88) -- (axis cs:10.50,0.5) -- (axis cs:10.42,0.12) -- (axis cs:9.16,0.12) -- cycle;
+  \draw[cnavy, line width=0.95pt] (axis cs:9.08,0.5) -- (axis cs:9.16,0.88) -- (axis cs:10.42,0.88) -- (axis cs:10.50,0.5) -- (axis cs:10.42,0.12) -- (axis cs:9.16,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cnavy, anchor=center] at (axis cs:9.79,0.5) {24};
+  \fill[cgray!22] (axis cs:10.50,0.5) -- (axis cs:10.56,0.88) -- (axis cs:10.98,0.88) -- (axis cs:11.04,0.5) -- (axis cs:10.98,0.12) -- (axis cs:10.56,0.12) -- cycle;
+  \draw[cgray!70, line width=0.7pt] (axis cs:10.50,0.5) -- (axis cs:10.56,0.88) -- (axis cs:10.98,0.88) -- (axis cs:11.04,0.5) -- (axis cs:10.98,0.12) -- (axis cs:10.56,0.12) -- cycle;
+  \fill[cnavy!12] (axis cs:11.04,0.5) -- (axis cs:11.12,0.88) -- (axis cs:12.42,0.88) -- (axis cs:12.50,0.5) -- (axis cs:12.42,0.12) -- (axis cs:11.12,0.12) -- cycle;
+  \draw[cnavy, line width=0.95pt] (axis cs:11.04,0.5) -- (axis cs:11.12,0.88) -- (axis cs:12.42,0.88) -- (axis cs:12.50,0.5) -- (axis cs:12.42,0.12) -- (axis cs:11.12,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cnavy, anchor=center] at (axis cs:11.77,0.5) {48};
+  \fill[cgray!22] (axis cs:12.50,0.5) -- (axis cs:12.56,0.88) -- (axis cs:13.06,0.88) -- (axis cs:13.12,0.5) -- (axis cs:13.06,0.12) -- (axis cs:12.56,0.12) -- cycle;
+  \draw[cgray!70, line width=0.7pt] (axis cs:12.50,0.5) -- (axis cs:12.56,0.88) -- (axis cs:13.06,0.88) -- (axis cs:13.12,0.5) -- (axis cs:13.06,0.12) -- (axis cs:12.56,0.12) -- cycle;
+  \fill[cnavy!12] (axis cs:13.12,0.5) -- (axis cs:13.20,0.88) -- (axis cs:14.42,0.88) -- (axis cs:14.50,0.5) -- (axis cs:14.42,0.12) -- (axis cs:13.20,0.12) -- cycle;
+  \draw[cnavy, line width=0.95pt] (axis cs:13.12,0.5) -- (axis cs:13.20,0.88) -- (axis cs:14.42,0.88) -- (axis cs:14.50,0.5) -- (axis cs:14.42,0.12) -- (axis cs:13.20,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cnavy, anchor=center] at (axis cs:13.81,0.5) {66};
+  \fill[cgray!22] (axis cs:14.50,0.5) -- (axis cs:14.56,0.88) -- (axis cs:15.14,0.88) -- (axis cs:15.20,0.5) -- (axis cs:15.14,0.12) -- (axis cs:14.56,0.12) -- cycle;
+  \draw[cgray!70, line width=0.7pt] (axis cs:14.50,0.5) -- (axis cs:14.56,0.88) -- (axis cs:15.14,0.88) -- (axis cs:15.20,0.5) -- (axis cs:15.14,0.12) -- (axis cs:14.56,0.12) -- cycle;
+  \fill[cnavy!12] (axis cs:15.20,0.5) -- (axis cs:15.28,0.88) -- (axis cs:16.42,0.88) -- (axis cs:16.50,0.5) -- (axis cs:16.42,0.12) -- (axis cs:15.28,0.12) -- cycle;
+  \draw[cnavy, line width=0.95pt] (axis cs:15.20,0.5) -- (axis cs:15.28,0.88) -- (axis cs:16.42,0.88) -- (axis cs:16.50,0.5) -- (axis cs:16.42,0.12) -- (axis cs:15.28,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cnavy, anchor=center] at (axis cs:15.85,0.5) {63};
+  \fill[cgray!22] (axis cs:16.50,0.5) -- (axis cs:16.56,0.88) -- (axis cs:16.98,0.88) -- (axis cs:17.04,0.5) -- (axis cs:16.98,0.12) -- (axis cs:16.56,0.12) -- cycle;
+  \draw[cgray!70, line width=0.7pt] (axis cs:16.50,0.5) -- (axis cs:16.56,0.88) -- (axis cs:16.98,0.88) -- (axis cs:17.04,0.5) -- (axis cs:16.98,0.12) -- (axis cs:16.56,0.12) -- cycle;
+  \fill[cgray!6] (axis cs:17.04,0.5) -- (axis cs:17.12,0.88) -- (axis cs:20.92,0.88) -- (axis cs:21.00,0.5) -- (axis cs:20.92,0.12) -- (axis cs:17.12,0.12) -- cycle;
+  \draw[cgray!70, line width=0.95pt] (axis cs:17.04,0.5) -- (axis cs:17.12,0.88) -- (axis cs:20.92,0.88) -- (axis cs:21.00,0.5) -- (axis cs:20.92,0.12) -- (axis cs:17.12,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgray, anchor=center] at (axis cs:19.02,0.5) {0};
+  \fill[cgray!22] (axis cs:21.00,0.5) -- (axis cs:21.06,0.88) -- (axis cs:21.66,0.88) -- (axis cs:21.72,0.5) -- (axis cs:21.66,0.12) -- (axis cs:21.06,0.12) -- cycle;
+  \draw[cgray!70, line width=0.7pt] (axis cs:21.00,0.5) -- (axis cs:21.06,0.88) -- (axis cs:21.66,0.88) -- (axis cs:21.72,0.5) -- (axis cs:21.66,0.12) -- (axis cs:21.06,0.12) -- cycle;
+  \fill[cgrn!12] (axis cs:21.72,0.5) -- (axis cs:21.80,0.88) -- (axis cs:22.92,0.88) -- (axis cs:23.00,0.5) -- (axis cs:22.92,0.12) -- (axis cs:21.80,0.12) -- cycle;
+  \draw[cgrn, line width=0.95pt] (axis cs:21.72,0.5) -- (axis cs:21.80,0.88) -- (axis cs:22.92,0.88) -- (axis cs:23.00,0.5) -- (axis cs:22.92,0.12) -- (axis cs:21.80,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgrn, anchor=center] at (axis cs:22.36,0.5) {36};
+  \fill[cgray!22] (axis cs:23.00,0.5) -- (axis cs:23.06,0.88) -- (axis cs:23.58,0.88) -- (axis cs:23.64,0.5) -- (axis cs:23.58,0.12) -- (axis cs:23.06,0.12) -- cycle;
+  \draw[cgray!70, line width=0.7pt] (axis cs:23.00,0.5) -- (axis cs:23.06,0.88) -- (axis cs:23.58,0.88) -- (axis cs:23.64,0.5) -- (axis cs:23.58,0.12) -- (axis cs:23.06,0.12) -- cycle;
+  \fill[cgrn!12] (axis cs:23.64,0.5) -- (axis cs:23.72,0.88) -- (axis cs:24.92,0.88) -- (axis cs:25.00,0.5) -- (axis cs:24.92,0.12) -- (axis cs:23.72,0.12) -- cycle;
+  \draw[cgrn, line width=0.95pt] (axis cs:23.64,0.5) -- (axis cs:23.72,0.88) -- (axis cs:24.92,0.88) -- (axis cs:25.00,0.5) -- (axis cs:24.92,0.12) -- (axis cs:23.72,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgrn, anchor=center] at (axis cs:24.32,0.5) {8};
+  \fill[cgray!22] (axis cs:25.00,0.5) -- (axis cs:25.06,0.88) -- (axis cs:25.58,0.88) -- (axis cs:25.64,0.5) -- (axis cs:25.58,0.12) -- (axis cs:25.06,0.12) -- cycle;
+  \draw[cgray!70, line width=0.7pt] (axis cs:25.00,0.5) -- (axis cs:25.06,0.88) -- (axis cs:25.58,0.88) -- (axis cs:25.64,0.5) -- (axis cs:25.58,0.12) -- (axis cs:25.06,0.12) -- cycle;
+  \fill[cgrn!12] (axis cs:25.64,0.5) -- (axis cs:25.72,0.88) -- (axis cs:26.92,0.88) -- (axis cs:27.00,0.5) -- (axis cs:26.92,0.12) -- (axis cs:25.72,0.12) -- cycle;
+  \draw[cgrn, line width=0.95pt] (axis cs:25.64,0.5) -- (axis cs:25.72,0.88) -- (axis cs:26.92,0.88) -- (axis cs:27.00,0.5) -- (axis cs:26.92,0.12) -- (axis cs:25.72,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgrn, anchor=center] at (axis cs:26.32,0.5) {28};
+  \fill[cgray!22] (axis cs:27.00,0.5) -- (axis cs:27.06,0.88) -- (axis cs:27.54,0.88) -- (axis cs:27.60,0.5) -- (axis cs:27.54,0.12) -- (axis cs:27.06,0.12) -- cycle;
+  \draw[cgray!70, line width=0.7pt] (axis cs:27.00,0.5) -- (axis cs:27.06,0.88) -- (axis cs:27.54,0.88) -- (axis cs:27.60,0.5) -- (axis cs:27.54,0.12) -- (axis cs:27.06,0.12) -- cycle;
+  \fill[cgrn!12] (axis cs:27.60,0.5) -- (axis cs:27.68,0.88) -- (axis cs:28.92,0.88) -- (axis cs:29.00,0.5) -- (axis cs:28.92,0.12) -- (axis cs:27.68,0.12) -- cycle;
+  \draw[cgrn, line width=0.95pt] (axis cs:27.60,0.5) -- (axis cs:27.68,0.88) -- (axis cs:28.92,0.88) -- (axis cs:29.00,0.5) -- (axis cs:28.92,0.12) -- (axis cs:27.68,0.12) -- cycle;
+  \node[font=\scriptsize\bfseries, cgrn, anchor=center] at (axis cs:28.30,0.5) {16};
+  \fill[cgray!22] (axis cs:29.00,0.5) -- (axis cs:29.06,0.88) -- (axis cs:29.46,0.88) -- (axis cs:29.52,0.5) -- (axis cs:29.46,0.12) -- (axis cs:29.06,0.12) -- cycle;
+  \draw[cgray!70, line width=0.7pt] (axis cs:29.00,0.5) -- (axis cs:29.06,0.88) -- (axis cs:29.46,0.88) -- (axis cs:29.52,0.5) -- (axis cs:29.46,0.12) -- (axis cs:29.06,0.12) -- cycle;
+  \fill[cgray!6] (axis cs:29.52,0.5) -- (axis cs:29.60,0.88) -- (axis cs:30.00,0.88) -- (axis cs:30.00,0.5) -- (axis cs:30.00,0.12) -- (axis cs:29.60,0.12) -- cycle;
+  \draw[cgray!70, line width=0.95pt] (axis cs:29.52,0.5) -- (axis cs:29.60,0.88) -- (axis cs:30.00,0.88) -- (axis cs:30.00,0.5) -- (axis cs:30.00,0.12) -- (axis cs:29.60,0.12) -- cycle;
+  \node[font=\tiny\bfseries, cgray, anchor=center] at (axis cs:29.76,0.5) {0};
+\end{axis}
+
+\node[anchor=north, align=left, font=\scriptsize, fill=cgray!5, draw=cgrid, rounded corners=2pt, inner sep=4pt] at ($(tr8.south)-(0,1.05cm)$) {\textbf{\textcolor{cnavy}{Phase 2 ($W_1=\texttt{0xFFFF}=[3,3,3,3,3,3,3,3]$):}} \texttt{FFFF}$\to 8{\times}(3{\cdot}3)=\mathbf{72}$;\; \texttt{5555}$\to 8{\times}(3{\cdot}1)=\mathbf{24}$;\; \texttt{AAAA}$\to 8{\times}(3{\cdot}2)=\mathbf{48}$;\; \texttt{7FFF}$\to 3{\cdot}(7{\cdot}3{+}1)=\mathbf{66}$;\; \texttt{7FBF}$\to 3{\cdot}(6{\cdot}3{+}2{+}1)=\mathbf{63}$\\[2pt]\textbf{\textcolor{cgrn}{Phase 4 ($W_2=\texttt{0xE41B}=[3,2,1,0,0,1,2,3]$):}} \texttt{FFFF}$\to 3{\cdot}(3{+}2{+}1{+}0{+}0{+}1{+}2{+}3)=\mathbf{36}$;\; \texttt{1BE4}$\to 0{+}2{+}2{+}0{+}0{+}2{+}2{+}0=\mathbf{8}$;\; \texttt{E41B}$\to 9{+}4{+}1{+}0{+}0{+}1{+}4{+}9=\mathbf{28}$;\; \texttt{D2B4}$\to 0{+}2{+}3{+}0{+}0{+}0{+}2{+}9=\mathbf{16}$};
+
+\end{tikzpicture}
+\end{document}

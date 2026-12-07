@@ -1,0 +1,45 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cred}{HTML}{9E2A2B}
+\definecolor{cgrn}{HTML}{2D6A4F}
+\definecolor{camb}{HTML}{B5651D}
+\definecolor{cpurp}{HTML}{5A3D7A}
+\definecolor{cslat}{HTML}{4A5568}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{cgrid}{HTML}{CBD5E1}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=3pt, bar width=20pt, area legend,
+  ymode=log,
+  width=9.2cm, height=5.8cm,
+  ymin=3, ymax=6500,
+  enlarge x limits=0.28,
+  ylabel={Leakage Power [$\mu$W]},
+  title={Standby vs.\ Sleep Leakage Power (2\,kb Bank)},
+  title style={font=\normalsize\bfseries},
+  xtick={0,1,2},
+  xticklabels={{TT\\(25$^\circ$C, 1.0\,V)},{TT\\(85$^\circ$C, 1.0\,V)},{FF\\(125$^\circ$C, 1.1\,V)}},
+  xticklabel style={align=center, font=\footnotesize},
+  yticklabel style={font=\footnotesize},
+  ymajorgrids=true, yminorgrids=true, grid style={dotted, cgrid},
+  axis lines*=left,
+  legend style={at={(0.03,0.97)}, anchor=north west, font=\footnotesize, draw=cgrid, fill=white},
+]
+\addplot[fill=cred,  draw=none] coordinates {(0,23.3) (1,95.1) (2,1647.2)}; \addlegendentry{Standby (\texttt{sleep=0})}
+\addplot[fill=cteal, draw=none] coordinates {(0,8.7) (1,27.9) (2,391.7)}; \addlegendentry{Sleep (\texttt{sleep=1})}
+\node[above=1pt, font=\scriptsize\bfseries, cred] at (axis cs:-0.14,23.29) {23.3};
+\node[above=1pt, font=\scriptsize\bfseries, cteal, align=center] at (axis cs:0.14,8.71) {8.7\\(2.7$\times$)};
+\node[above=1pt, font=\scriptsize\bfseries, cred] at (axis cs:0.86,95.15) {95.1};
+\node[above=1pt, font=\scriptsize\bfseries, cteal, align=center] at (axis cs:1.14,27.89) {27.9\\(3.4$\times$)};
+\node[above=1pt, font=\scriptsize\bfseries, cred] at (axis cs:1.86,1647.24) {1647.2};
+\node[above=1pt, font=\scriptsize\bfseries, cteal, align=center] at (axis cs:2.14,391.65) {391.7\\(4.2$\times$)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

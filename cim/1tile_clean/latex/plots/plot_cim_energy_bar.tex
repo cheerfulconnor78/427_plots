@@ -1,0 +1,36 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cred}{HTML}{9E2A2B}
+\definecolor{cgrn}{HTML}{2D6A4F}
+\definecolor{camb}{HTML}{B5651D}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{cgray}{HTML}{64748B}
+\definecolor{cgrid}{HTML}{CBD5E1}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.0cm, height=5.4cm,
+  ybar, bar width=22pt,
+  ymin=0, ymax=380, ytick={0,100,200,300},
+  ylabel={Energy per Operation [fJ]},
+  symbolic x coords={Wr2C,MACAvg,MACMax,PerMAC},
+  xtick=data,
+  xticklabels={{2-Cycle\\SRAM Write}, {8-Lane\\Avg Compute}, {8-Lane\\Worst ($0{\to}72$)}, {Per 2b$\times$2b\\MAC}},
+  xticklabel style={align=center, font=\footnotesize},
+  yticklabel style={font=\footnotesize}, label style={font=\small},
+  enlarge x limits=0.20,
+  title={Post-PEX Energy Breakdown (Leakage $= 1.25\,\mu\mathrm{W}$, $59.5\,\mathrm{TOPS/W}$)},
+  title style={font=\small\bfseries},
+  grid=major, grid style={dotted, cgrid},
+  nodes near coords,
+  every node near coord/.append style={font=\footnotesize\bfseries, cblk, yshift=2pt},
+]
+  \addplot[fill=cteal!80, draw=cteal, line width=0.8pt]
+    coordinates {(Wr2C,18.7) (MACAvg,268.8) (MACMax,318.4) (PerMAC,33.6)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

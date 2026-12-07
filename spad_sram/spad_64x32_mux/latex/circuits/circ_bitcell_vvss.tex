@@ -1,0 +1,89 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage[RPvoltages]{circuitikz}
+\usetikzlibrary{positioning,calc}
+
+\begin{document}
+\begin{circuitikz}[
+    scale=0.95, transform shape,
+    every node/.style={font=\small, text=black},
+    line width=0.8pt
+]
+\ctikzset{
+    tripoles/mos style/arrows,
+    tripoles/pmos style/emptycircle,
+    transistors/scale=0.92
+}
+
+% ==================== 6T SRAM BITCELL ====================
+\draw (-1.75,4.85) node[pmos, xscale=-1] (mpuL) {};
+\draw (-1.75,2.75) node[nmos, xscale=-1] (mpdL) {};
+\node[font=\scriptsize] at (-2.48,4.85) {150};
+\node[font=\scriptsize] at (-2.48,2.75) {335};
+
+\draw ( 1.75,4.85) node[pmos] (mpuR) {};
+\draw ( 1.75,2.75) node[nmos] (mpdR) {};
+\node[font=\scriptsize] at ( 2.48,4.85) {150};
+\node[font=\scriptsize] at ( 2.48,2.75) {335};
+
+\coordinate (nQ)  at (-1.75,3.80);
+\coordinate (nQB) at ( 1.75,3.80);
+\draw (mpuL.D) -- (mpdL.D);
+\draw (mpuR.D) -- (mpdR.D);
+\node[circ] at (nQ) {};
+\node[circ] at (nQB) {};
+\node[above left=2pt and 4pt of nQ]  {$Q$};
+\node[above right=2pt and 4pt of nQB] {$\overline{Q}$};
+
+% Pure 90-degree orthogonal cross-coupling (no diagonals!)
+\draw (mpuL.G) -- (mpdL.G);
+\draw (mpuR.G) -- (mpdR.G);
+\draw (nQ)  -- (-1.20,3.80) |- (mpdR.G |- 0,4.10) node[circ] {};
+\draw (nQB) -- ( 1.20,3.80) |- (mpdL.G |- 0,3.50) node[circ] {};
+
+% Pass-gate NMOS tucked tightly inward (gates UP -> WL)
+\draw (-3.25,3.80) node[nmos, rotate=-90] (mpgL) {};
+\draw ( 3.25,3.80) node[nmos, rotate=-90] (mpgR) {};
+\draw (mpgL.D) -- (nQ);
+\draw (mpgR.S) -- (nQB);
+\node[font=\scriptsize] at (-3.25,3.15) {210};
+\node[font=\scriptsize] at ( 3.25,3.15) {210};
+
+% Bitlines BL, BLB tightly positioned
+\draw (mpgL.S) -- ++(-0.50,0) coordinate (blTap) node[circ] {};
+\draw (blTap) ++(0,-2.15) -- ++(0,5.0) node[above] {BL};
+\draw (mpgR.D) -- ++( 0.50,0) coordinate (blbTap) node[circ] {};
+\draw (blbTap) ++(0,-2.15) -- ++(0,5.0) node[above] {$\overline{\text{BL}}$};
+
+% Symmetrical Wordline WL extending cleanly past both BL and BLB
+\draw ($(blTap)+(-0.45,2.70)$) node[left] {WL} -- ($(blbTap)+(0.45,2.70)$);
+\draw (mpgL.G) -- (mpgL.G |- 0,6.50) node[circ] {};
+\draw (mpgR.G) -- (mpgR.G |- 0,6.50) node[circ] {};
+
+% VDD rail
+\draw (-2.6,5.95) -- (2.6,5.95) node[midway, above=1pt] {$V_{\text{DD}}$};
+\draw (mpuL.S) -- (mpuL.S |- 0,5.95) node[circ] {};
+\draw (mpuR.S) -- (mpuR.S |- 0,5.95) node[circ] {};
+
+% ==================== VIRTUAL-VSS SLEEP FOOTER & CLAMP ====================
+% Align sleep footer & retention clamp drains directly under M_PD sources -> exactly 2 clean dots on VVSS!
+\draw (-3.2,1.65) -- (3.2,1.65) node[right=4pt] {VVSS};
+\coordinate (vvssL) at (mpdL.S |- 0,1.65);
+\coordinate (vvssR) at (mpdR.S |- 0,1.65);
+\draw (mpdL.S) -- (vvssL) node[circ] {};
+\draw (mpdR.S) -- (vvssR) node[circ] {};
+
+% Sleep Footer NMOS (drain aligned directly under vvssL)
+\draw (vvssL) -- ++(0,-0.45) node[nmos, anchor=D] (mfoot) {};
+\draw (mfoot.S) -- ++(0,-0.25) node[ground] {};
+\draw (mfoot.G) -- ++(-0.6,0) node[left] {$\overline{\text{sleep}}$};
+\node[right=4pt of mfoot, font=\scriptsize] {$248{\times}300$};
+
+% Diode-Connected Retention Clamp NMOS (drain aligned directly under vvssR)
+\draw (vvssR) -- ++(0,-0.45) node[nmos, anchor=D] (mclamp) {};
+\draw (mclamp.G) -- ++(-0.35,0) |- (mclamp.D) node[circ] {};
+\draw (mclamp.S) -- ++(0,-0.25) node[ground] {};
+\node[right=4pt of mclamp, font=\scriptsize] {$4{\times}300$};
+
+\end{circuitikz}
+\end{document}

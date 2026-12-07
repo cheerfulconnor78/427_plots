@@ -1,0 +1,120 @@
+{
+  "predictor": "fntbt",
+  "resolution_ns": 0.1,
+  "best_passing": {
+    "predictor": "fntbt",
+    "period_ns": 3.6,
+    "frequency_mhz": 277.77777777777777,
+    "setup_slack_ns": 0.000196,
+    "worst_reported_hold_slack_ns": 0.0,
+    "clock_violations": [],
+    "passed": true,
+    "total_area_um2": 26153.497057,
+    "standard_cell_area_um2": 6549.120104000001,
+    "directory": "build/predictor_comparison/clock_search/fntbt/3.600ns"
+  },
+  "adjacent_failing": {
+    "predictor": "fntbt",
+    "period_ns": 3.5,
+    "frequency_mhz": 285.7142857142857,
+    "setup_slack_ns": -0.01175,
+    "worst_reported_hold_slack_ns": 0.0,
+    "clock_violations": [],
+    "passed": false,
+    "total_area_um2": 26282.01706,
+    "standard_cell_area_um2": 6677.640106999999,
+    "directory": "build/predictor_comparison/clock_search/fntbt/3.500ns"
+  },
+  "points": [
+    {
+      "predictor": "fntbt",
+      "period_ns": 1.0,
+      "frequency_mhz": 1000.0,
+      "setup_slack_ns": -1.26315,
+      "worst_reported_hold_slack_ns": 0.0,
+      "clock_violations": [
+        "min_period: imem_0/macro_0/CLK(high)  1.92            1.00            -0.92 (VIOLATED)",
+        "min_period: imem_0/macro_0/CLK(low)   1.92            1.00            -0.92 (VIOLATED)",
+        "min_period: dmem_0/macro_0/CLK(high)  1.34            1.00            -0.34 (VIOLATED)",
+        "min_period: dmem_0/macro_0/CLK(low)   1.34            1.00            -0.34 (VIOLATED)"
+      ],
+      "passed": false,
+      "total_area_um2": 27923.256974,
+      "standard_cell_area_um2": 8318.880021,
+      "directory": "build/predictor_comparison/clock_search/fntbt/1.000ns"
+    },
+    {
+      "predictor": "fntbt",
+      "period_ns": 3.0,
+      "frequency_mhz": 333.3333333333333,
+      "setup_slack_ns": -0.257955,
+      "worst_reported_hold_slack_ns": 0.0,
+      "clock_violations": [],
+      "passed": false,
+      "total_area_um2": 26600.61698,
+      "standard_cell_area_um2": 6996.240027,
+      "directory": "build/predictor_comparison/clock_search/fntbt/3.000ns"
+    },
+    {
+      "predictor": "fntbt",
+      "period_ns": 3.5,
+      "frequency_mhz": 285.7142857142857,
+      "setup_slack_ns": -0.01175,
+      "worst_reported_hold_slack_ns": 0.0,
+      "clock_violations": [],
+      "passed": false,
+      "total_area_um2": 26282.01706,
+      "standard_cell_area_um2": 6677.640106999999,
+      "directory": "build/predictor_comparison/clock_search/fntbt/3.500ns"
+    },
+    {
+      "predictor": "fntbt",
+      "period_ns": 3.6,
+      "frequency_mhz": 277.77777777777777,
+      "setup_slack_ns": 0.000196,
+      "worst_reported_hold_slack_ns": 0.0,
+      "clock_violations": [],
+      "passed": true,
+      "total_area_um2": 26153.497057,
+      "standard_cell_area_um2": 6549.120104000001,
+      "directory": "build/predictor_comparison/clock_search/fntbt/3.600ns"
+    },
+    {
+      "predictor": "fntbt",
+      "period_ns": 3.7,
+      "frequency_mhz": 270.27027027027026,
+      "setup_slack_ns": 0.001019,
+      "worst_reported_hold_slack_ns": 0.0,
+      "clock_violations": [],
+      "passed": true,
+      "total_area_um2": 26078.617062,
+      "standard_cell_area_um2": 6474.240109000002,
+      "directory": "build/predictor_comparison/clock_search/fntbt/3.700ns"
+    },
+    {
+      "predictor": "fntbt",
+      "period_ns": 4.0,
+      "frequency_mhz": 250.0,
+      "setup_slack_ns": 0.00331,
+      "worst_reported_hold_slack_ns": 0.01,
+      "clock_violations": [],
+      "passed": true,
+      "total_area_um2": 26059.897063,
+      "standard_cell_area_um2": 6455.520110000001,
+      "directory": "build/predictor_comparison/clock_search/fntbt/4.000ns"
+    },
+    {
+      "predictor": "fntbt",
+      "period_ns": 5.0,
+      "frequency_mhz": 200.0,
+      "setup_slack_ns": 0.49,
+      "worst_reported_hold_slack_ns": 0.01,
+      "clock_violations": [],
+      "passed": true,
+      "total_area_um2": 26059.897062,
+      "standard_cell_area_um2": 6455.520109000001,
+      "directory": "build/predictor_comparison/clock_search/fntbt/5.000ns"
+    }
+  ],
+  "qualification": "Pre-layout synthesis setup/min-clock estimate; mixed 1.0V logic / 1.2V memory characterization. No voltage interface/physical signoff."
+}

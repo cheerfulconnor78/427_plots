@@ -1,0 +1,102 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage[RPvoltages]{circuitikz}
+\usetikzlibrary{positioning,calc}
+
+\begin{document}
+\begin{circuitikz}[
+    scale=0.95, transform shape,
+    every node/.style={font=\small, text=black},
+    line width=0.8pt
+]
+\ctikzset{
+    tripoles/mos style/arrows,
+    tripoles/pmos style/emptycircle,
+    transistors/scale=0.88,
+    logic ports=ieee,
+    logic ports/scale=0.78
+}
+
+% ==================== 12T PULSED LATCH (ZERO WIRE CROSSINGS!) ====================
+% 1. Input Inverter
+\draw (0.0, 1.35) node[nmos] (mnin) {};
+\draw (0.0, 3.85) node[pmos] (mpin) {};
+\draw (mnin.S) -- (0.0, 0.35) node[ground] {};
+\draw (mpin.S) -- (0.0, 4.95);
+\draw (-0.32, 4.95) -- (0.32, 4.95) node[midway, above=2pt] {$V_{\text{DD}}$};
+\draw (mnin.D) -- (mpin.D) coordinate[midway] (db_mid);
+\draw (mnin.G) -- (mpin.G);
+\draw ($(mnin.G)!0.5!(mpin.G)$) node[circ] {} -- ++(-0.55,0) node[left] {$D$};
+
+% 2. Transmission Gate (cleanly separated from qb tap!)
+\draw (db_mid) node[circ] {} -- ++(0.85,0) coordinate (tg_in) node[circ] {};
+\draw (tg_in) |- (2.05, 3.35) node[pmos, rotate=-90, anchor=D] (mptg) {};
+\draw (tg_in) |- (2.05, 1.85) node[nmos, rotate=90,  anchor=D] (mntg) {};
+\draw (mptg.S) -- ++(0.35,0) coordinate (tg_r) -- (tg_r |- mntg.S) -- (mntg.S);
+\coordinate (tg_out) at ($(tg_r |- mptg.S)!0.5!(tg_r |- mntg.S)$);
+\draw (mptg.G) -- ++(0, 0.25) node[above] {$\overline{\text{PCLK}}$};
+\draw (mntg.G) -- ++(0,-0.25) node[below] {$\text{PCLK}$};
+
+% Clean horizontal wire from TG out -> qb -> Output Inverter (qb tap is OUTSIDE TG!)
+\draw (tg_out) node[circ] {} -- ++(0.85,0) coordinate (qb_node) node[circ] {};
+\node[above=3pt] at (qb_node) {$q_b$};
+
+% 3. Output Inverter
+\draw (5.85, 1.35) node[nmos] (mno) {};
+\draw (5.85, 3.85) node[pmos] (mpo) {};
+\draw (mno.S) -- (5.85, 0.35) node[ground] {};
+\draw (mpo.S) -- (5.85, 4.95);
+\draw (5.53, 4.95) -- (6.17, 4.95) node[midway, above=2pt] {$V_{\text{DD}}$};
+\draw (mno.D) -- (mpo.D) coordinate[midway] (q_node);
+\draw (mno.G) -- (mpo.G);
+\draw (qb_node) -- ($(mno.G)!0.5!(mpo.G)$) node[circ] {};
+
+% 4. Clocked Tri-State Keeper (local VDD & ground -> ZERO crossed rails!)
+\draw (8.80, 4.15) node[pmos, xscale=-1] (mpkq) {};
+\draw (8.80, 3.10) node[pmos, xscale=-1] (mpkc) {};
+\draw (8.80, 2.05) node[nmos, xscale=-1] (mnkc) {};
+\draw (8.80, 1.00) node[nmos, xscale=-1] (mnkq) {};
+\draw (mpkq.S) -- (8.80, 4.95);
+\draw (8.48, 4.95) -- (9.12, 4.95) node[midway, above=2pt] {$V_{\text{DD}}$};
+\draw (mpkq.D) -- (mpkc.S);
+\draw (mpkc.D) -- (mnkc.D) coordinate[midway] (fb_out);
+\draw (mnkc.S) -- (mnkq.D);
+\draw (mnkq.S) -- (8.80, 0.35) node[ground] {};
+
+\draw (mpkc.G) -- ++(0.24,0) node[right] {$\text{PCLK}$};
+\draw (mnkc.G) -- ++(0.24,0) node[right] {$\overline{\text{PCLK}}$};
+
+% Clean orthogonal Q bus routed ABOVE local VDD (zero crossings!)
+\coordinate (k_bus) at (11.20, 0);
+\draw (mpkq.G) -- (k_bus |- mpkq.G) coordinate (k_top) -- (k_bus |- mnkq.G) -- (mnkq.G);
+\draw (q_node) node[circ] {} -- ++(0.85,0) |- (k_bus |- 0,5.70) coordinate (q_top) node[circ] {} -- ++(0.55,0) node[right] {$Q$};
+\draw (q_top) -- (k_top) node[circ] {};
+
+% Clean orthogonal feedback wire routed BELOW local ground symbols (zero crossings, zero stub!)
+\draw (fb_out) node[circ] {} -- ++(-1.25,0) -- ++(0,-3.15) -| (qb_node);
+
+% ==================== PULSE GENERATOR (DEAD-STRAIGHT INPUTS!) ====================
+\begin{scope}[yshift=-3.10cm, xshift=1.10cm]
+\draw (6.00, 0.70) node[and port] (andp) {};
+\coordinate (and_y1) at (andp.in 1);
+\coordinate (and_y2) at (andp.in 2);
+
+% Dead-straight top clock path into AND in 1
+\draw (0.0, 0 |- and_y1) node[left] {$\text{clk}$} -- ++(0.55,0) coordinate (clk_sp) node[circ] {} -- (and_y1);
+
+% Lower inverted delay path cleanly into AND in 2
+\draw (clk_sp) -- ++(0,-0.88) coordinate (del_y) -- ++(0.50,0)
+      node[draw, fill=white, rounded corners=1.5pt, minimum width=1.95cm, minimum height=0.56cm, anchor=west] (dchain) {$8\times\text{Buf}$};
+\draw (dchain.east) -- ++(0.35,0) node[not port, anchor=in] (invp) {};
+\draw (invp.out) -- ++(0.25,0) |- (and_y2);
+
+% Complementary clock buffers
+\draw (andp.out) -- ++(0.45,0) coordinate (praw) node[circ] {};
+\draw (praw) |- ++(0.50, 0.45) node[buffer port, anchor=in] (buf8) {};
+\draw (praw) |- ++(0.50,-0.45) node[not port, anchor=in] (inv8) {};
+\draw (buf8.out) -- ++(0.40,0) node[right] {$\text{PCLK}$};
+\draw (inv8.out) -- ++(0.40,0) node[right] {$\overline{\text{PCLK}}$};
+\end{scope}
+
+\end{circuitikz}
+\end{document}

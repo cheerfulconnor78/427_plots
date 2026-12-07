@@ -1,0 +1,121 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cred}{HTML}{9E2A2B}
+\definecolor{cgrn}{HTML}{2D6A4F}
+\definecolor{camb}{HTML}{B5651D}
+\definecolor{cpurp}{HTML}{5A3D7A}
+\definecolor{cslat}{HTML}{4A5568}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{cgrid}{HTML}{CBD5E1}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 8, vertical sep=4pt, x descriptions at=edge bottom},
+  width=12.0cm, height=2.55cm,
+  xmin=0.35, xmax=6.55,
+  ymin=-0.12, ymax=1.18,
+  ytick={0,0.5,1},
+  yticklabels={0.0,0.5,1.0},
+  ylabel style={rotate=-90, anchor=east, font=\small},
+  tick label style={font=\footnotesize},
+  grid=major, grid style={dotted, cgrid},
+  every axis plot/.append style={line width=1.15pt, no markers},
+  legend style={at={(1.02,0.5)}, anchor=west, legend columns=1, font=\scriptsize, draw=none, fill=none, inner sep=1pt},
+]
+\nextgroupplot[ylabel={CLK}, title={6-Cycle 1\,GHz Operation}, title style={font=\normalsize\bfseries, yshift=10pt}, clip=false]
+  \addplot[cblk] table[x=t,y=clk] {data/waves_6cyc.dat};
+  \node[above, font=\scriptsize\bfseries, cnavy] at (axis cs:1.0,1.20) {W0};
+  \node[above, font=\scriptsize\bfseries, cnavy] at (axis cs:2.0,1.20) {R0};
+  \node[above, font=\scriptsize\bfseries, cnavy] at (axis cs:3.0,1.20) {W1};
+  \node[above, font=\scriptsize\bfseries, cnavy] at (axis cs:4.0,1.20) {R1};
+  \node[above, font=\scriptsize\bfseries, cnavy] at (axis cs:5.0,1.20) {R0};
+  \node[above, font=\scriptsize\bfseries, cnavy] at (axis cs:6.0,1.20) {R1};
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:0.5,-0.12) -- (axis cs:0.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:1.5,-0.12) -- (axis cs:1.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:2.5,-0.12) -- (axis cs:2.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:3.5,-0.12) -- (axis cs:3.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:4.5,-0.12) -- (axis cs:4.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:5.5,-0.12) -- (axis cs:5.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:6.5,-0.12) -- (axis cs:6.5,1.18);
+
+\nextgroupplot[ylabel={COL\_SEL}]
+  \addplot[cteal] table[x=t,y=csel] {data/waves_6cyc.dat};
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:0.5,-0.12) -- (axis cs:0.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:1.5,-0.12) -- (axis cs:1.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:2.5,-0.12) -- (axis cs:2.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:3.5,-0.12) -- (axis cs:3.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:4.5,-0.12) -- (axis cs:4.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:5.5,-0.12) -- (axis cs:5.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:6.5,-0.12) -- (axis cs:6.5,1.18);
+
+\nextgroupplot[ylabel={PCE / WE}]
+  \addplot[cslat] table[x=t,y=pce] {data/waves_6cyc.dat}; \addlegendentry{PCE}
+  \addplot[camb, dashed] table[x=t,y=we] {data/waves_6cyc.dat}; \addlegendentry{WE}
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:0.5,-0.12) -- (axis cs:0.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:1.5,-0.12) -- (axis cs:1.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:2.5,-0.12) -- (axis cs:2.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:3.5,-0.12) -- (axis cs:3.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:4.5,-0.12) -- (axis cs:4.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:5.5,-0.12) -- (axis cs:5.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:6.5,-0.12) -- (axis cs:6.5,1.18);
+
+\nextgroupplot[ylabel={WL}]
+  \addplot[cred] table[x=t,y=wl0] {data/waves_6cyc.dat}; \addlegendentry{WL[0]}
+  \addplot[cnavy, dashed] table[x=t,y=wl63] {data/waves_6cyc.dat}; \addlegendentry{WL[63]}
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:0.5,-0.12) -- (axis cs:0.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:1.5,-0.12) -- (axis cs:1.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:2.5,-0.12) -- (axis cs:2.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:3.5,-0.12) -- (axis cs:3.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:4.5,-0.12) -- (axis cs:4.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:5.5,-0.12) -- (axis cs:5.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:6.5,-0.12) -- (axis cs:6.5,1.18);
+
+\nextgroupplot[ylabel={RBL}]
+  \addplot[camb] table[x=t,y=rbl] {data/waves_6cyc.dat};
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:0.5,-0.12) -- (axis cs:0.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:1.5,-0.12) -- (axis cs:1.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:2.5,-0.12) -- (axis cs:2.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:3.5,-0.12) -- (axis cs:3.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:4.5,-0.12) -- (axis cs:4.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:5.5,-0.12) -- (axis cs:5.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:6.5,-0.12) -- (axis cs:6.5,1.18);
+
+\nextgroupplot[ylabel={SAE}]
+  \addplot[cpurp] table[x=t,y=sae] {data/waves_6cyc.dat};
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:0.5,-0.12) -- (axis cs:0.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:1.5,-0.12) -- (axis cs:1.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:2.5,-0.12) -- (axis cs:2.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:3.5,-0.12) -- (axis cs:3.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:4.5,-0.12) -- (axis cs:4.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:5.5,-0.12) -- (axis cs:5.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:6.5,-0.12) -- (axis cs:6.5,1.18);
+
+\nextgroupplot[ylabel={$Q_{\mathrm{cell}}$}]
+  \addplot[cred] table[x=t,y=qa0] {data/waves_6cyc.dat}; \addlegendentry{$Q_{\mathrm{A},0}$}
+  \addplot[cgrn, dashed] table[x=t,y=qb63] {data/waves_6cyc.dat}; \addlegendentry{$Q_{\mathrm{B},63}$}
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:0.5,-0.12) -- (axis cs:0.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:1.5,-0.12) -- (axis cs:1.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:2.5,-0.12) -- (axis cs:2.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:3.5,-0.12) -- (axis cs:3.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:4.5,-0.12) -- (axis cs:4.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:5.5,-0.12) -- (axis cs:5.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:6.5,-0.12) -- (axis cs:6.5,1.18);
+
+\nextgroupplot[ylabel={$Q_{\mathrm{out}}[15]$}, xlabel={Time [ns]}]
+  \addplot[cnavy] table[x=t,y=q15] {data/waves_6cyc.dat};
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:0.5,-0.12) -- (axis cs:0.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:1.5,-0.12) -- (axis cs:1.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:2.5,-0.12) -- (axis cs:2.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:3.5,-0.12) -- (axis cs:3.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:4.5,-0.12) -- (axis cs:4.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:5.5,-0.12) -- (axis cs:5.5,1.18);
+  \draw[dashed, cgrid, line width=0.5pt] (axis cs:6.5,-0.12) -- (axis cs:6.5,1.18);
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

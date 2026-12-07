@@ -1,0 +1,91 @@
+{
+  "reviewed_by": "Codex source review",
+  "review_date": "2026-11-01",
+  "scope": "Default functional-mode RTL, FIFO depth 2, coordinated reset, no tool waivers",
+  "prerequisites": [
+    "All integrated Gray proofs pass",
+    "All four leaf FIFO payload proofs pass at actual widths/depth",
+    "No unreviewed warnings or unsynchronized crossings",
+    "Synchronized reset deassertion identified in both domains",
+    "Current functional/reset regression passes"
+  ],
+  "source_sha256": {
+    "accelerator/async_fifo.sv": "f64b3b39c92476ee9b5a6ce98959323963c9f07aea3acc2611570a0d3b227880",
+    "accelerator/reset_release.sv": "07fd0c598a1ede345d1368488c788f8a4ecb868476ac792a9da588c7953806fc",
+    "accelerator/soc_spad.sv": "c080391d4810bd89c66f4ad98f5cc8d5bcb5f803448b2af0c6bade41f2abb56c",
+    "accelerator/soc.sv": "dc41180f4f7af2fb96dd474c0a43da4d6b6e7f8e04b86d52295d083c8372bcc1",
+    "accelerator/dma.sv": "5bbfa8ec4b8da982e9885884f2f8ae36838c23222fc1fd7e2cf2deba1c8c7350",
+    "accelerator/accel_controller.sv": "aeb1810ea1eba8b268c66e1c844405c556f474ae8f8360b6c43fb3bd8c4514f4",
+    "accelerator/mac_subsystem.sv": "eb40430be2d521740c297fad1d4d06afae99421f945d48742ca22492a7ba4f05",
+    "accelerator/accel_csr.sv": "f97435259ca821d35d0b079daddc878a5345910dfd4745f7f5e653c3717b3918",
+    "cdc/soc_spad.sgdc": "275f895ecdc9bde4761a16f934876e2612c0f2e6254cbef45d82e1ce468fc79f",
+    "cdc/fifo_signoff.sgdc": "4992d0057325df6055553782f55963b22d0939f9fe5f59968ee943702f80e2d7",
+    "cdc/fifo_signoff_top.sv": "4190460a6f40a54f4d14a83dfedbcf20ae84f4dc8f676898ae8be41f5c5d783b"
+  },
+  "dispositions": [
+    {
+      "id": "controller-state",
+      "rule": "Ac_conv01",
+      "message_tokens": [
+        ".controller.state[0]"
+      ],
+      "reason": "IDLE consumes command-empty; RESPONSE consumes response-full. These are independent conservative FIFO status flags used in distinct FSM states, not samples of one coherent control bus."
+    },
+    {
+      "id": "dma-cpu-state",
+      "rule": "Ac_conv01",
+      "message_tokens": [
+        ".transfer.state[0]"
+      ],
+      "reason": "Request-full, response-empty and command-FIFO availability independently stall distinct transactions/states. Accepted FIFO transfers alone advance the protocol; no common-cycle relationship between flags is required."
+    },
+    {
+      "id": "dma-remote-state",
+      "rule": "Ac_conv01",
+      "message_tokens": [
+        ".transfer.remote_state[0]"
+      ],
+      "reason": "A_IDLE checks request-empty; A_REPLY checks response-full. Commands are buffered before execution and the response is held until accepted. Independent FIFO progress does not require coherent flag arrival."
+    },
+    {
+      "id": "pointer-data-reset-cpu",
+      "rule": "Reset_sync04",
+      "message_tokens": [
+        ".transfer.requests.rsync.stage1[1]",
+        ".transfer.requests.rsync.stage1[0]",
+        "soc_spad.cpu_clk"
+      ],
+      "reason": "The reported destinations are bits of a Gray-pointer data synchronizer, not separately generated functional reset roots. Their D pins carry Gray data; both reset pins share the final registered local reset. Requires passing Gray proofs and synchronized-deassertion evidence."
+    },
+    {
+      "id": "pointer-data-reset-accel",
+      "rule": "Reset_sync04",
+      "message_tokens": [
+        ".transfer.requests.wsync.stage1[1]",
+        ".transfer.requests.wsync.stage1[0]",
+        "soc_spad.accel_clk"
+      ],
+      "reason": "The reported destinations are bits of a Gray-pointer data synchronizer, not separately generated functional reset roots. Their D pins carry Gray data; both reset pins share the final registered local reset. Requires passing Gray proofs and synchronized-deassertion evidence."
+    },
+    {
+      "id": "startup-reset-cpu",
+      "rule": "Reset_sync04",
+      "message_tokens": [
+        "soc_spad.cpu_ready_release.release_pipe[0]",
+        "soc_spad.accel_up_sync.stage1[0]",
+        "soc_spad.cpu_clk"
+      ],
+      "reason": "The startup synchronizer and final reset-release pipe have different roles. Only the final ready_release flop drives core resets. Peer-up only releases the final pipe after local initialization; it is monotonic until global arst asserts. No independently released resets reconverge in functional core logic. Requires startup/reset regression and final reset synchronizer evidence."
+    },
+    {
+      "id": "startup-reset-accel",
+      "rule": "Reset_sync04",
+      "message_tokens": [
+        "soc_spad.accel_ready_release.release_pipe[0]",
+        "soc_spad.cpu_up_sync.stage1[0]",
+        "soc_spad.accel_clk"
+      ],
+      "reason": "The startup synchronizer and final reset-release pipe have different roles. Only the final ready_release flop drives core resets. Peer-up only releases the final pipe after local initialization; it is monotonic until global arst asserts. No independently released resets reconverge in functional core logic. Requires startup/reset regression and final reset synchronizer evidence."
+    }
+  ]
+}

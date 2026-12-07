@@ -1,0 +1,96 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage[RPvoltages]{circuitikz}
+\usetikzlibrary{positioning,calc}
+
+\begin{document}
+\begin{circuitikz}[
+    scale=0.95, transform shape,
+    every node/.style={font=\small, text=black},
+    line width=0.8pt
+]
+\ctikzset{
+    tripoles/pmos style/emptycircle,
+    transistors/scale=0.88
+}
+
+% ==================== 1. 8T OAI22: MB = ~((Aj & ONE) | (Aj-1 & TWO)) ====================
+\draw (0.0, 5.55) node[pmos] (pp_p0) {};
+\draw (1.55, 5.55) node[pmos, xscale=-1] (pp_p1) {};
+\draw (0.0, 4.05) node[pmos] (pp_p2) {};
+\draw (1.55, 4.05) node[pmos, xscale=-1] (pp_p3) {};
+\draw (pp_p0.S) -- (0.0, 7.25) node[circ] {};
+\draw (pp_p1.S) -- (1.55, 7.25) node[circ] {};
+\draw (pp_p0.D) -- (0.0, 4.80) -- (1.55, 4.80) -- (pp_p1.D);
+\draw (0.0, 4.80) -- (pp_p2.S);
+\draw (1.55, 4.80) -- (pp_p3.S);
+\draw (pp_p2.D) -- (0.0, 3.20) -- (1.55, 3.20) -- (pp_p3.D);
+\draw (pp_p0.G) -- ++(-0.24,0) node[left]  {$A_j$};
+\draw (pp_p1.G) -- ++( 0.24,0) node[right] {$\text{ONE}$};
+\draw (pp_p2.G) -- ++(-0.24,0) node[left]  {$A_{j-1}$};
+\draw (pp_p3.G) -- ++( 0.24,0) node[right] {$\text{TWO}$};
+
+\draw (0.0, 2.20) node[nmos] (pp_n0) {};
+\draw (0.0, 0.70) node[nmos] (pp_n1) {};
+\draw (1.55, 2.20) node[nmos, xscale=-1] (pp_n2) {};
+\draw (1.55, 0.70) node[nmos, xscale=-1] (pp_n3) {};
+\draw (0.0, 3.20) -- (pp_n0.D);
+\draw (1.55, 3.20) -- (pp_n2.D);
+\draw (pp_n0.S) -- (pp_n1.D);
+\draw (pp_n2.S) -- (pp_n3.D);
+\draw (pp_n1.S) -- (0.0, -1.15) node[circ] {};
+\draw (pp_n3.S) -- (1.55, -1.15) node[circ] {};
+\draw (pp_n0.G) -- ++(-0.24,0) node[left]  {$A_j$};
+\draw (pp_n1.G) -- ++(-0.24,0) node[left]  {$\text{ONE}$};
+\draw (pp_n2.G) -- ++( 0.24,0) node[right] {$A_{j-1}$};
+\draw (pp_n3.G) -- ++( 0.24,0) node[right] {$\text{TWO}$};
+
+% ==================== 2. 4T XOR: PB = MB xor NEG ====================
+% Verified against USR_PP (custom_cells.sp) + XPP0_0 (NEGB pin = Booth NEG):
+%   NEG = 0 -> TG ON (PMOS gate=NEG=0, NMOS gate=NEG_bar=1) -> PB = MB -> PP = ~MB (positive PP)
+%   NEG = 1 -> TG OFF, vertical inverter active (PMOS src=NEG=1, NMOS src=NEG_bar=0) -> PB = ~MB -> PP = MB (1's comp)
+\draw (1.55, 3.20) node[circ] {} -- ++(2.55,0) coordinate (mb_split) node[circ] {};
+\node[above=2pt] at (3.20, 3.20) {$\text{MB}$};
+
+% 2a. Top: Compact Transmission Gate (MB -> PB when NEG = 0)
+\draw (5.40, 5.80) node[pmos, rotate=-90] (xtg_p) {};
+\draw (5.40, 5.10) node[nmos, rotate=90]  (xtg_n) {};
+\draw (xtg_p.G) -- ++(0, 0.14) node[above] {$\text{NEG}$};
+\draw (xtg_n.G) -- ++(0,-0.14) node[below] {$\overline{\text{NEG}}$};
+\draw (xtg_p.D) -- (xtg_n.D) coordinate[midway] (tg_l);
+\draw (xtg_p.S) -- (xtg_n.S) coordinate[midway] (tg_r);
+\node[circ] at (tg_l) {};
+\node[circ] at (tg_r) {};
+\draw (mb_split) |- (tg_l);
+
+% 2b. Bottom: Vertical Pass-Inverter (MB -> ~MB when NEG = 1)
+\draw (5.40, 1.95) node[pmos] (xi_p) {};
+\draw (5.40, 0.35) node[nmos] (xi_n) {};
+\draw (xi_p.G) -- (xi_n.G);
+\coordinate (xi_g) at ($(xi_p.G)!0.5!(xi_n.G)$);
+\draw (mb_split) |- (xi_g) node[circ] {};
+\draw (xi_p.S) -- ++(0, 0.20) node[above] {$\text{NEG}$};
+\draw (xi_n.S) -- ++(0,-0.20) node[below] {$\overline{\text{NEG}}$};
+\draw (xi_p.D) -- (xi_n.D) coordinate[midway] (xi_out) node[circ] {};
+
+% Tie TG output and pass-inverter output into PB
+\draw (tg_r) -- ++(0.65,0) coordinate (pb_r) -- (pb_r |- xi_out) -- (xi_out);
+\coordinate (pb_bus) at (pb_r |- 0,3.20);
+
+% ==================== 3. Output Inverter: PB -> PP ====================
+\draw (8.55, 4.60) node[pmos] (pp_op) {};
+\draw (8.55, 1.80) node[nmos] (pp_on) {};
+\draw (pp_op.S) -- (8.55, 7.25) node[circ] {};
+\draw (pp_on.S) -- (8.55, -1.15) node[circ] {};
+\draw (pp_op.D) -- (pp_on.D) coordinate[midway] (pp_out) node[circ] {};
+\draw (pp_op.G) -- (pp_on.G);
+\draw (pb_bus) node[circ] {} -- (pb_bus -| pp_op.G) node[circ] {};
+\node[above=2pt] at ($(pb_bus)+(0.45,0)$) {$\text{PB}$};
+\draw (pp_out) -- ++(0.55,0) node[right] {$\text{PP}$};
+
+% Top VDD & bottom VSS rails
+\draw (-0.55, 7.25) -- (9.15, 7.25) node[midway, above=2pt] {$V_{\text{DD}}$};
+\draw (-0.55,-1.15) -- (9.15,-1.15) node[midway, below=2pt] {$V_{\text{SS}}$};
+
+\end{circuitikz}
+\end{document}

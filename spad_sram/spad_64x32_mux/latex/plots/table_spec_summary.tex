@@ -1,0 +1,27 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{clgry}{HTML}{F1F5F9}
+\begin{document}
+\sffamily\small
+\begin{tabular}{ll}
+\toprule
+\rowcolor{cnavy}\textcolor{white}{\textbf{Metric}} & \textcolor{white}{\textbf{Post-Layout Calibre xRC PEX Result (TSMC 65\,nm)}} \\
+\midrule
+\textbf{Organization}          & 2\,kb/bank ($64\times32$, 2:1 TG Mux) \;\textbar\; 8\,kb (4 Independent Banks) \\
+\rowcolor{clgry}\textbf{Macro Area \& Density} & Single Bank: $84.5\times48.2\,\mu\mathrm{m}$ ($1.99\,\mu\mathrm{m}^2/\mathrm{bit}$, $60.4\%$ bitcell eff.) \\
+\rowcolor{clgry}               & 4-Bank + M5/M6 Ring: $178.6\times106.0\,\mu\mathrm{m}$ ($2.31\,\mu\mathrm{m}^2/\mathrm{bit}$, $51.9\%$ eff.) \\
+\textbf{Signoff Verification}  & Strict Calibre DRC: 0 (0) \;\textbar\; Hierarchical LVS: CORRECT (61,892 FETs) \\
+\rowcolor{clgry}\textbf{Read Access ($t_{\mathrm{clk}\to Q}$)} & FF: $446\,\mathrm{ps}$ \;\textbar\; TT: $651\,\mathrm{ps}$ \;\textbar\; SS: $1{,}050\,\mathrm{ps}$ (worst $0\to63$ switch) \\
+\textbf{Write Time ($t_{\mathrm{wr}}$)} & FF: $347\,\mathrm{ps}$ \;\textbar\; TT: $534\,\mathrm{ps}$ \;\textbar\; SS: $859\,\mathrm{ps}$ (0 half-select disturb) \\
+\rowcolor{clgry}\textbf{Max Frequency ($f_{\max}$)} & FF: $1.55\,\mathrm{GHz}$ \;\textbar\; TT: $1.12\,\mathrm{GHz}$ \;\textbar\; SS: $717\,\mathrm{MHz}$ ($95\%$ BL precharge) \\
+\textbf{Sense Margin ($\Delta V_{\mathrm{SA}}$)} & FF: $205$--$244\,\mathrm{mV}$ \;\textbar\; TT: $151$--$184\,\mathrm{mV}$ \;\textbar\; SS: $120$--$150\,\mathrm{mV}$ \\
+\rowcolor{clgry}\textbf{6T Bitcell SNM (TT)} & Hold: $333\,\mathrm{mV}$ \;\textbar\; Sleep: $247\,\mathrm{mV}$ \;\textbar\; Read: $141\,\mathrm{mV}$ \;\textbar\; Write: $308\,\mathrm{mV}$ \\
+\textbf{Dynamic Energy (TT)}   & Read: $1.48\,\mathrm{pJ/op}$ ($0.72\,\mathrm{fJ/bit}$) \;\textbar\; Write: $1.88\,\mathrm{pJ/op}$ ($0.92\,\mathrm{fJ/bit}$) \\
+\rowcolor{clgry}\textbf{Leakage (Standby $\to$ Sleep)} & TT $25^\circ\mathrm{C}$: $23.3\to8.7\,\mu\mathrm{W}$ ($2.7\times$) \;\textbar\; TT $85^\circ\mathrm{C}$: $95.1\to27.9\,\mu\mathrm{W}$ ($3.4\times$) \\
+\rowcolor{clgry}               & FF $125^\circ\mathrm{C}$: $1{,}647\to392\,\mu\mathrm{W}$ ($4.2\times$) \;\textbar\; 4-Bank TT $25^\circ\mathrm{C}$: $93.2\to34.9\,\mu\mathrm{W}$ \\
+\bottomrule
+\end{tabular}
+\end{document}

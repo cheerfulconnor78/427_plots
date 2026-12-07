@@ -1,0 +1,154 @@
+{
+  "macro": "CORDICLIB/cordic_top_clean",
+  "die_um": [
+    173.4,
+    74.0
+  ],
+  "area_um2": 12831.6,
+  "drc": "0 (0)",
+  "lvs": "CORRECT (physical no-VC, 78/78 ports, 4561/4561 nets, 6672/6672 reduced insts / 16949 raw FETs)",
+  "leak_uw": 11.828,
+  "fmax_verified_ghz": 0.5,
+  "energy_per_clk_pj": 3.231,
+  "energy_per_op_16cyc_pj": 51.69,
+  "runs": [
+    {
+      "t_clk_ns": 4.0,
+      "freq_ghz": 0.25,
+      "vdd": 1.0,
+      "all_pass": true,
+      "p_active_mw": 0.7677,
+      "runtime_s": 187.3,
+      "tests": [
+        {
+          "name": "ROT_45_DEG",
+          "x_hex": "0x0B50",
+          "exp_x": "0x0B50",
+          "err_x_lsb": 0,
+          "yz_hex": "0x0B4E",
+          "exp_yz": "0x0B50",
+          "err_yz_lsb": 2,
+          "ov_v": 1.0,
+          "ov_next_v": 1.0,
+          "pass": true
+        },
+        {
+          "name": "VEC_1_1",
+          "x_hex": "0x16A0",
+          "exp_x": "0x16A1",
+          "err_x_lsb": 1,
+          "yz_hex": "0x0C93",
+          "exp_yz": "0x0C91",
+          "err_yz_lsb": 2,
+          "ov_v": 1.0,
+          "ov_next_v": 1.0,
+          "pass": true
+        },
+        {
+          "name": "SQRT_0_5625",
+          "x_hex": "0x0BF6",
+          "exp_x": "0x0C00",
+          "err_x_lsb": 10,
+          "yz_hex": "0x0000",
+          "exp_yz": "0x0000",
+          "err_yz_lsb": 0,
+          "ov_v": 1.0,
+          "ov_next_v": 1.0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "t_clk_ns": 2.0,
+      "freq_ghz": 0.5,
+      "vdd": 1.0,
+      "all_pass": true,
+      "p_active_mw": 1.6154,
+      "runtime_s": 187.6,
+      "tests": [
+        {
+          "name": "ROT_45_DEG",
+          "x_hex": "0x0B50",
+          "exp_x": "0x0B50",
+          "err_x_lsb": 0,
+          "yz_hex": "0x0B4E",
+          "exp_yz": "0x0B50",
+          "err_yz_lsb": 2,
+          "ov_v": 1.0,
+          "ov_next_v": 1.0,
+          "pass": true
+        },
+        {
+          "name": "VEC_1_1",
+          "x_hex": "0x168E",
+          "exp_x": "0x16A1",
+          "err_x_lsb": 19,
+          "yz_hex": "0x0C8F",
+          "exp_yz": "0x0C91",
+          "err_yz_lsb": 2,
+          "ov_v": 1.0,
+          "ov_next_v": 1.0,
+          "pass": true
+        },
+        {
+          "name": "SQRT_0_5625",
+          "x_hex": "0x0BF6",
+          "exp_x": "0x0C00",
+          "err_x_lsb": 10,
+          "yz_hex": "0x0000",
+          "exp_yz": "0x0000",
+          "err_yz_lsb": 0,
+          "ov_v": 1.0,
+          "ov_next_v": 1.0,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "t_clk_ns": 1.5,
+      "freq_ghz": 0.667,
+      "vdd": 1.0,
+      "all_pass": false,
+      "p_active_mw": 2.328,
+      "runtime_s": 181.5,
+      "tests": [
+        {
+          "name": "ROT_45_DEG",
+          "x_hex": "0x0CAE",
+          "exp_x": "0x0B50",
+          "err_x_lsb": 350,
+          "yz_hex": "0x0CD8",
+          "exp_yz": "0x0B50",
+          "err_yz_lsb": 392,
+          "ov_v": 1.0,
+          "ov_next_v": 1.0,
+          "pass": false
+        },
+        {
+          "name": "VEC_1_1",
+          "x_hex": "0x0000",
+          "exp_x": "0x16A1",
+          "err_x_lsb": 5793,
+          "yz_hex": "0x1BE3",
+          "exp_yz": "0x0C91",
+          "err_yz_lsb": 3922,
+          "ov_v": 1.0,
+          "ov_next_v": 1.0,
+          "pass": false
+        },
+        {
+          "name": "SQRT_0_5625",
+          "x_hex": "0x0326",
+          "exp_x": "0x0C00",
+          "err_x_lsb": 2266,
+          "yz_hex": "0x0000",
+          "exp_yz": "0x0000",
+          "err_yz_lsb": 0,
+          "ov_v": 1.0,
+          "ov_next_v": 1.0,
+          "pass": false
+        }
+      ]
+    }
+  ]
+}

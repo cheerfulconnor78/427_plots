@@ -1,0 +1,181 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{calc,shapes.geometric}
+
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{cgray}{HTML}{94A3B8}
+\definecolor{clwire}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\scriptsize,
+    pg/.style={draw=cnavy, fill=white, rectangle, minimum size=6.0pt, inner sep=0pt, line width=0.75pt},
+    bbar/.style={draw=cblk, fill=cblk, circle, minimum size=6.2pt, inner sep=0pt},
+    btrue/.style={draw=cblk, fill=cblk, rectangle, minimum size=5.8pt, inner sep=0pt},
+    gbar/.style={draw=cblk, fill=cgray!75, circle, minimum size=6.2pt, inner sep=0pt},
+    gtrue/.style={draw=cblk, fill=cgray!75, rectangle, minimum size=5.8pt, inner sep=0pt},
+    pinv/.style={draw=cblk, fill=white, isosceles triangle, isosceles triangle apex angle=60,
+                 shape border rotate=-90, minimum size=5.4pt, inner sep=0pt, line width=0.75pt},
+    xor/.style={draw=cteal, fill=white, circle, minimum size=7.4pt, inner sep=0pt, line width=0.8pt},
+    xnor/.style={draw=cnavy, fill=cnavy!12, circle, minimum size=7.4pt, inner sep=0pt, line width=0.8pt}
+]
+
+% Bit b (31 on left -> 0 on right) at x = (31 - b) * 0.45
+\def\dx{0.45}
+\def\dy{0.88}
+
+% Stage row labels on left (no extra Inv layer!)
+\node[anchor=east, font=\scriptsize\bfseries, color=cnavy] at (-0.42,  0*\dy) {PG};
+\node[anchor=east, font=\scriptsize, color=cblk]           at (-0.42, -1*\dy) {L1};
+\node[anchor=east, font=\scriptsize, color=cblk]           at (-0.42, -2*\dy) {L2};
+\node[anchor=east, font=\scriptsize, color=cblk]           at (-0.42, -3*\dy) {L3};
+\node[anchor=east, font=\scriptsize, color=cblk]           at (-0.42, -4*\dy) {L4};
+\node[anchor=east, font=\scriptsize, color=cblk]           at (-0.42, -5*\dy) {L5};
+\node[anchor=east, font=\scriptsize, color=cblk]           at (-0.42, -6*\dy) {L6};
+\node[anchor=east, font=\scriptsize\bfseries, color=cteal] at (-0.42, -7*\dy) {Sum};
+
+% 1. Background vertical column lines & bit indices
+\foreach \b in {0,...,31} {
+    \pgfmathsetmacro{\x}{(31-\b)*\dx}
+    \draw[color=clwire, line width=0.55pt] (\x, 0) -- (\x, -7*\dy);
+    \node[above=4pt, font=\tiny, color=cblk] at (\x, 0) {\b};
+}
+
+% 2. Prefix diagonal fan-in wires (drawn underneath all cell markers)
+% L1 (span 1): odd b = 1..31 from b-1 at PG
+\foreach \b in {1,3,...,31} {
+    \pgfmathsetmacro{\xt}{(31-\b)*\dx}
+    \pgfmathsetmacro{\xs}{(31-(\b-1))*\dx}
+    \draw[color=cblk!70, line width=0.58pt] (\xs, 0) -- (\xt, -1*\dy);
+}
+% L2 (span 2): odd b = 3..31 from b-2 at L1
+\foreach \b in {3,5,...,31} {
+    \pgfmathsetmacro{\xt}{(31-\b)*\dx}
+    \pgfmathsetmacro{\xs}{(31-(\b-2))*\dx}
+    \draw[color=cblk!70, line width=0.58pt] (\xs, -1*\dy) -- (\xt, -2*\dy);
+}
+% L3 (span 4): odd b = 5..31 from b-4 at L2
+\foreach \b in {5,7,...,31} {
+    \pgfmathsetmacro{\xt}{(31-\b)*\dx}
+    \pgfmathsetmacro{\xs}{(31-(\b-4))*\dx}
+    \draw[color=cblk!70, line width=0.58pt] (\xs, -2*\dy) -- (\xt, -3*\dy);
+}
+% L4 (span 8): odd b = 9..31 from b-8 at L3
+\foreach \b in {9,11,...,31} {
+    \pgfmathsetmacro{\xt}{(31-\b)*\dx}
+    \pgfmathsetmacro{\xs}{(31-(\b-8))*\dx}
+    \draw[color=cblk!70, line width=0.58pt] (\xs, -3*\dy) -- (\xt, -4*\dy);
+}
+% L5 (span 16): odd b = 17..31 from b-16 at L4
+\foreach \b in {17,19,...,31} {
+    \pgfmathsetmacro{\xt}{(31-\b)*\dx}
+    \pgfmathsetmacro{\xs}{(31-(\b-16))*\dx}
+    \draw[color=cblk!70, line width=0.58pt] (\xs, -4*\dy) -- (\xt, -5*\dy);
+}
+% L6 (even fill): even b = 2..30 from b-1 at L5 (white inverter triangles sit neatly on odd 17..29 taps!)
+\foreach \b in {2,4,...,30} {
+    \pgfmathsetmacro{\xt}{(31-\b)*\dx}
+    \pgfmathsetmacro{\xs}{(31-(\b-1))*\dx}
+    \draw[color=cblk!70, line width=0.58pt] (\xs, -5*\dy) -- (\xt, -6*\dy);
+}
+% Final carry into Sum stage: b = 1..31 takes carry from b-1 at L6
+\foreach \b in {1,...,31} {
+    \pgfmathsetmacro{\xt}{(31-\b)*\dx}
+    \pgfmathsetmacro{\xs}{(31-(\b-1))*\dx}
+    \draw[color=cteal!65, line width=0.58pt] (\xs, -6*\dy) -- (\xt, -7*\dy);
+}
+
+% 3. Place exact LVS-verified cell types
+% Row 0: 32 PG cells
+\foreach \b in {0,...,31} {
+    \node[pg] at ({(31-\b)*\dx}, 0) {};
+}
+
+% Row 1 (L1): bit 1 graybar; odd 3..31 blackbar (15)
+\node[gbar] at ({(31-1)*\dx}, -1*\dy) {};
+\foreach \b in {3,5,...,31} {
+    \node[bbar] at ({(31-\b)*\dx}, -1*\dy) {};
+}
+
+% Row 2 (L2): bit 1 INV; bit 3 graytrue; odd 5..31 blacktrue (14)
+\node[pinv]  at ({(31-1)*\dx}, -2*\dy) {};
+\node[gtrue] at ({(31-3)*\dx}, -2*\dy) {};
+\foreach \b in {5,7,...,31} {
+    \node[btrue] at ({(31-\b)*\dx}, -2*\dy) {};
+}
+
+% Row 3 (L3): bit 3 INV; bits 5,7 graybar; odd 9..31 blackbar (12)
+\node[pinv] at ({(31-3)*\dx}, -3*\dy) {};
+\foreach \b in {5,7} {
+    \node[gbar] at ({(31-\b)*\dx}, -3*\dy) {};
+}
+\foreach \b in {9,11,...,31} {
+    \node[bbar] at ({(31-\b)*\dx}, -3*\dy) {};
+}
+
+% Row 4 (L4): bits 5,7 INV; bits 9,11,13,15 graytrue; odd 17..31 blacktrue (8)
+\foreach \b in {5,7} {
+    \node[pinv] at ({(31-\b)*\dx}, -4*\dy) {};
+}
+\foreach \b in {9,11,13,15} {
+    \node[gtrue] at ({(31-\b)*\dx}, -4*\dy) {};
+}
+\foreach \b in {17,19,...,31} {
+    \node[btrue] at ({(31-\b)*\dx}, -4*\dy) {};
+}
+
+% Row 5 (L5): odd 17..31 graybar (8)
+\foreach \b in {17,19,...,31} {
+    \node[gbar] at ({(31-\b)*\dx}, -5*\dy) {};
+}
+
+% Polarity inverters on L5->L6 diagonal fan-in for even bits 18..30 (placed directly on wire!)
+\foreach \b in {18,20,22,24,26,28,30} {
+    \pgfmathsetmacro{\xm}{((31-\b) + (31-(\b-1)))*0.5*\dx}
+    \node[pinv] at (\xm, -5.5*\dy) {};
+}
+
+% Row 6 (L6): even 2..30 graybar (15)
+\foreach \b in {2,4,...,30} {
+    \node[gbar] at ({(31-\b)*\dx}, -6*\dy) {};
+}
+
+% Row 7 (Sum): bit 0 INV; bits {1,4,10,12,14,16} XOR (6); all other 25 bits XNOR (25)
+\node[pinv] at ({(31-0)*\dx}, -7*\dy) {};
+\foreach \b in {1,4,10,12,14,16} {
+    \pgfmathsetmacro{\x}{(31-\b)*\dx}
+    \node[xor] at (\x, -7*\dy) {};
+    \draw[cteal, line width=0.6pt] (\x-0.08, -7*\dy) -- (\x+0.08, -7*\dy);
+    \draw[cteal, line width=0.6pt] (\x, -7*\dy-0.08) -- (\x, -7*\dy+0.08);
+}
+\foreach \b in {2,3,5,6,7,8,9,11,13,15,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31} {
+    \pgfmathsetmacro{\x}{(31-\b)*\dx}
+    \node[xnor] at (\x, -7*\dy) {};
+    \fill[cnavy] (\x, -7*\dy) circle (1.3pt);
+}
+
+\node[below=5pt, font=\tiny, color=cblk] at ({(31-31)*\dx}, -7*\dy) {$S_{31}$};
+\node[below=5pt, font=\tiny, color=cblk] at ({(31-16)*\dx}, -7*\dy) {$S_{16}$};
+\node[below=5pt, font=\tiny, color=cblk] at ({(31-0)*\dx},  -7*\dy) {$S_{0}$};
+
+% 4. Clean 2-row legend at bottom center
+\begin{scope}[shift={(0.75, -7*\dy - 0.85)}]
+    \node[pg]    at (0.0,  0.00) {}; \node[right=4pt] at (0.0,  0.00) {PG ($32$)};
+    \node[bbar]  at (2.2,  0.00) {}; \node[right=4pt] at (2.2,  0.00) {Black-Bar ($27$)};
+    \node[btrue] at (5.1,  0.00) {}; \node[right=4pt] at (5.1,  0.00) {Black-True ($22$)};
+    \node[gbar]  at (8.2,  0.00) {}; \node[right=4pt] at (8.2,  0.00) {Gray-Bar ($26$)};
+    \node[gtrue] at (11.1, 0.00) {}; \node[right=4pt] at (11.1, 0.00) {Gray-True ($5$)};
+
+    \node[pinv]  at (2.2, -0.52) {}; \node[right=4pt] at (2.2, -0.52) {Inverter ($12$)};
+    \node[xor]   at (5.4, -0.52) {};
+    \draw[cteal, line width=0.6pt] (5.4-0.08, -0.52) -- (5.4+0.08, -0.52);
+    \draw[cteal, line width=0.6pt] (5.4, -0.52-0.08) -- (5.4, -0.52+0.08);
+    \node[right=4pt] at (5.4, -0.52) {XOR ($6$: bits 1, 4, 10, 12, 14, 16)};
+    \node[xnor]  at (10.5, -0.52) {}; \fill[cnavy] (10.5, -0.52) circle (1.3pt);
+    \node[right=4pt] at (10.5, -0.52) {XNOR ($25$)};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

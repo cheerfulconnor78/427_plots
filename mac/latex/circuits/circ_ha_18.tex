@@ -1,0 +1,103 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage[RPvoltages]{circuitikz}
+\usetikzlibrary{positioning,calc}
+
+\begin{document}
+\begin{circuitikz}[
+    scale=0.92, transform shape,
+    every node/.style={font=\small, text=black},
+    line width=0.8pt
+]
+\ctikzset{
+    tripoles/pmos style/emptycircle,
+    transistors/scale=0.84
+}
+
+% ==================== LEFT: INPUTS A, B + INPUT INVERTER (A -> A_bar) ====================
+\draw (0.50, 4.15) node[pmos] (ha_mp0) {};
+\draw (0.50, 1.85) node[nmos] (ha_mn0) {};
+\draw (ha_mp0.S) -- (0.50, 5.20);
+\draw (0.18, 5.20) -- (0.82, 5.20) node[midway, above=2pt] {$V_{\text{DD}}$};
+\draw (ha_mn0.S) -- (0.50, 0.95) node[ground] {};
+\draw (ha_mp0.D) -- (ha_mn0.D) coordinate[midway] (ha_ab) node[circ] {};
+\draw (ha_mp0.G) -- (ha_mn0.G);
+\coordinate (a_inv_g) at ($(ha_mp0.G)!0.5!(ha_mn0.G)$);
+
+% Primary inputs A and B strictly on the far left
+\draw (-1.40, 3.00) node[left] {$A$} -- (-0.65, 3.00) coordinate (a_in) node[circ] {} -- (a_inv_g) node[circ] {};
+\draw (ha_ab) -- ++(0.55,0) node[right] {$\overline{A}$};
+
+% ==================== TOP-RIGHT: 4T XOR (TG + PASS INVERTER) -> SUM ====================
+% Verified against USR_HA_18 (custom_cells.sp):
+%   A = 0 -> TG ON (PMOS gate=A=0, NMOS gate=A_bar=1) -> SUM = B
+%   A = 1 -> TG OFF, vertical inverter active (PMOS src=A=1, NMOS src=A_bar=0) -> SUM = ~B
+\begin{scope}[shift={(4.65, 3.00)}]
+% Top: Compact Transmission Gate (passes B -> SUM when A = 0)
+\draw (0.0, 2.95) node[pmos, rotate=-90] (xtg_p) {};
+\draw (0.0, 2.25) node[nmos, rotate=90]  (xtg_n) {};
+\draw (xtg_p.G) -- ++(0, 0.14) node[above] {$A$};
+\draw (xtg_n.G) -- ++(0,-0.14) node[below] {$\overline{A}$};
+\draw (xtg_p.D) -- (xtg_n.D) coordinate[midway] (tg_l);
+\draw (xtg_p.S) -- (xtg_n.S) coordinate[midway] (tg_r);
+\node[circ] at (tg_l) {};
+\node[circ] at (tg_r) {};
+
+% Bottom: Vertical Pass-Inverter (inverts B -> ~B when A = 1)
+\draw (0.0,-0.80) node[pmos] (xi_p) {};
+\draw (0.0,-2.35) node[nmos] (xi_n) {};
+\draw (xi_p.G) -- (xi_n.G);
+\draw (xi_p.S) -- ++(0, 0.16) node[above] {$A$};
+\draw (xi_n.S) -- ++(0,-0.16) node[below] {$\overline{A}$};
+\draw (xi_p.D) -- (xi_n.D) coordinate[midway] (xi_out) node[circ] {};
+
+% Tie TG output + inverter output -> SUM on the right!
+\draw (tg_r) -- ++(0.65,0) coordinate (sum_r) -- (sum_r |- xi_out) -- (xi_out);
+\coordinate (sum_out) at (sum_r |- 0, 0.35);
+\end{scope}
+
+% Wire B from left cleanly into TG left midpoint AND pass-inverter gate
+\coordinate (xi_g) at ($(xi_p.G)!0.5!(xi_n.G)$);
+\draw (-1.40,-1.05) node[left] {$B$} -- (2.85,-1.05) coordinate (b_split) node[circ] {};
+\draw (b_split) |- (tg_l);
+\draw (b_split |- xi_g) node[circ] {} -- (xi_g) node[circ] {};
+
+% Extend SUM straight out to the right edge (aligned with COUT!)
+\draw (sum_out) node[circ] {} -- (9.35, 0 |- sum_out) node[right] {$\text{SUM}$};
+
+% ==================== BOTTOM-RIGHT: 4T NAND2 + 2T INV -> COUT ====================
+\begin{scope}[shift={(4.35, -4.10)}]
+\draw (0.0, 1.00) node[pmos] (na_p0) {};
+\draw (1.50, 1.00) node[pmos, xscale=-1] (na_p1) {};
+\draw (0.75,-0.95) node[nmos] (na_n1) {};
+\draw (0.75,-2.20) node[nmos] (na_n0) {};
+\draw (na_p0.S) -- (0.0, 2.00) node[circ] {};
+\draw (na_p1.S) -- (1.50, 2.00) node[circ] {};
+\draw (-0.40, 2.00) -- (1.90, 2.00) node[midway, above=2pt] {$V_{\text{DD}}$};
+\draw (na_p0.D) -- (0.0,-0.05) -- (1.50,-0.05) -- (na_p1.D);
+\draw (0.75,-0.05) node[circ] {} -- (na_n1.D);
+\draw (na_n1.S) -- (na_n0.D);
+\draw (na_n0.S) -- (0.75,-3.05) node[ground] {};
+
+% Output inverter -> COUT
+\draw (4.05, 1.00) node[pmos] (co_p) {};
+\draw (4.05,-1.55) node[nmos] (co_n) {};
+\draw (co_p.S) -- (4.05, 2.00);
+\draw (3.73, 2.00) -- (4.37, 2.00) node[midway, above=2pt] {$V_{\text{DD}}$};
+\draw (co_n.S) -- (4.05,-3.05) node[ground] {};
+\draw (co_p.D) -- (co_n.D) coordinate[midway] (co_out) node[circ] {};
+\draw (co_p.G) -- (co_n.G);
+\draw (1.50,-0.05) node[circ] {} -- ++(1.50,0) |- ($(co_p.G)!0.5!(co_n.G)$) node[circ] {};
+\draw (co_out) -- (5.00, 0 |- co_out) node[right] {$C_{\text{out}}$};
+\end{scope}
+
+% Wire A cleanly down left side into NAND2 A gates
+\draw (a_in) -- (-0.65, 0 |- na_n0.G) -- (na_n0.G);
+\draw (-0.65, 0 |- na_p0.G) node[circ] {} -- (na_p0.G);
+
+% Wire B cleanly into NAND2 B gates (over VDD bar -> zero crossings!)
+\draw (b_split) |- (na_n1.G);
+\draw (b_split) -- (6.75,-1.05) |- (na_p1.G);
+
+\end{circuitikz}
+\end{document}

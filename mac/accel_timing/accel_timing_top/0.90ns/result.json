@@ -1,0 +1,14 @@
+{
+  "top": "accel_timing_top",
+  "inputs_hash": "14a51fb7771fa3a7e34ca21bb790aeeb0dea2e77abcea62824bcaf9860d33623",
+  "period_ns": 0.9,
+  "frequency_mhz": 1111.111111111111,
+  "setup_slack_ns": -0.052341,
+  "register_setup_slack_ns": -0.000552,
+  "passed": false,
+  "worst_reported_hold_slack_ns": -0.013778,
+  "area_um2": 11988.720156,
+  "startpoint": "sequencer_cmd_reg_param__1_",
+  "endpoint": "spad_req_wdata[59]",
+  "directory": "build/accel_timing/accel_timing_top/0.90ns"
+}

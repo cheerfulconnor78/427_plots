@@ -1,0 +1,178 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{cblk}{HTML}{1A1D21}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{csub}{HTML}{4A5568}
+\definecolor{clight}{HTML}{F2F5FA}
+\definecolor{cdom}{HTML}{F8FAFC}
+
+\tikzset{
+  >=Stealth,
+  blk/.style={
+    draw=cblk, line width=0.85pt, fill=white,
+    rectangle, align=center, font=\footnotesize,
+    inner sep=5pt, text=cblk
+  },
+  hblk/.style={
+    draw=cnavy, line width=1.05pt, fill=clight,
+    rectangle, align=center, font=\footnotesize\bfseries,
+    inner sep=5pt, text=cnavy
+  },
+  fifo/.style={
+    draw=cnavy, line width=0.9pt, fill=white,
+    rectangle, align=center, font=\scriptsize,
+    inner sep=4pt, text=cblk
+  },
+  bus/.style={draw=cblk, line width=0.85pt, ->},
+  bbus/.style={draw=cblk, line width=0.85pt, <->},
+  nbus/.style={draw=cnavy, line width=0.95pt, ->},
+  nbbus/.style={draw=cnavy, line width=0.95pt, <->},
+  lbl/.style={font=\scriptsize, text=cblk, inner sep=1.5pt, fill=cdom, fill opacity=0.9, text opacity=1},
+  nlbl/.style={font=\scriptsize, text=cnavy, inner sep=1.5pt, fill=white, fill opacity=0.92, text opacity=1},
+  domtitle/.style={font=\small\bfseries, text=cblk, anchor=north west},
+  cdctitle/.style={font=\small\bfseries, text=cnavy, anchor=north},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+% ============================================================
+% 0. EXPLICIT ALIGNED DOMAIN CONTAINERS (Bottom layer)
+% ============================================================
+\fill[cdom] (-2.05, -1.05) rectangle (7.95, 7.25);
+\draw[cblk, line width=0.8pt, dashed] (-2.05, -1.05) rectangle (7.95, 7.25);
+\node[domtitle] at (-1.85, 7.12) {CPU Clock Domain (\texttt{cpu\_clk})};
+
+\fill[clight!55] (8.40, -1.05) rectangle (13.40, 7.25);
+\draw[cnavy, line width=0.85pt, densely dashed] (8.40, -1.05) rectangle (13.40, 7.25);
+\node[cdctitle] at (10.90, 7.12) {CDC (4$\times$ Gray FIFOs)};
+
+\fill[cdom] (14.00, -1.05) rectangle (25.60, 7.25);
+\draw[cblk, line width=0.8pt, dashed] (14.00, -1.05) rectangle (25.60, 7.25);
+\node[domtitle] at (14.20, 7.12) {Accelerator Clock Domain (\texttt{accel\_clk})};
+
+% ============================================================
+% 1. CPU CLOCK DOMAIN (Left: x = 0.0 and x = 5.25)
+% ============================================================
+\node[blk, minimum width=3.35cm, minimum height=1.25cm] (imem) at (0.0, 5.45)
+  {\textbf{IMEM}\\[-1pt]{\scriptsize External SRAM}\\[-1pt]{\scriptsize 16-bit Inst Fetch}};
+
+\node[hblk, minimum width=3.35cm, minimum height=1.55cm] (cpu) at (0.0, 3.00)
+  {16-bit RISC CPU\\[-1pt]{\scriptsize\normalfont\color{cblk}(Custom Core, RF, ALU)}\\[-1pt]{\scriptsize\normalfont\color{csub}LOAD/STOR Bus}};
+
+\node[blk, minimum width=3.35cm, minimum height=1.35cm] (dmem) at (0.0, 0.35)
+  {\textbf{DMEM} (512$\times$16b)\\[-1pt]{\scriptsize + DMA Adapter}\\[-1pt]{\scriptsize Falling-Edge \texttt{\textasciitilde cpu\_clk}}};
+
+\node[hblk, minimum width=3.55cm, minimum height=1.65cm] (csr) at (5.35, 5.45)
+  {CSR File \& Dispatcher\\[-1pt]{\scriptsize\normalfont\color{cblk}\texttt{CMD0..PARAM}, \texttt{CTRL}, \texttt{STAT}}\\[-1pt]{\scriptsize\normalfont\color{csub}64b Snapshot $|$ 1 Live Cmd}};
+
+\node[blk, minimum width=3.55cm, minimum height=1.35cm] (mmio) at (5.35, 3.00)
+  {\textbf{MMIO Decoder}\\[-1pt]{\scriptsize\texttt{0xFF00--0xFF05}}\\[-1pt]{\scriptsize Normal Addr $\to$ DMEM}};
+
+\node[blk, minimum width=3.55cm, minimum height=1.45cm] (dmacpu) at (5.35, 0.35)
+  {\textbf{CPU-Side DMA FSM}\\[-1pt]{\scriptsize\texttt{OPCODE == 0}}\\[-1pt]{\scriptsize\color{csub}Word-Serialized Transfer}};
+
+% ============================================================
+% 2. CDC BOUNDARY (Center: x = 10.90)
+% ============================================================
+\node[fifo, minimum width=3.95cm, minimum height=1.05cm] (f_cmd) at (10.90, 5.80)
+  {\textbf{Cmd Async FIFO} (64b, D=2)\\[-1pt]{\scriptsize\color{csub}\{PARAM, CMD2, CMD1, CMD0\}}};
+
+\node[fifo, minimum width=3.95cm, minimum height=1.05cm] (f_rsp) at (10.90, 4.40)
+  {\textbf{Resp Async FIFO} (16b, D=2)\\[-1pt]{\scriptsize\color{csub}\{13'b0, error\_code[2:0]\}}};
+
+\node[blk, minimum width=3.95cm, minimum height=1.05cm, draw=cnavy, fill=white] (rstsync) at (10.90, 2.95)
+  {\textbf{\color{cnavy}Coordinated Reset Sync}\\[-1pt]{\scriptsize\texttt{reset\_release} + 2-FF Peer-Up}};
+
+\node[fifo, minimum width=3.95cm, minimum height=1.05cm] (f_dreq) at (10.90, 1.40)
+  {\textbf{DMA Req FIFO} (24b, D=2)\\[-1pt]{\scriptsize\color{csub}\{wr, spad\_addr[6:0], wdata[15:0]\}}};
+
+\node[fifo, minimum width=3.95cm, minimum height=1.05cm] (f_drsp) at (10.90, 0.00)
+  {\textbf{DMA Resp FIFO} (16b, D=2)\\[-1pt]{\scriptsize\color{csub}\{rdata[15:0] / write\_ack\}}};
+
+% ============================================================
+% 3. ACCELERATOR CLOCK DOMAIN (Right: x = 16.50 and x = 23.20)
+% ============================================================
+\node[blk, minimum width=3.65cm, minimum height=1.55cm] (actrl) at (16.50, 5.10)
+  {\textbf{Accel Controller}\\[-1pt]{\scriptsize\texttt{IDLE $\to$ ISSUE $\to$ EXEC $\to$ RESP}}\\[-1pt]{\scriptsize\color{csub}Decode \texttt{OPCODE[1:0]}}};
+
+\node[blk, minimum width=3.65cm, minimum height=1.35cm] (mux) at (16.50, 2.90)
+  {\textbf{Per-Bank SPAD Mux}\\[-1pt]{\scriptsize 4 Independent Bank Ports}\\[-1pt]{\scriptsize\color{csub}1 Global Active Owner}};
+
+\node[blk, minimum width=3.65cm, minimum height=1.40cm] (dmaep) at (16.50, 0.70)
+  {\textbf{Remote DMA Endpoint}\\[-1pt]{\scriptsize SPAD Req/Ack Adapter}\\[-1pt]{\scriptsize\color{csub}Single-Boundary Crossing}};
+
+\node[hblk, minimum width=3.95cm, minimum height=1.40cm] (mac) at (23.20, 5.65)
+  {3-Stage Booth MAC\\[-1pt]{\scriptsize\normalfont\color{cblk}16$\times$16 + 4:2 CSA + HC32}\\[-1pt]{\scriptsize\normalfont\color{csub}\texttt{OP=1} $|$ Seq + Shift/Rnd/Sat}};
+
+\node[hblk, minimum width=3.95cm, minimum height=1.35cm] (cim) at (23.20, 3.95)
+  {Digital CIM Macro\\[-1pt]{\scriptsize\normalfont\color{cblk}8$\times$2b 6T SRAM + De Morgan}\\[-1pt]{\scriptsize\normalfont\color{csub}\texttt{OP=3} $|$ 8 MACs/Cycle}};
+
+\node[hblk, minimum width=3.95cm, minimum height=1.30cm] (cordic) at (23.20, 2.30)
+  {16-bit Iterative CORDIC\\[-1pt]{\scriptsize\normalfont\color{cblk}Rotation \& Vectoring}\\[-1pt]{\scriptsize\normalfont\color{csub}\texttt{OP=2} $|$ sin/cos, atan2, hypot}};
+
+\node[hblk, minimum width=3.95cm, minimum height=1.50cm] (spad) at (23.20, 0.45)
+  {4-Bank 6T Scratchpad\\[-1pt]{\scriptsize\normalfont\color{cblk}\texttt{spad4}: 4$\times$32$\times$16b (128 W)}\\[-1pt]{\scriptsize\normalfont\color{csub}\texttt{addr=\{bank[1:0], row[4:0]\}}}};
+
+% ============================================================
+% INTERCONNECTIONS — CPU DOMAIN
+% ============================================================
+\draw[bbus] (cpu.north) -- node[lbl, right=3pt] {16b} (imem.south);
+\draw[bbus] (cpu.east) -- node[lbl, above=2pt] {16b R/W} (mmio.west);
+\draw[bbus] (mmio.north) -- node[lbl, right=3pt] {\texttt{0xFF00--05}} (csr.south);
+\draw[bbus] (mmio.south) -- ++(0,-0.65) -| node[lbl, pos=0.25, above=2pt] {DMEM Access} ($(dmem.north)+(0.55,0)$);
+\draw[bbus] (dmacpu.west) -- node[lbl, align=center, above=2pt] {16b R/W\\[-1pt]9b Addr} (dmem.east);
+
+% Dispatcher -> CPU-Side DMA (clean vertical channel inside CPU domain at x = 7.50)
+\draw[nbus] ($(csr.east)+(0,-0.55)$) -- (7.50, 4.90) -- (7.50, 0.78) -- ($(dmacpu.east)+(0,0.43)$);
+\node[nlbl, fill=cdom] at (7.50, 1.85) {\texttt{OP=0}};
+
+% ============================================================
+% INTERCONNECTIONS — CDC BOUNDARY (Clean wide gaps)
+% ============================================================
+% Command & Response FIFOs
+\draw[nbus] ($(csr.east)+(0,0.35)$) -- node[nlbl, above=2pt] {\texttt{OP!=0}} (f_cmd.west);
+\draw[nbus] (f_cmd.east) -- (13.70, 5.80) |- ($(actrl.west)+(0,0.35)$);
+
+\draw[nbus] ($(actrl.west)+(0,-0.35)$) -- (13.70, 4.75) |- (f_rsp.east);
+\draw[nbus] (f_rsp.west) -- (8.18, 4.40) |- ($(csr.east)+(0,-0.10)$);
+
+% DMA Req & Resp FIFOs
+\draw[nbus] ($(dmacpu.east)+(0,0.12)$) -- (8.18, 0.47) |- (f_dreq.west);
+\draw[nbus] (f_dreq.east) -- (13.70, 1.40) |- ($(dmaep.west)+(0,0.30)$);
+
+\draw[nbus] ($(dmaep.west)+(0,-0.30)$) -- (13.70, 0.40) |- (f_drsp.east);
+\draw[nbus] (f_drsp.west) -- (8.18, 0.00) |- ($(dmacpu.east)+(0,-0.35)$);
+
+% Reset Release lines (pointing cleanly to each domain boundary)
+\draw[draw=cnavy, densely dotted, line width=0.85pt, ->] (rstsync.west) -- (7.98, 2.95) node[nlbl, above=2pt, pos=0.55] {\texttt{cpu\_rst}};
+\draw[draw=cnavy, densely dotted, line width=0.85pt, ->] (rstsync.east) -- (13.98, 2.95) node[nlbl, above=2pt, pos=0.55] {\texttt{accel\_rst}};
+
+% ============================================================
+% INTERCONNECTIONS — ACCELERATOR DOMAIN (Clean dual-spine corridor)
+% ============================================================
+% Spine 1 (x = 19.85): Accel Controller <-> Compute Units (Cmd / Done)
+\draw[draw=cnavy, line width=0.95pt, <-] (actrl.east) -- node[nlbl, fill=cdom, above=2pt] {Cmd/Done} (19.85, 5.10);
+\fill[cnavy] (19.85, 5.10) circle (1.5pt);
+\draw[nbus] (19.85, 5.10) |- ($(mac.west)+(0,0.22)$);
+\draw[nbus] (19.85, 5.10) |- ($(cim.west)+(0,0.24)$);
+\draw[nbus] (19.85, 5.10) |- ($(cordic.west)+(0,0.24)$);
+
+% DMA Endpoint <-> SPAD Mux
+\draw[bbus] (dmaep.north) -- node[lbl, right=3pt] {Port Req/Rsp} (mux.south);
+
+% Spine 2 (x = 20.40): SPAD Mux <-> Compute Units (SPAD R/W)
+\draw[draw=cblk, line width=0.85pt, <-] ($(mux.east)+(0,0.22)$) -- node[lbl, above=2pt, pos=0.42] {SPAD R/W} (20.40, 3.12);
+\fill[cblk] (20.40, 3.12) circle (1.5pt);
+\draw[bus] (20.40, 3.12) |- ($(mac.west)+(0,-0.30)$);
+\draw[bus] (20.40, 3.12) |- ($(cim.west)+(0,-0.24)$);
+\draw[bus] (20.40, 3.12) |- ($(cordic.west)+(0,-0.24)$);
+
+% SPAD Mux <-> SPAD4 (4 independent bank ports, routed cleanly below)
+\draw[nbbus] ($(mux.east)+(0,-0.32)$) -- (19.15, 2.58) -- (19.15, 0.45) -- node[nlbl, fill=cdom, above=2pt, pos=0.50] {4$\times$ Bank Ports} (spad.west);
+
+\end{tikzpicture}
+\end{document}

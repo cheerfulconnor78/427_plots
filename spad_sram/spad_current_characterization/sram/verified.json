@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "cell": "sram",
+    "top": "spad",
+    "inputs": {
+      "build/spad_current_characterization/current.gds": "7f2e0e22ffd28daf0583fae6c94ba5948152a7a4a8b70c5b4869cb395213fd3f",
+      "build/spad_current_characterization/current_source.net": "d766e0761fe07280a2681b30bfc9979e8db33316ce7767694e6917ca13c8e3e4",
+      "/afs/umich.edu/class/eecs427/f26/group2/FINAL/DIR/spad/layout/layout.oa": "51778ac33ec2536ba9378edf6ac42bee851e80f0a053d8d1586dbcbdd95d21d5",
+      "/afs/umich.edu/class/eecs427/f26/group2/FINAL/DIR/spad_periph/layout/layout.oa": "bdb6eb6ced8829e32a6085b1ccb7b8806f1cf07a15c29929f8fca800753b1d9d"
+    },
+    "snapshots": {
+      "layout.gds": "7f2e0e22ffd28daf0583fae6c94ba5948152a7a4a8b70c5b4869cb395213fd3f",
+      "source.net": "d766e0761fe07280a2681b30bfc9979e8db33316ce7767694e6917ca13c8e3e4"
+    }
+  },
+  "drc_sha256": "6702dbad921d70ea86a18d0e1022c86456ab9ed570c4e5a98e12d146e57cc15e",
+  "lvs_sha256": "ff89ccf21405dfb471ced0c7226d3570df99721fb9ea934e6ccce852ef455bcd"
+}

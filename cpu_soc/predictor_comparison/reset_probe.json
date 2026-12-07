@@ -1,0 +1,485 @@
+{
+  "trace": [
+    {
+      "pc": 0,
+      "ins": 53604,
+      "wb": [
+        1,
+        100
+      ],
+      "flags": null,
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 1,
+      "ins": 16449,
+      "wb": null,
+      "flags": null,
+      "store": [
+        100,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 2,
+      "ins": 20737,
+      "wb": [
+        1,
+        101
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 3,
+      "ins": 16961,
+      "wb": null,
+      "flags": null,
+      "store": [
+        101,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 4,
+      "ins": 20737,
+      "wb": [
+        1,
+        102
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 5,
+      "ins": 17217,
+      "wb": null,
+      "flags": null,
+      "store": [
+        102,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 6,
+      "ins": 20737,
+      "wb": [
+        1,
+        103
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 7,
+      "ins": 17473,
+      "wb": null,
+      "flags": null,
+      "store": [
+        103,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 8,
+      "ins": 20737,
+      "wb": [
+        1,
+        104
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 9,
+      "ins": 17729,
+      "wb": null,
+      "flags": null,
+      "store": [
+        104,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 10,
+      "ins": 20737,
+      "wb": [
+        1,
+        105
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 11,
+      "ins": 17985,
+      "wb": null,
+      "flags": null,
+      "store": [
+        105,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 12,
+      "ins": 20737,
+      "wb": [
+        1,
+        106
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 13,
+      "ins": 18241,
+      "wb": null,
+      "flags": null,
+      "store": [
+        106,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 14,
+      "ins": 20737,
+      "wb": [
+        1,
+        107
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 15,
+      "ins": 18497,
+      "wb": null,
+      "flags": null,
+      "store": [
+        107,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 16,
+      "ins": 20737,
+      "wb": [
+        1,
+        108
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 17,
+      "ins": 18753,
+      "wb": null,
+      "flags": null,
+      "store": [
+        108,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 18,
+      "ins": 20737,
+      "wb": [
+        1,
+        109
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 19,
+      "ins": 19009,
+      "wb": null,
+      "flags": null,
+      "store": [
+        109,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 20,
+      "ins": 20737,
+      "wb": [
+        1,
+        110
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 21,
+      "ins": 19265,
+      "wb": null,
+      "flags": null,
+      "store": [
+        110,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 22,
+      "ins": 20737,
+      "wb": [
+        1,
+        111
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 23,
+      "ins": 19521,
+      "wb": null,
+      "flags": null,
+      "store": [
+        111,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 24,
+      "ins": 20737,
+      "wb": [
+        1,
+        112
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 25,
+      "ins": 19777,
+      "wb": null,
+      "flags": null,
+      "store": [
+        112,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 26,
+      "ins": 20737,
+      "wb": [
+        1,
+        113
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 27,
+      "ins": 20033,
+      "wb": null,
+      "flags": null,
+      "store": [
+        113,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 28,
+      "ins": 20737,
+      "wb": [
+        1,
+        114
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 29,
+      "ins": 20289,
+      "wb": null,
+      "flags": null,
+      "store": [
+        114,
+        0
+      ],
+      "load": null
+    },
+    {
+      "pc": 30,
+      "ins": 20737,
+      "wb": [
+        1,
+        115
+      ],
+      "flags": [
+        0,
+        0,
+        0
+      ],
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 31,
+      "ins": 56833,
+      "wb": [
+        14,
+        1
+      ],
+      "flags": null,
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 32,
+      "ins": 65535,
+      "wb": [
+        15,
+        65280
+      ],
+      "flags": null,
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 33,
+      "ins": 12287,
+      "wb": [
+        15,
+        65535
+      ],
+      "flags": null,
+      "store": null,
+      "load": null
+    },
+    {
+      "pc": 34,
+      "ins": 20047,
+      "wb": null,
+      "flags": null,
+      "store": [
+        65535,
+        1
+      ],
+      "load": null
+    }
+  ],
+  "memory": {
+    "100": 0,
+    "101": 0,
+    "102": 0,
+    "103": 0,
+    "104": 0,
+    "105": 0,
+    "106": 0,
+    "107": 0,
+    "108": 0,
+    "109": 0,
+    "110": 0,
+    "111": 0,
+    "112": 0,
+    "113": 0,
+    "114": 0,
+    "65535": 1
+  },
+  "regs": [
+    0,
+    115,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    65535
+  ]
+}

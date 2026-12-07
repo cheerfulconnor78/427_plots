@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "corner": "TT",
+  "vdd": 1.0,
+  "temp_c": 25,
+  "vectors": 12,
+  "stage1_input_to_d_ps": 947.7199999999968,
+  "stage2_clock_to_d_ps": 1406.4000000000015,
+  "output_clock_to_q_ps": 361.4179999999987,
+  "scope": "12-vector full-PEX characterization; sampled maximum, not exhaustive worst case or setup/hold characterization",
+  "pex_sha256": {
+    "BOOTHPP_ACC.pex.netlist": "3aaa8b405368a42d53e47c8a599d0d2c10d61805e99879db36e5e8f794b3feb7",
+    "BOOTHPP_ACC.pex.netlist.BOOTHPP_ACC.pxi": "e1e89087393755ec5214a376f222c785ef5909d07945a6a5b4856162818cb848",
+    "BOOTHPP_ACC.pex.netlist.pex": "2cf3a5b5bbbb9e3fcec129d7ce07e05b780fab1262ee3d23501f5fdbf2764ea8"
+  },
+  "inputs": {
+    "cell": "multiplier",
+    "top": "BOOTHPP_ACC",
+    "inputs": {
+      "Calibre/LVS/BOOTHPP_ACC_RUN/BOOTHPP_ACC.calibre.db": "698df2f9391b610b24f33aa9bfafa8928833b5aa5a5969ca2ad5d306ec773d54",
+      "Calibre/LVS/BOOTHPP_ACC_RUN/BOOTHPP_ACC.src.net": "b96edfe72a0e6c9e608c91fe82aa085861ebc479b20ea3cc3454e14c65e1146e"
+    },
+    "snapshots": {
+      "layout.gds": "698df2f9391b610b24f33aa9bfafa8928833b5aa5a5969ca2ad5d306ec773d54",
+      "source.net": "b96edfe72a0e6c9e608c91fe82aa085861ebc479b20ea3cc3454e14c65e1146e"
+    }
+  }
+}

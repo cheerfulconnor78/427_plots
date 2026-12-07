@@ -1,0 +1,321 @@
+{
+  "scope": "Functional-mode RTL CDC review only; default FIFO depths=2",
+  "status": "RTL_CDC_CLOSED_WITH_REVIEWED_EXCEPTIONS",
+  "physical_signoff": "OPEN: routed Gray-bus/synchronizer timing, reset distribution and custom macro timing/LVS not verified",
+  "issues": [],
+  "review_record_sha256": "e9d7770a91064eb002a2746b2d9ace52d3f668ef557159dfbc43ffc090408131",
+  "source_sha256": {
+    "cpu/alu.sv": "9455934d15ac569873c8ce9178a074e3b0508c095ac35f3dc0ff47a43d55a8d9",
+    "cpu/decode.sv": "ba378d8e234e8391e8e6044e5586e76fecac02646497c51b84e3d8695681436e",
+    "cpu/ireg.sv": "a696bca6ae8f1d28cd85d028a0a9d152e2e7f4da976cdd6d2215607ffb36fa22",
+    "cpu/psr.sv": "1062f2f8de6d351026070ad56a3cab91a735ae009f9eff055807e9012e1ad6ec",
+    "cpu/regfile.sv": "a744a7404c151a2568cb647b125effe0909c180e86163a4a4f7d7a21d6045587",
+    "cpu/shifter.sv": "1b4b73ece7315f53f306aefedc259ab8f8a433c1961889d099a57690fe2e467a",
+    "cpu/pc.sv": "24352529410af59769d4dd706312fdaa2713134531ce4b651ad78922a2dd26f4",
+    "cpu/cpu.sv": "36614b3e6911af365af1c5d9241b579b44a17eb4b945c0ed21163ea6b529b124",
+    "cpu/ISA.svh": "e9566f298a5220ab8dcbd778a9f927286fae0064ad0139bc587dde191daa3481",
+    "accelerator/accel_csr.sv": "f97435259ca821d35d0b079daddc878a5345910dfd4745f7f5e653c3717b3918",
+    "accelerator/async_fifo.sv": "f64b3b39c92476ee9b5a6ce98959323963c9f07aea3acc2611570a0d3b227880",
+    "accelerator/acc_defs.svh": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "accelerator/accel_controller.sv": "aeb1810ea1eba8b268c66e1c844405c556f474ae8f8360b6c43fb3bd8c4514f4",
+    "accelerator/dma.sv": "5bbfa8ec4b8da982e9885884f2f8ae36838c23222fc1fd7e2cf2deba1c8c7350",
+    "accelerator/mac_subsystem.sv": "eb40430be2d521740c297fad1d4d06afae99421f945d48742ca22492a7ba4f05",
+    "accelerator/dmem_dma_adapter.sv": "913f41eab517ca6a59dd11012867cada21715101ee43ee71dc69108ccbfe90fb",
+    "accelerator/accel_exec_sequencer.sv": "983a40b3753fd6076e2e8bcb309155bc2179d51adb72551bd9b98e833b4d6eed",
+    "accelerator/mac.sv": "919c380ab0204b90d085210eb488ad86f60a1e43b21116684669999bc1f969e9",
+    "accelerator/reset_release.sv": "07fd0c598a1ede345d1368488c788f8a4ecb868476ac792a9da588c7953806fc",
+    "accelerator/soc.sv": "dc41180f4f7af2fb96dd474c0a43da4d6b6e7f8e04b86d52295d083c8372bcc1",
+    "accelerator/soc_spad.sv": "c080391d4810bd89c66f4ad98f5cc8d5bcb5f803448b2af0c6bade41f2abb56c",
+    "accelerator/memory/scratchpad.sv": "503669ec7037d247b4b7e09fb024864c12222ca8f2f8e77ebc8094f58613a095",
+    "accelerator/memory/spad.sv": "9ae6a2c96fe8e8115e6d90880bfb9dbb68d1f594e09815239dce99bb3e00ca6b",
+    "cdc/fifo_signoff_top.sv": "4190460a6f40a54f4d14a83dfedbcf20ae84f4dc8f676898ae8be41f5c5d783b"
+  },
+  "evidence_sha256": {
+    "cdc_cdc_setup_check.rpt": "b14e88926609003b806a6a91148e3c6a9ddb0289b04dc57ec7fc12a74e83760f",
+    "cdc_cdc_verify_struct.rpt": "aeaf9b177cd7799ecfc3c44265cdf95ee31393c6869ea772aff290081186bb18",
+    "cdc_cdc_verify.rpt": "d91925596d22324151cc1531a335187cae6774979fe12099396620a4860ae514",
+    "fifo_cdc_cdc_setup_check.rpt": "4d6c873b5e3f40b02bdb6b2282ba18e8bcd8e2322201b00474f4d5bd781aaa80",
+    "fifo_cdc_cdc_verify_struct.rpt": "0504a9048f65c53646f8a09055b128febc0cf51adc5e4c7763d700efbdb88fd2",
+    "fifo_cdc_cdc_verify.rpt": "d651afda3c486bed81a4275cd69654eadf7a269e91b321f1736bc69c59d19a2c",
+    "scratchpad_test.log": "4c3d5604d35c3f6e9f93807bd30468dc1ac3d03de24b5bc9ba1641b0658cafef",
+    "mac_scratchpad_fast_test.log": "41b3dabe19cab6a40cb6fa10d3cbd809cfe0240dfdbfd5d990ccd336cb8d1d74",
+    "mac_scratchpad_slow_test.log": "fa3b4a6886f9e52049e1ffa6667f9ab90995680bfe41c64aa67f1b90adcc5789",
+    "soc_spad_fast_test.log": "5d3067344d984f6244dd9853f6e3e51d0f30cb43b40d44c27e916b813ac74b59",
+    "soc_spad_slow_test.log": "429a25678ba900e04fa0d5ff222fa09c92539442ca1935fff9356ffb81ce7c29",
+    "soc_spad_equal_test.log": "408e126db3eba9a2f10450dec0998dfe74787e97e9cdeb0c08dce6af153f5533",
+    "soc_spad_reset_test.log": "f21c927f95aaffc653507064285d1acf0fcc6fec910a5b71dcc47a3208c59a9d"
+  },
+  "checker_sha256": "49d5fe48f6260b3588efd364b3d9922e355ef2d8be557674c69aa29f7f22f206",
+  "configuration_sha256": {
+    "cdc/run_spyglass.tcl": "03b124a13501cfd48c2700ade450bcf017c6cd33de80274d95ed2827202a6135",
+    "cdc/run_fifo_spyglass.tcl": "0888c4e2f821baf89a4653815d58aa5f7ea59f5037c1eef5708067efa807ade6",
+    "cdc/soc_spad.sgdc": "275f895ecdc9bde4761a16f934876e2612c0f2e6254cbef45d82e1ce468fc79f",
+    "cdc/fifo_signoff.sgdc": "4992d0057325df6055553782f55963b22d0939f9fe5f59968ee943702f80e2d7"
+  },
+  "reviewed_messages": [
+    {
+      "rule": "WarnAnalyzeBBox",
+      "disposition": "expected tool/model limitation",
+      "message": "[53]     WarnAnalyzeBBox    WarnAnalyzeBBox    Warning     accelerator/memory/spad.sv    5       10    Design Unit 'spad' has empty definition"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[4]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                     81      1000    WORK_async_fifo_16_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[5]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                     81      1000    WORK_async_fifo_64_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[6]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                     81      1000    WORK_async_fifo_24_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "WRN_1024",
+      "disposition": "expected tool/model limitation",
+      "message": "[0]      WRN_1024                WRN_1024                Warning             accelerator/mac.sv                                                                            55      1000    signed argument 'a' passed to $signed system function call"
+    },
+    {
+      "rule": "WRN_1024",
+      "disposition": "expected tool/model limitation",
+      "message": "[1]      WRN_1024                WRN_1024                Warning             accelerator/mac.sv                                                                            56      1000    signed argument 'a' passed to $signed system function call"
+    },
+    {
+      "rule": "WarnAnalyzeBBox",
+      "disposition": "expected tool/model limitation",
+      "message": "[112]    WarnAnalyzeBBox    WarnAnalyzeBBox    Warning     accelerator/memory/spad.sv    5       10    Design Unit 'spad' has empty definition"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[3]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                       81      1000    WORK_async_fifo_16_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[4]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                       81      1000    WORK_async_fifo_64_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[5]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                       81      1000    WORK_async_fifo_24_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "WRN_1024",
+      "disposition": "expected tool/model limitation",
+      "message": "[1]      WRN_1024                WRN_1024                Warning             accelerator/mac.sv                                                                              55      1000    signed argument 'a' passed to $signed system function call"
+    },
+    {
+      "rule": "WRN_1024",
+      "disposition": "expected tool/model limitation",
+      "message": "[2]      WRN_1024                WRN_1024                Warning             accelerator/mac.sv                                                                              56      1000    signed argument 'a' passed to $signed system function call"
+    },
+    {
+      "review_id": "controller-state",
+      "rule": "Ac_conv01",
+      "disposition": "IDLE consumes command-empty; RESPONSE consumes response-full. These are independent conservative FIFO status flags used in distinct FSM states, not samples of one coherent control bus.",
+      "message": "[110]    Ac_conv01               Convergence       Warning     accelerator/accel_controller.sv                                                                                65      2     4 synchronizers (soc_spad.core.\\integrated.subsystem .controller.command_fifo.wsync.stage1[1:0],soc_spad.core.\\integrated.subsystem .controller.response_fifo.rsync.stage1[1:0]) converge on flop 'soc_spad.core.\\integrated.subsystem .controller.state[0]'"
+    },
+    {
+      "review_id": "dma-cpu-state",
+      "rule": "Ac_conv01",
+      "disposition": "Request-full, response-empty and command-FIFO availability independently stall distinct transactions/states. Accepted FIFO transfers alone advance the protocol; no common-cycle relationship between flags is required.",
+      "message": "[10A]    Ac_conv01               Convergence       Warning     accelerator/dma.sv                                                                                             133     2     6 synchronizers (soc_spad.core.\\integrated.subsystem .transfer.requests.rsync.stage1[1:0],soc_spad.core.\\integrated.subsystem .transfer.responses.wsync.stage1[1:0] ...) converge on flop 'soc_spad.core.\\integrated.subsystem .transfer.state[0]'"
+    },
+    {
+      "review_id": "dma-remote-state",
+      "rule": "Ac_conv01",
+      "disposition": "A_IDLE checks request-empty; A_REPLY checks response-full. Commands are buffered before execution and the response is held until accepted. Independent FIFO progress does not require coherent flag arrival.",
+      "message": "[10D]    Ac_conv01               Convergence       Warning     accelerator/dma.sv                                                                                             160     2     4 synchronizers (soc_spad.core.\\integrated.subsystem .transfer.requests.wsync.stage1[1:0],soc_spad.core.\\integrated.subsystem .transfer.responses.rsync.stage1[1:0]) converge on flop 'soc_spad.core.\\integrated.subsystem .transfer.remote_state[0]'"
+    },
+    {
+      "review_id": "pointer-data-reset-cpu",
+      "rule": "Reset_sync04",
+      "disposition": "The reported destinations are bits of a Gray-pointer data synchronizer, not separately generated functional reset roots. Their D pins carry Gray data; both reset pins share the final registered local reset. Requires passing Gray proofs and synchronized-deassertion evidence.",
+      "message": "[36]     Reset_sync04                              Warning     accelerator/async_fifo.sv                                                                                      17      10    Asynchronous reset signal 'soc_spad.arst' is synchronized at least twice (at 'soc_spad.core.\\integrated.subsystem .transfer.requests.rsync.stage1[1]' and 'soc_spad.core.\\integrated.subsystem .transfer.requests.rsync.stage1[0]') relative to clock signal 'soc_spad.cpu_clk'"
+    },
+    {
+      "review_id": "pointer-data-reset-accel",
+      "rule": "Reset_sync04",
+      "disposition": "The reported destinations are bits of a Gray-pointer data synchronizer, not separately generated functional reset roots. Their D pins carry Gray data; both reset pins share the final registered local reset. Requires passing Gray proofs and synchronized-deassertion evidence.",
+      "message": "[37]     Reset_sync04                              Warning     accelerator/async_fifo.sv                                                                                      17      10    Asynchronous reset signal 'soc_spad.arst' is synchronized at least twice (at 'soc_spad.core.\\integrated.subsystem .transfer.requests.wsync.stage1[1]' and 'soc_spad.core.\\integrated.subsystem .transfer.requests.wsync.stage1[0]') relative to clock signal 'soc_spad.accel_clk'"
+    },
+    {
+      "review_id": "startup-reset-accel",
+      "rule": "Reset_sync04",
+      "disposition": "The startup synchronizer and final reset-release pipe have different roles. Only the final ready_release flop drives core resets. Peer-up only releases the final pipe after local initialization; it is monotonic until global arst asserts. No independently released resets reconverge in functional core logic. Requires startup/reset regression and final reset synchronizer evidence.",
+      "message": "[38]     Reset_sync04                              Warning     accelerator/reset_release.sv                                                                                   6       10    Asynchronous reset signal 'soc_spad.arst' is synchronized at least twice (at 'soc_spad.accel_ready_release.release_pipe[0]' and 'soc_spad.cpu_up_sync.stage1[0]') relative to clock signal 'soc_spad.accel_clk'"
+    },
+    {
+      "review_id": "startup-reset-cpu",
+      "rule": "Reset_sync04",
+      "disposition": "The startup synchronizer and final reset-release pipe have different roles. Only the final ready_release flop drives core resets. Peer-up only releases the final pipe after local initialization; it is monotonic until global arst asserts. No independently released resets reconverge in functional core logic. Requires startup/reset regression and final reset synchronizer evidence.",
+      "message": "[39]     Reset_sync04                              Warning     accelerator/reset_release.sv                                                                                   6       10    Asynchronous reset signal 'soc_spad.arst' is synchronized at least twice (at 'soc_spad.cpu_ready_release.release_pipe[0]' and 'soc_spad.accel_up_sync.stage1[0]') relative to clock signal 'soc_spad.cpu_clk'"
+    },
+    {
+      "rule": "WarnAnalyzeBBox",
+      "disposition": "expected tool/model limitation",
+      "message": "[11B]    WarnAnalyzeBBox    WarnAnalyzeBBox    Warning     accelerator/memory/spad.sv    5       10    Design Unit 'spad' has empty definition"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[3]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                81      1000    WORK_async_fifo_16_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[4]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                81      1000    WORK_async_fifo_64_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[5]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                81      1000    WORK_async_fifo_24_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "WRN_1024",
+      "disposition": "expected tool/model limitation",
+      "message": "[1]      WRN_1024                WRN_1024                Warning             accelerator/mac.sv                                                                       55      1000    signed argument 'a' passed to $signed system function call"
+    },
+    {
+      "rule": "WRN_1024",
+      "disposition": "expected tool/model limitation",
+      "message": "[2]      WRN_1024                WRN_1024                Warning             accelerator/mac.sv                                                                       56      1000    signed argument 'a' passed to $signed system function call"
+    },
+    {
+      "review_id": "controller-state",
+      "rule": "Ac_conv01",
+      "disposition": "IDLE consumes command-empty; RESPONSE consumes response-full. These are independent conservative FIFO status flags used in distinct FSM states, not samples of one coherent control bus.",
+      "message": "[110]    Ac_conv01               Convergence                Warning     accelerator/accel_controller.sv                                                                         65      2     4 synchronizers (soc_spad.core.\\integrated.subsystem .controller.command_fifo.wsync.stage1[1:0],soc_spad.core.\\integrated.subsystem .controller.response_fifo.rsync.stage1[1:0]) converge on flop 'soc_spad.core.\\integrated.subsystem .controller.state[0]'"
+    },
+    {
+      "review_id": "dma-cpu-state",
+      "rule": "Ac_conv01",
+      "disposition": "Request-full, response-empty and command-FIFO availability independently stall distinct transactions/states. Accepted FIFO transfers alone advance the protocol; no common-cycle relationship between flags is required.",
+      "message": "[10A]    Ac_conv01               Convergence                Warning     accelerator/dma.sv                                                                                      133     2     6 synchronizers (soc_spad.core.\\integrated.subsystem .transfer.requests.rsync.stage1[1:0],soc_spad.core.\\integrated.subsystem .transfer.responses.wsync.stage1[1:0] ...) converge on flop 'soc_spad.core.\\integrated.subsystem .transfer.state[0]'"
+    },
+    {
+      "review_id": "dma-remote-state",
+      "rule": "Ac_conv01",
+      "disposition": "A_IDLE checks request-empty; A_REPLY checks response-full. Commands are buffered before execution and the response is held until accepted. Independent FIFO progress does not require coherent flag arrival.",
+      "message": "[10D]    Ac_conv01               Convergence                Warning     accelerator/dma.sv                                                                                      160     2     4 synchronizers (soc_spad.core.\\integrated.subsystem .transfer.requests.wsync.stage1[1:0],soc_spad.core.\\integrated.subsystem .transfer.responses.rsync.stage1[1:0]) converge on flop 'soc_spad.core.\\integrated.subsystem .transfer.remote_state[0]'"
+    },
+    {
+      "rule": "Ac_datahold01a",
+      "disposition": "replaced by passing same-width/depth isolated FIFO proof",
+      "message": "[118]    Ac_datahold01a          Ac_sync Data Enable Seq    Warning     accelerator/async_fifo.sv                                                                               49      2     Synchronized crossing: destination flop 'soc_spad.core.\\integrated.subsystem .transfer.requests.f.data_out[23:0]', clocked by 'soc_spad.accel_clk', source flop 'soc_spad.core.\\integrated.subsystem .transfer.requests.f.mem[1:0][23:0]', clocked by 'soc_spad.cpu_clk'. Data-enable sequencing check: Partially-Proved"
+    },
+    {
+      "rule": "Ac_datahold01a",
+      "disposition": "replaced by passing same-width/depth isolated FIFO proof",
+      "message": "[119]    Ac_datahold01a          Ac_sync Data Enable Seq    Warning     accelerator/async_fifo.sv                                                                               49      2     Synchronized crossing: destination flop 'soc_spad.core.\\integrated.subsystem .controller.command_fifo.f.data_out[63:0]', clocked by 'soc_spad.accel_clk', source flop 'soc_spad.core.\\integrated.subsystem .controller.command_fifo.f.mem[1:0][63:0]', clocked by 'soc_spad.cpu_clk'. Data-enable sequencing check: Partially-Proved"
+    },
+    {
+      "review_id": "pointer-data-reset-cpu",
+      "rule": "Reset_sync04",
+      "disposition": "The reported destinations are bits of a Gray-pointer data synchronizer, not separately generated functional reset roots. Their D pins carry Gray data; both reset pins share the final registered local reset. Requires passing Gray proofs and synchronized-deassertion evidence.",
+      "message": "[36]     Reset_sync04                                       Warning     accelerator/async_fifo.sv                                                                               17      10    Asynchronous reset signal 'soc_spad.arst' is synchronized at least twice (at 'soc_spad.core.\\integrated.subsystem .transfer.requests.rsync.stage1[1]' and 'soc_spad.core.\\integrated.subsystem .transfer.requests.rsync.stage1[0]') relative to clock signal 'soc_spad.cpu_clk'"
+    },
+    {
+      "review_id": "pointer-data-reset-accel",
+      "rule": "Reset_sync04",
+      "disposition": "The reported destinations are bits of a Gray-pointer data synchronizer, not separately generated functional reset roots. Their D pins carry Gray data; both reset pins share the final registered local reset. Requires passing Gray proofs and synchronized-deassertion evidence.",
+      "message": "[37]     Reset_sync04                                       Warning     accelerator/async_fifo.sv                                                                               17      10    Asynchronous reset signal 'soc_spad.arst' is synchronized at least twice (at 'soc_spad.core.\\integrated.subsystem .transfer.requests.wsync.stage1[1]' and 'soc_spad.core.\\integrated.subsystem .transfer.requests.wsync.stage1[0]') relative to clock signal 'soc_spad.accel_clk'"
+    },
+    {
+      "review_id": "startup-reset-accel",
+      "rule": "Reset_sync04",
+      "disposition": "The startup synchronizer and final reset-release pipe have different roles. Only the final ready_release flop drives core resets. Peer-up only releases the final pipe after local initialization; it is monotonic until global arst asserts. No independently released resets reconverge in functional core logic. Requires startup/reset regression and final reset synchronizer evidence.",
+      "message": "[38]     Reset_sync04                                       Warning     accelerator/reset_release.sv                                                                            6       10    Asynchronous reset signal 'soc_spad.arst' is synchronized at least twice (at 'soc_spad.accel_ready_release.release_pipe[0]' and 'soc_spad.cpu_up_sync.stage1[0]') relative to clock signal 'soc_spad.accel_clk'"
+    },
+    {
+      "review_id": "startup-reset-cpu",
+      "rule": "Reset_sync04",
+      "disposition": "The startup synchronizer and final reset-release pipe have different roles. Only the final ready_release flop drives core resets. Peer-up only releases the final pipe after local initialization; it is monotonic until global arst asserts. No independently released resets reconverge in functional core logic. Requires startup/reset regression and final reset synchronizer evidence.",
+      "message": "[39]     Reset_sync04                                       Warning     accelerator/reset_release.sv                                                                            6       10    Asynchronous reset signal 'soc_spad.arst' is synchronized at least twice (at 'soc_spad.cpu_ready_release.release_pipe[0]' and 'soc_spad.accel_up_sync.stage1[0]') relative to clock signal 'soc_spad.cpu_clk'"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[2]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                              81      1000    WORK_async_fifo_64_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[3]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                              81      1000    WORK_async_fifo_24_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[4]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                              81      1000    WORK_async_fifo_16_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[5]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                              81      1000    WORK_async_fifo_1_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[1]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                                81      1000    WORK_async_fifo_64_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[2]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                                81      1000    WORK_async_fifo_24_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[3]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                                81      1000    WORK_async_fifo_16_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[4]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                                81      1000    WORK_async_fifo_1_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "Reset_sync04",
+      "disposition": "pointer data bits, not independent functional reset roots",
+      "message": "[2E]     Reset_sync04                              Warning     accelerator/async_fifo.sv                                                                                                       17      10    Asynchronous reset signal 'fifo_signoff_top.arst' is synchronized at least twice (at 'fifo_signoff_top.bit_fifo.rsync.stage1[1]' and 'fifo_signoff_top.bit_fifo.rsync.stage1[0]') relative to clock signal 'fifo_signoff_top.cpu_clk'"
+    },
+    {
+      "rule": "Reset_sync04",
+      "disposition": "pointer data bits, not independent functional reset roots",
+      "message": "[2F]     Reset_sync04                              Warning     accelerator/async_fifo.sv                                                                                                       17      10    Asynchronous reset signal 'fifo_signoff_top.arst' is synchronized at least twice (at 'fifo_signoff_top.bit_fifo.wsync.stage1[1]' and 'fifo_signoff_top.bit_fifo.wsync.stage1[0]') relative to clock signal 'fifo_signoff_top.accel_clk'"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[1]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                         81      1000    WORK_async_fifo_64_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[2]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                         81      1000    WORK_async_fifo_24_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[3]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                         81      1000    WORK_async_fifo_16_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "SYNTH_5143",
+      "disposition": "expected tool/model limitation",
+      "message": "[4]      SYNTH_5143                                      SynthesisWarning    accelerator/async_fifo.sv                                                                         81      1000    WORK_async_fifo_1_2 -> Initial block is ignored for synthesis"
+    },
+    {
+      "rule": "Reset_sync04",
+      "disposition": "pointer data bits, not independent functional reset roots",
+      "message": "[2E]     Reset_sync04                                       Warning     accelerator/async_fifo.sv                                                                                                17      10    Asynchronous reset signal 'fifo_signoff_top.arst' is synchronized at least twice (at 'fifo_signoff_top.bit_fifo.rsync.stage1[1]' and 'fifo_signoff_top.bit_fifo.rsync.stage1[0]') relative to clock signal 'fifo_signoff_top.cpu_clk'"
+    },
+    {
+      "rule": "Reset_sync04",
+      "disposition": "pointer data bits, not independent functional reset roots",
+      "message": "[2F]     Reset_sync04                                       Warning     accelerator/async_fifo.sv                                                                                                17      10    Asynchronous reset signal 'fifo_signoff_top.arst' is synchronized at least twice (at 'fifo_signoff_top.bit_fifo.wsync.stage1[1]' and 'fifo_signoff_top.bit_fifo.wsync.stage1[0]') relative to clock signal 'fifo_signoff_top.accel_clk'"
+    }
+  ]
+}

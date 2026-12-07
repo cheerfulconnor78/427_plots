@@ -1,0 +1,35 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{cgrid}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=4pt, bar width=18pt, area legend,
+  width=9.6cm, height=5.5cm,
+  ymin=0, ymax=240,
+  enlarge x limits=0.25,
+  ylabel={Time [ps]},
+  title={Pulsed-Latch Pulse Width and Hold Margins},
+  title style={font=\normalsize\bfseries},
+  xtick={0,1,2},
+  xticklabels={{Pulse Width},{Stage-2 Hold},{Stage-3 Hold}},
+  xticklabel style={align=center, font=\footnotesize},
+  yticklabel style={font=\footnotesize},
+  ymajorgrids=true, grid style={dotted, cgrid},
+  axis lines*=left,
+  nodes near coords,
+  nodes near coords style={font=\scriptsize\bfseries, color=cblk},
+  legend style={at={(0.97,0.97)}, anchor=north east, legend columns=2, /tikz/every even column/.append style={column sep=6pt}, font=\footnotesize, draw=cgrid, fill=white},
+]
+\addplot[fill=cnavy, draw=none] coordinates {(0,189) (1,149) (2,97)}; \addlegendentry{TT (1.0\,V, 25$^\circ$C)}
+\addplot[fill=cteal, draw=none] coordinates {(0,133) (1,99)  (2,67)}; \addlegendentry{FF (1.1\,V, 0$^\circ$C)}
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cred}{HTML}{9E2A2B}
+\definecolor{cgrn}{HTML}{2D6A4F}
+\definecolor{camb}{HTML}{B5651D}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{cgray}{HTML}{64748B}
+\definecolor{cgrid}{HTML}{CBD5E1}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=8.4cm, height=5.4cm,
+  xmin=0.76, xmax=1.14, xtick={0.8,0.9,1.0,1.1},
+  ymin=35, ymax=112, ytick={40,60,80,100},
+  xlabel={Supply Voltage $V_{\mathrm{DD}}$ [V]},
+  ylabel={Energy Efficiency [TOPS/W]},
+  tick label style={font=\footnotesize}, label style={font=\small},
+  title={Post-PEX Energy Efficiency vs.\ Supply Voltage $V_{\mathrm{DD}}$},
+  title style={font=\small\bfseries},
+  grid=major, grid style={dotted, cgrid},
+]
+  \addplot[cgrn, line width=1.6pt, mark=square*, mark size=2.6pt] table[x=vdd, y=tops_w] {data/cim_vdd_sweep.dat};
+  \node[font=\footnotesize\bfseries, cgrn, anchor=south west] at (axis cs:0.808,99) {98.0\,TOPS/W};
+  \node[font=\footnotesize\bfseries, cgrn, anchor=south west] at (axis cs:0.908,77) {75.8\,TOPS/W};
+  \node[font=\footnotesize\bfseries, cgrn, anchor=south west] at (axis cs:1.008,61) {59.5\,TOPS/W};
+  \node[font=\footnotesize\bfseries, cgrn, anchor=north east] at (axis cs:1.105,44.5) {47.5\,TOPS/W};
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,12 @@
+{
+  "predictor": "fntbt",
+  "period_ns": 3.7,
+  "frequency_mhz": 270.27027027027026,
+  "setup_slack_ns": 0.001019,
+  "worst_reported_hold_slack_ns": 0.0,
+  "clock_violations": [],
+  "passed": true,
+  "total_area_um2": 26078.617062,
+  "standard_cell_area_um2": 6474.240109000002,
+  "directory": "build/predictor_comparison/clock_search/fntbt/3.700ns"
+}

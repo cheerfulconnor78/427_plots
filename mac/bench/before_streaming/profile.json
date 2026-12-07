@@ -1,0 +1,38 @@
+[
+  {
+    "workload": "fir4_valid",
+    "total_cpu_cycles": 790,
+    "dma_active_cycles": 342,
+    "mac_active_cycles": 80,
+    "host_between_commands_cycles": 368,
+    "dma_fraction": 0.43291139240506327,
+    "mac_fraction": 0.10126582278481013
+  },
+  {
+    "workload": "matvec_2x3",
+    "total_cpu_cycles": 410,
+    "dma_active_cycles": 160,
+    "mac_active_cycles": 36,
+    "host_between_commands_cycles": 214,
+    "dma_fraction": 0.3902439024390244,
+    "mac_fraction": 0.08780487804878048
+  },
+  {
+    "workload": "kalman_state_update_q14",
+    "total_cpu_cycles": 425,
+    "dma_active_cycles": 125,
+    "mac_active_cycles": 32,
+    "host_between_commands_cycles": 268,
+    "dma_fraction": 0.29411764705882354,
+    "mac_fraction": 0.07529411764705882
+  },
+  {
+    "workload": "mac_bias_q14",
+    "total_cpu_cycles": 244,
+    "dma_active_cycles": 87,
+    "mac_active_cycles": 18,
+    "host_between_commands_cycles": 139,
+    "dma_fraction": 0.35655737704918034,
+    "mac_fraction": 0.07377049180327869
+  }
+]

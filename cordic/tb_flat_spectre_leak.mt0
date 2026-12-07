@@ -1,0 +1,5 @@
+$ Simulator: spectre (ver. 24.1.0.371.isr8)
+.title '// True Spectre Post-PEX Quiescent Leakage of CORDICLIB/cordic_lean_flat (TT 1.0 V, 25 C)'
+i_leak p_leak_uw temper alter# 
+-1.17688e-05 11.7688 25 1 
+

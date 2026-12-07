@@ -1,0 +1,81 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cslat}{HTML}{64748B}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    line width=0.8pt,
+    color=cblk,
+    blk/.style={draw=cblk, fill=white,
+                minimum width=2.4cm, minimum height=1.5cm,
+                align=center, line width=0.85pt},
+    reg/.style={draw=cnavy, fill=white,
+                minimum width=0.72cm, minimum height=1.5cm,
+                align=center, line width=0.95pt},
+    smallblk/.style={draw=cblk, fill=white,
+                     minimum width=1.6cm, minimum height=0.62cm,
+                     align=center, font=\footnotesize, line width=0.8pt},
+    bus/.style={->, line width=0.9pt, color=cblk},
+    clk/.style={->, line width=0.75pt, color=cnavy}
+]
+
+% ==================== MAIN 3-STAGE PIPELINE ====================
+\node[blk] (s1) at (0, 0) {Radix-4 Booth\\\& Dadda Tree};
+\node[reg, right=0.85cm of s1] (r1) {\rotatebox{90}{\footnotesize Pulsed Latch}};
+\node[blk, right=0.85cm of r1] (s2) {4:2 CSA\\Accumulator};
+\node[reg, right=0.85cm of s2] (r2) {\rotatebox{90}{\footnotesize Stage-2 Reg}};
+\node[blk, right=0.85cm of r2] (s3) {32-bit\\Han-Carlson};
+\node[reg, right=0.85cm of s3] (r3) {\rotatebox{90}{\footnotesize Out Reg}};
+
+% Inputs
+\draw[bus] ($(s1.west)+(-1.1, 0.35)$) node[left] {$A[15:0]$} -- ($(s1.west)+(0, 0.35)$);
+\draw[bus] ($(s1.west)+(-1.1,-0.35)$) node[left] {$B[15:0]$} -- ($(s1.west)+(0,-0.35)$);
+
+% Inter-stage carry-save & output buses
+\draw[bus] ($(s1.east)+(0, 0.28)$) -- node[above, font=\scriptsize] {$S_1$} ($(r1.west)+(0, 0.28)$);
+\draw[bus] ($(s1.east)+(0,-0.28)$) -- node[below, font=\scriptsize] {$C_1$} ($(r1.west)+(0,-0.28)$);
+
+\draw[bus] ($(r1.east)+(0, 0.28)$) -- ($(s2.west)+(0, 0.28)$);
+\draw[bus] ($(r1.east)+(0,-0.28)$) -- ($(s2.west)+(0,-0.28)$);
+
+\draw[bus] ($(s2.east)+(0, 0.28)$) -- node[above, font=\scriptsize] {$S_2$} ($(r2.west)+(0, 0.28)$);
+\draw[bus] ($(s2.east)+(0,-0.28)$) -- node[below, font=\scriptsize] {$C_2$} ($(r2.west)+(0,-0.28)$);
+
+\draw[bus] ($(r2.east)+(0, 0.28)$) -- ($(s3.west)+(0, 0.28)$);
+\draw[bus] ($(r2.east)+(0,-0.28)$) -- ($(s3.west)+(0,-0.28)$);
+
+\draw[bus] (s3.east) -- (r3.west);
+\draw[bus] (r3.east) -- ++(0.95, 0) node[right] {$Y[31:0]$};
+
+% Stage-2 Carry-Save Accumulator Feedback Loop
+\node[smallblk, below=0.85cm of s2] (acc) {Clear / Mask};
+\draw[bus] ($(r2.east)+(0.32,0.28)$) |- (acc.east);
+\fill[cblk] ($(r2.east)+(0.32,0.28)$) circle (1.3pt);
+\draw[bus] (acc.west) -| ($(s2.west)+(-0.32,-0.55)$) -- ($(s2.west)+(0,-0.55)$);
+\draw[bus] ($(acc.south)+(0,-0.32)$) node[below=1pt, font=\scriptsize] {\texttt{clear}} -- (acc.south);
+
+% Simple clock & pulse-generator feed
+\node[smallblk, draw=cnavy, text=cnavy, below=0.85cm of r1] (pgen) {Pulse Gen};
+\draw[clk] (pgen.north) -- (r1.south);
+\coordinate (clkline) at ($(s1.south)+(-1.1,-2.25)$);
+\draw[clk] (clkline) node[left, font=\footnotesize, text=cnavy] {\texttt{clk}} -| (pgen.south);
+\draw[clk] (clkline -| pgen.south) -| (r2.south);
+\draw[clk] (clkline -| r2.south)   -| (r3.south);
+\fill[cnavy] (clkline -| pgen.south) circle (1.3pt);
+\fill[cnavy] (clkline -| r2.south)   circle (1.3pt);
+
+% Clean stage headers (no boxes!)
+\draw[dashed, color=cslat!65, line width=0.6pt] ($(r1.north)+(0,0.18)$) -- ++(0,0.55);
+\draw[dashed, color=cslat!65, line width=0.6pt] ($(r2.north)+(0,0.18)$) -- ++(0,0.55);
+\node[above=0.40cm of s1, font=\footnotesize\bfseries, text=cnavy] {Stage 1};
+\node[above=0.40cm of s2, font=\footnotesize\bfseries, text=cnavy] {Stage 2};
+\node[above=0.40cm of s3, font=\footnotesize\bfseries, text=cnavy] {Stage 3};
+
+\end{tikzpicture}
+\end{document}

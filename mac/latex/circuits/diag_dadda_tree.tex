@@ -1,0 +1,86 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cslat}{HTML}{64748B}
+\definecolor{cgrid}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    line width=0.85pt,
+    color=cblk,
+    pp/.style={draw=cblk, fill=white, minimum height=0.52cm, minimum width=1.65cm,
+               align=center, font=\footnotesize, line width=0.85pt},
+    comp/.style={draw=cnavy, fill=cnavy!6, minimum height=1.25cm, minimum width=2.35cm,
+                 align=center, font=\small\bfseries, text=cnavy, line width=1.0pt},
+    outb/.style={draw=cblk, fill=white, minimum height=1.10cm, minimum width=2.10cm,
+                 align=center, font=\small, line width=0.95pt},
+    arr/.style={->, line width=0.85pt, color=cblk},
+    carr/.style={->, line width=0.9pt, color=cnavy}
+]
+
+% ==================== COLUMN 1: 8 RADIX-4 BOOTH PARTIAL PRODUCTS ====================
+% Grouped cleanly into two sets of 4 (PP0..PP3 and PP4..PP7)
+\node[font=\footnotesize\bfseries, text=cnavy] at (0.0, 3.85) {8 Booth Partial Products};
+
+% Top group of 4: PP0..PP3
+\node[pp] (pp0) at (0.0,  3.05) {$\text{PP}_0$ \scriptsize$(2^0)$};
+\node[pp] (pp1) at (0.0,  2.35) {$\text{PP}_1$ \scriptsize$(2^2)$};
+\node[pp] (pp2) at (0.0,  1.65) {$\text{PP}_2$ \scriptsize$(2^4)$};
+\node[pp] (pp3) at (0.0,  0.95) {$\text{PP}_3$ \scriptsize$(2^6)$};
+
+% Bottom group of 4: PP4..PP7
+\node[pp] (pp4) at (0.0, -0.55) {$\text{PP}_4$ \scriptsize$(2^8)$};
+\node[pp] (pp5) at (0.0, -1.25) {$\text{PP}_5$ \scriptsize$(2^{10})$};
+\node[pp] (pp6) at (0.0, -1.95) {$\text{PP}_6$ \scriptsize$(2^{12})$};
+\node[pp] (pp7) at (0.0, -2.65) {$\text{PP}_7$ \scriptsize$(2^{14})$};
+
+% ==================== COLUMN 2: LEVEL 1 — TWO PARALLEL 4:2 COMPRESSORS (8 -> 4) ====================
+\node[font=\footnotesize\bfseries, text=cnavy] at (4.15, 3.85) {Level 1 ($8 \to 4$)};
+
+\node[comp] (c1a) at (4.15,  2.00) {4:2 Reduction\\[-1pt]\scriptsize\normalfont(Cols 6--27)};
+\node[comp] (c1b) at (4.15, -1.60) {4:2 Reduction\\[-1pt]\scriptsize\normalfont(Cols 10--27)};
+
+% Clean orthogonal routing PP0..PP3 -> c1a
+\draw[arr] (pp0.east) -- ++(0.95, 0) |- ($(c1a.west)+(0,  0.42)$);
+\draw[arr] (pp1.east) -- ++(0.60, 0) |- ($(c1a.west)+(0,  0.14)$);
+\draw[arr] (pp2.east) -- ++(0.60, 0) |- ($(c1a.west)+(0, -0.14)$);
+\draw[arr] (pp3.east) -- ++(0.95, 0) |- ($(c1a.west)+(0, -0.42)$);
+
+% Clean orthogonal routing PP4..PP7 -> c1b
+\draw[arr] (pp4.east) -- ++(0.95, 0) |- ($(c1b.west)+(0,  0.42)$);
+\draw[arr] (pp5.east) -- ++(0.60, 0) |- ($(c1b.west)+(0,  0.14)$);
+\draw[arr] (pp6.east) -- ++(0.60, 0) |- ($(c1b.west)+(0, -0.14)$);
+\draw[arr] (pp7.east) -- ++(0.95, 0) |- ($(c1b.west)+(0, -0.42)$);
+
+% ==================== COLUMN 3: LEVEL 2 — FINAL 4:2 COMPRESSOR (4 -> 2) ====================
+\node[font=\footnotesize\bfseries, text=cnavy] at (8.55, 3.85) {Level 2 ($4 \to 2$)};
+
+\node[comp, minimum height=1.60cm] (c2) at (8.55, 0.20) {4:2 Reduction\\[-1pt]\scriptsize\normalfont(Cols 2--30)};
+
+% Outputs of Level 1 (SA, CA and SB, CB) cleanly into Level 2
+\draw[arr]  ($(c1a.east)+(0,  0.26)$) -- node[above, font=\scriptsize] {$S_A$} ++(0.95, 0) |- ($(c2.west)+(0,  0.52)$);
+\draw[carr] ($(c1a.east)+(0, -0.26)$) -- node[below, font=\scriptsize, text=cnavy] {$C_A$} ++(0.60, 0) |- ($(c2.west)+(0,  0.18)$);
+
+\draw[arr]  ($(c1b.east)+(0,  0.26)$) -- node[above, font=\scriptsize] {$S_B$} ++(0.60, 0) |- ($(c2.west)+(0, -0.18)$);
+\draw[carr] ($(c1b.east)+(0, -0.26)$) -- node[below, font=\scriptsize, text=cnavy] {$C_B$} ++(0.95, 0) |- ($(c2.west)+(0, -0.52)$);
+
+% ==================== COLUMN 4: STAGE-1 CARRY-SAVE OUTPUT ====================
+\node[font=\footnotesize\bfseries, text=cnavy] at (12.85, 3.85) {Stage-1 Latch};
+
+\node[outb] (latch) at (12.85, 0.20) {Pulsed Latch\\[-1pt]\scriptsize(61-bit)};
+
+\draw[arr]  ($(c2.east)+(0,  0.30)$) -- node[above=2pt, font=\scriptsize, fill=white, inner sep=1pt] {$S_1[31:0]$} ($(latch.west)+(0,  0.30)$);
+\draw[carr] ($(c2.east)+(0, -0.30)$) -- node[below=2pt, font=\scriptsize, text=cnavy, fill=white, inner sep=1pt] {$C_1[31:0]$} ($(latch.west)+(0, -0.30)$);
+
+% Subtle vertical stage dividers
+\draw[dashed, color=cgrid, line width=0.65pt] (2.05, 3.60) -- (2.05, -3.15);
+\draw[dashed, color=cgrid, line width=0.65pt] (6.35, 3.60) -- (6.35, -3.15);
+\draw[dashed, color=cgrid, line width=0.65pt] (10.75, 3.60) -- (10.75, -3.15);
+
+\end{tikzpicture}
+\end{document}

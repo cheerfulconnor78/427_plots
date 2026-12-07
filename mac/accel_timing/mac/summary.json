@@ -1,0 +1,50 @@
+{
+  "top": "mac",
+  "resolution_ns": null,
+  "best_passing": {
+    "top": "mac",
+    "inputs_hash": "14a51fb7771fa3a7e34ca21bb790aeeb0dea2e77abcea62824bcaf9860d33623",
+    "period_ns": 1.0,
+    "frequency_mhz": 1000.0,
+    "setup_slack_ns": 0.000138,
+    "register_setup_slack_ns": 0.000679,
+    "passed": true,
+    "worst_reported_hold_slack_ns": 0.009993,
+    "area_um2": 4674.240051,
+    "startpoint": "b[1] (input port clocked by clk)",
+    "endpoint": "s1_low_product_reg_23_",
+    "directory": "build/accel_timing/mac/1.00ns"
+  },
+  "adjacent_failing": null,
+  "points": [
+    {
+      "top": "mac",
+      "inputs_hash": "14a51fb7771fa3a7e34ca21bb790aeeb0dea2e77abcea62824bcaf9860d33623",
+      "period_ns": 1.0,
+      "frequency_mhz": 1000.0,
+      "setup_slack_ns": 0.000138,
+      "register_setup_slack_ns": 0.000679,
+      "passed": true,
+      "worst_reported_hold_slack_ns": 0.009993,
+      "area_um2": 4674.240051,
+      "startpoint": "b[1] (input port clocked by clk)",
+      "endpoint": "s1_low_product_reg_23_",
+      "directory": "build/accel_timing/mac/1.00ns"
+    },
+    {
+      "top": "mac",
+      "inputs_hash": "14a51fb7771fa3a7e34ca21bb790aeeb0dea2e77abcea62824bcaf9860d33623",
+      "period_ns": 1.25,
+      "frequency_mhz": 800.0,
+      "setup_slack_ns": 0.00083,
+      "register_setup_slack_ns": 0.001131,
+      "passed": true,
+      "worst_reported_hold_slack_ns": 0.009144,
+      "area_um2": 4564.799986,
+      "startpoint": "b[13] (input port clocked by clk)",
+      "endpoint": "s1_high_product_reg_22_",
+      "directory": "build/accel_timing/mac/1.25ns"
+    }
+  ],
+  "qualification": "Goal probes only; MAC minimum not searched"
+}

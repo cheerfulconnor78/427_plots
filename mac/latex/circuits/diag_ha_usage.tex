@@ -1,0 +1,60 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cslat}{HTML}{64748B}
+\definecolor{cgrid}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    line width=0.85pt,
+    color=cblk,
+    fa/.style={draw=cblk, fill=white,
+               minimum width=2.60cm, minimum height=1.05cm,
+               align=center, line width=0.95pt},
+    ha/.style={draw=cnavy, fill=cnavy!6,
+               minimum width=2.35cm, minimum height=1.05cm,
+               align=center, line width=1.0pt},
+    arr/.style={->, line width=0.85pt, color=cblk},
+    carr/.style={->, line width=0.9pt, color=cnavy}
+]
+
+% ==================== LEFT: DADDA STAGE 4 (Cols 3..30) ====================
+\node[font=\footnotesize\bfseries, text=cnavy] at (0.0, 2.85) {(a) Dadda Stage 4 (Cols 3--30)};
+
+\node[ha] (ha_d) at (0.0, 0.0) {\textbf{HA}};
+\draw[arr] ($(ha_d.north)+(-0.65, 0.90)$) node[above, font=\footnotesize] {$S_{\text{S3}}[i]$} -- ($(ha_d.north)+(-0.65, 0)$);
+\draw[arr] ($(ha_d.north)+( 0.65, 0.90)$) node[above, font=\footnotesize] {$C_{\text{S3}}[i-1]$} -- ($(ha_d.north)+( 0.65, 0)$);
+
+\draw[arr]  ($(ha_d.south)+( 0.45, 0)$) -- ++(0,-0.95) node[below, font=\footnotesize] {$\text{Sum}[i]$};
+\draw[carr] ($(ha_d.south)+(-0.45, 0)$) -- ++(0,-0.40) -| (-1.75,-1.48) node[below, font=\footnotesize, text=cnavy] {$\text{Carry}[i+1]$};
+
+% Subtle vertical divider
+\draw[dashed, color=cgrid, line width=0.7pt] (2.85, 3.05) -- (2.85, -2.75);
+
+% ==================== RIGHT: STAGE-2 4:2 CSA BIT 0 ====================
+\begin{scope}[xshift=7.15cm]
+\node[font=\footnotesize\bfseries, text=cnavy] at (0.0, 2.85) {(b) 4:2 CSA Bit 0};
+
+\node[fa] (fa1) at (-0.25,  0.65) {\textbf{FA 1}};
+\node[ha] (ha2) at ( 0.25, -1.20) {\textbf{HA}};
+
+\draw[arr] ($(fa1.north)+(-0.90, 0.85)$) node[above, font=\footnotesize] {$S_1[0]$} -- ($(fa1.north)+(-0.90, 0)$);
+\draw[arr] ($(fa1.north)+( 0.00, 0.85)$) node[above, font=\footnotesize] {$C_1[0]$} -- ($(fa1.north)+( 0.00, 0)$);
+\draw[arr] ($(fa1.north)+( 0.90, 0.85)$) node[above, font=\footnotesize] {$S_{\text{acc}}[0]$} -- ($(fa1.north)+( 0.90, 0)$);
+\draw[arr] (1.85, 2.025) node[above, font=\footnotesize] {$C_{\text{acc}}[0]$} -- (1.85, -0.25) -| ($(ha2.north)+(0.55, 0)$);
+
+\draw[arr]  ($(fa1.south)+(0.25, 0)$) -- ($(ha2.north)+(-0.25, 0)$);
+\draw[carr] (fa1.west) -- ++(-1.10, 0) node[left, font=\footnotesize\bfseries, text=cnavy] {$C_{\text{out}}$};
+\draw[dashed, color=cslat, line width=0.75pt] (ha2.east) -- ++(0.65, 0) node[right, font=\footnotesize, text=cslat] {$C_{\text{in}} = 0$};
+
+\draw[arr]  ($(ha2.south)+( 0.40, 0)$) -- ++(0,-0.75) node[below, font=\footnotesize] {$S_{\text{next}}[0]$};
+\draw[carr] ($(ha2.south)+(-0.40, 0)$) -- ++(0,-0.32) -| (-1.55,-2.48) node[below, font=\footnotesize, text=cnavy] {$C_{\text{next}}[1]$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

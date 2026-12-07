@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "workload": "fir4_valid",
+      "before_ns": 7900.0,
+      "after_ns": 5740.0,
+      "dma_change_speedup": 1.3763066202090593,
+      "new_speedup_vs_cpu": 1.7665505226480835
+    },
+    {
+      "workload": "matvec_2x3",
+      "before_ns": 4100.0,
+      "after_ns": 3380.0,
+      "dma_change_speedup": 1.21301775147929,
+      "new_speedup_vs_cpu": 1.5355029585798816
+    },
+    {
+      "workload": "kalman_state_update_q14",
+      "before_ns": 4250.0,
+      "after_ns": 3850.0,
+      "dma_change_speedup": 1.103896103896104,
+      "new_speedup_vs_cpu": 2.6623376623376624
+    },
+    {
+      "workload": "mac_bias_q14",
+      "before_ns": 2440.0,
+      "after_ns": 2120.0,
+      "dma_change_speedup": 1.150943396226415,
+      "new_speedup_vs_cpu": 3.4245283018867925
+    }
+  ],
+  "aggregate_dma_change_speedup": 1.2385685884691848
+}

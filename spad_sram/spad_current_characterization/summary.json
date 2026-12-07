@@ -1,0 +1,224 @@
+[
+  {
+    "status": "PASS",
+    "corner": "ff",
+    "vdd": 1.1,
+    "temp_c": 0,
+    "period_ns": 2.0,
+    "quick": true,
+    "max_clock_to_read_80pct_ps": 311.90310999999974,
+    "max_clock_to_storage_flip_50pct_ps": 238.3827499999998,
+    "max_clock_fall_to_precharge_98pct_ps": 321.8053599999993,
+    "min_precharge_vdd_fraction": 0.9971344836363635,
+    "read_voltage_failures": 0,
+    "storage_voltage_failures": 0,
+    "storage_checks": 32,
+    "failure_counts": {},
+    "timing": [
+      {
+        "cycle": 1,
+        "wl_50pct_ps": 168.00520999999966,
+        "sae_50pct_ps": 231.96214999999955,
+        "sae_minus_wl_ps": 63.95693999999987
+      },
+      {
+        "cycle": 3,
+        "wl_50pct_ps": 174.34768999999977,
+        "sae_50pct_ps": 231.33554999999916,
+        "sae_minus_wl_ps": 56.98785999999939
+      }
+    ],
+    "deck": "/afs/umich.edu/class/eecs427/f26/group2/FINAL/verilog/build/spad_current_characterization/sram/char_ff_2p000ns_quick.sp"
+  },
+  {
+    "status": "PASS",
+    "corner": "ss",
+    "vdd": 0.9,
+    "temp_c": 125,
+    "period_ns": 2.0,
+    "quick": true,
+    "max_clock_to_read_80pct_ps": 735.6830999999999,
+    "max_clock_to_storage_flip_50pct_ps": 574.9681800000003,
+    "max_clock_fall_to_precharge_98pct_ps": 657.1730399999988,
+    "min_precharge_vdd_fraction": 0.9951917177777778,
+    "read_voltage_failures": 0,
+    "storage_voltage_failures": 0,
+    "storage_checks": 32,
+    "failure_counts": {},
+    "timing": [
+      {
+        "cycle": 1,
+        "wl_50pct_ps": 394.51485999999943,
+        "sae_50pct_ps": 539.6828599999994,
+        "sae_minus_wl_ps": 145.168
+      },
+      {
+        "cycle": 3,
+        "wl_50pct_ps": 405.3622799999993,
+        "sae_50pct_ps": 540.0471499999987,
+        "sae_minus_wl_ps": 134.68486999999936
+      }
+    ],
+    "deck": "/afs/umich.edu/class/eecs427/f26/group2/FINAL/verilog/build/spad_current_characterization/sram/char_ss_2p000ns_quick.sp"
+  },
+  {
+    "status": "PASS",
+    "corner": "tt",
+    "vdd": 1.0,
+    "temp_c": 25,
+    "period_ns": 1.0,
+    "quick": false,
+    "max_clock_to_read_80pct_ps": 457.5053999999998,
+    "max_clock_to_storage_flip_50pct_ps": 354.9136099999993,
+    "max_clock_fall_to_precharge_98pct_ps": 427.5858699999998,
+    "min_precharge_vdd_fraction": 0.986741487,
+    "read_voltage_failures": 0,
+    "storage_voltage_failures": 0,
+    "storage_checks": 64,
+    "failure_counts": {},
+    "timing": [
+      {
+        "cycle": 1,
+        "wl_50pct_ps": 245.2926499999997,
+        "sae_50pct_ps": 338.7173299999997,
+        "sae_minus_wl_ps": 93.42468000000004
+      },
+      {
+        "cycle": 3,
+        "wl_50pct_ps": 245.20382999999984,
+        "sae_50pct_ps": 337.61399999999963,
+        "sae_minus_wl_ps": 92.41016999999982
+      },
+      {
+        "cycle": 5,
+        "wl_50pct_ps": 252.5785699999992,
+        "sae_50pct_ps": 337.0381699999994,
+        "sae_minus_wl_ps": 84.45960000000022
+      },
+      {
+        "cycle": 7,
+        "wl_50pct_ps": 252.52210999999872,
+        "sae_50pct_ps": 337.0008799999989,
+        "sae_minus_wl_ps": 84.47877000000021
+      }
+    ],
+    "deck": "/afs/umich.edu/class/eecs427/f26/group2/FINAL/verilog/build/spad_current_characterization/sram/char_tt_1p000ns.sp"
+  },
+  {
+    "status": "PASS",
+    "corner": "tt",
+    "vdd": 1.0,
+    "temp_c": 25,
+    "period_ns": 1.25,
+    "quick": false,
+    "max_clock_to_read_80pct_ps": 457.3524899999996,
+    "max_clock_to_storage_flip_50pct_ps": 354.7651600000008,
+    "max_clock_fall_to_precharge_98pct_ps": 425.5465299999997,
+    "min_precharge_vdd_fraction": 0.995544783,
+    "read_voltage_failures": 0,
+    "storage_voltage_failures": 0,
+    "storage_checks": 64,
+    "failure_counts": {},
+    "timing": [
+      {
+        "cycle": 1,
+        "wl_50pct_ps": 245.4143699999997,
+        "sae_50pct_ps": 339.0590299999999,
+        "sae_minus_wl_ps": 93.64466000000019
+      },
+      {
+        "cycle": 3,
+        "wl_50pct_ps": 245.39090999999942,
+        "sae_50pct_ps": 337.6357099999998,
+        "sae_minus_wl_ps": 92.24480000000038
+      },
+      {
+        "cycle": 5,
+        "wl_50pct_ps": 252.66237999999927,
+        "sae_50pct_ps": 337.03157999999877,
+        "sae_minus_wl_ps": 84.36919999999952
+      },
+      {
+        "cycle": 7,
+        "wl_50pct_ps": 252.5458999999982,
+        "sae_50pct_ps": 336.91619999999807,
+        "sae_minus_wl_ps": 84.37029999999987
+      }
+    ],
+    "deck": "/afs/umich.edu/class/eecs427/f26/group2/FINAL/verilog/build/spad_current_characterization/sram/char_tt_1p250ns.sp"
+  },
+  {
+    "status": "PASS",
+    "corner": "tt",
+    "vdd": 1.0,
+    "temp_c": 25,
+    "period_ns": 1.25,
+    "quick": true,
+    "max_clock_to_read_80pct_ps": 457.3524899999996,
+    "max_clock_to_storage_flip_50pct_ps": 351.27227999999997,
+    "max_clock_fall_to_precharge_98pct_ps": 426.5603199999996,
+    "min_precharge_vdd_fraction": 0.995560158,
+    "read_voltage_failures": 0,
+    "storage_voltage_failures": 0,
+    "storage_checks": 32,
+    "failure_counts": {},
+    "timing": [
+      {
+        "cycle": 1,
+        "wl_50pct_ps": 245.4143699999997,
+        "sae_50pct_ps": 339.0590299999999,
+        "sae_minus_wl_ps": 93.64466000000019
+      },
+      {
+        "cycle": 3,
+        "wl_50pct_ps": 252.66907999999975,
+        "sae_50pct_ps": 337.1161799999993,
+        "sae_minus_wl_ps": 84.44709999999954
+      }
+    ],
+    "deck": "/afs/umich.edu/class/eecs427/f26/group2/FINAL/verilog/build/spad_current_characterization/sram/char_tt_1p250ns_quick.sp"
+  },
+  {
+    "status": "PASS",
+    "corner": "tt",
+    "vdd": 1.0,
+    "temp_c": 25,
+    "period_ns": 2.0,
+    "quick": false,
+    "max_clock_to_read_80pct_ps": 457.7885299999998,
+    "max_clock_to_storage_flip_50pct_ps": 352.9617999999993,
+    "max_clock_fall_to_precharge_98pct_ps": 424.43030000000005,
+    "min_precharge_vdd_fraction": 0.997277161,
+    "read_voltage_failures": 0,
+    "storage_voltage_failures": 0,
+    "storage_checks": 64,
+    "failure_counts": {},
+    "timing": [
+      {
+        "cycle": 1,
+        "wl_50pct_ps": 245.56127999999964,
+        "sae_50pct_ps": 338.97392999999965,
+        "sae_minus_wl_ps": 93.41265000000001
+      },
+      {
+        "cycle": 3,
+        "wl_50pct_ps": 245.60906999999932,
+        "sae_50pct_ps": 339.01823999999914,
+        "sae_minus_wl_ps": 93.4091699999998
+      },
+      {
+        "cycle": 5,
+        "wl_50pct_ps": 252.8478999999985,
+        "sae_50pct_ps": 337.04079999999976,
+        "sae_minus_wl_ps": 84.19290000000123
+      },
+      {
+        "cycle": 7,
+        "wl_50pct_ps": 252.8346999999976,
+        "sae_50pct_ps": 337.0410999999965,
+        "sae_minus_wl_ps": 84.20639999999892
+      }
+    ],
+    "deck": "/afs/umich.edu/class/eecs427/f26/group2/FINAL/verilog/build/spad_current_characterization/sram/char_tt_2p000ns.sp"
+  }
+]

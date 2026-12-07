@@ -1,0 +1,127 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usetikzlibrary{calc}
+
+\definecolor{cblk}{HTML}{1A1D21}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{csub}{HTML}{4A5568}
+\definecolor{clight}{HTML}{EDF2F8}
+\definecolor{crsvd}{HTML}{F1F5F9}
+\definecolor{cgrid}{HTML}{94A3B8}
+
+\begin{document}
+\begin{tikzpicture}[x=0.96cm, y=0.92cm]
+
+% Helper macro for drawing one bit-field cell:
+% Bit 15 is at x=0..1, Bit 0 is at x=15..16
+\newcommand{\bfield}[7]{%
+  \pgfmathsetmacro{\xL}{15 - #2}%
+  \pgfmathsetmacro{\xR}{16 - #3}%
+  \pgfmathsetmacro{\xM}{(\xL + \xR)/2}%
+  \pgfmathsetmacro{\yB}{#1 - 0.44}%
+  \pgfmathsetmacro{\yT}{#1 + 0.44}%
+  \fill[#4] (\xL, \yB) rectangle (\xR, \yT);
+  \draw[cblk, line width=0.8pt] (\xL, \yB) rectangle (\xR, \yT);
+  \node[align=center, text=#5, inner sep=1pt] at (\xM, #1) {#6\\[-2pt]{\tiny #7}};
+}
+
+\newcommand{\bfieldone}[6]{%
+  \pgfmathsetmacro{\xL}{15 - #2}%
+  \pgfmathsetmacro{\xR}{16 - #3}%
+  \pgfmathsetmacro{\xM}{(\xL + \xR)/2}%
+  \pgfmathsetmacro{\yB}{#1 - 0.44}%
+  \pgfmathsetmacro{\yT}{#1 + 0.44}%
+  \fill[#4] (\xL, \yB) rectangle (\xR, \yT);
+  \draw[cblk, line width=0.8pt] (\xL, \yB) rectangle (\xR, \yT);
+  \node[align=center, text=#5, inner sep=0.5pt] at (\xM, #1) {#6};
+}
+
+\newcommand{\reglbl}[4]{%
+  \node[anchor=east, align=right, text=cblk, inner sep=4pt] at (-0.15, #1)
+    {\textbf{\footnotesize #2} \texttt{\scriptsize(#3)}\\[-2pt]{\tiny\color{csub}#4}};
+}
+
+% ============================================================
+% BIT INDEX RULER (Bits 15 down to 0)
+% ============================================================
+\node[anchor=east, font=\scriptsize\bfseries, text=csub] at (-0.15, 6.68) {Register (Addr)};
+\foreach \b in {15,14,...,0}{
+  \pgfmathsetmacro{\xc}{15.5 - \b}
+  \node[font=\scriptsize\bfseries, text=cnavy] at (\xc, 6.68) {\b};
+  \draw[cgrid, line width=0.45pt] (\xc-0.5, 6.45) -- (\xc-0.5, 6.53);
+}
+\draw[cgrid, line width=0.45pt] (16, 6.45) -- (16, 6.53);
+\draw[cblk, line width=0.6pt] (0, 6.45) -- (16, 6.45);
+
+% ============================================================
+% 6 MMIO CSR REGISTERS (0xFF00 .. 0xFF05)
+% ============================================================
+\reglbl{5.8}{CMD0}{0xFF00}{R/W $|$ Staging}
+\bfield{5.8}{15}{9}{clight}{cnavy}{\footnotesize\bfseries LEN\_MINUS\_1}{7b \texttt{[15:9]} (LEN = 1..128)}
+\bfield{5.8}{8}{0}{white}{cblk}{\footnotesize\bfseries SRC0}{9b \texttt{[8:0]} (DMEM 0..511 / SPAD 0..127)}
+
+\reglbl{4.7}{CMD1}{0xFF01}{R/W $|$ Staging}
+\bfield{4.7}{15}{9}{clight}{cnavy}{\footnotesize\bfseries SRC1}{7b \texttt{[15:9]} (SPAD 0..127)}
+\bfield{4.7}{8}{0}{white}{cblk}{\footnotesize\bfseries DST}{9b \texttt{[8:0]} (DMEM 0..511 / SPAD 0..127)}
+
+\reglbl{3.6}{CMD2}{0xFF02}{R/W $|$ Staging}
+\bfield{3.6}{15}{8}{crsvd}{csub}{\footnotesize Reserved}{8b \texttt{[15:8]} (Reads 0, Writes Ignored)}
+\bfield{3.6}{7}{2}{white}{cblk}{\footnotesize\bfseries CONFIG}{6b \texttt{[7:2]} (Op Mode)}
+\bfield{3.6}{1}{0}{clight}{cnavy}{\footnotesize\bfseries OP}{2b \texttt{[1:0]}}
+
+\reglbl{2.5}{PARAM}{0xFF03}{R/W $|$ Staging}
+\bfield{2.5}{15}{0}{white}{cblk}{\footnotesize\bfseries PARAM}{16b \texttt{[15:0]} (MAC: \texttt{[4:0]} Right Shift 0..31 $|$ CORDIC: Angle Code $|$ DMA/CIM: 0)}
+
+\reglbl{1.4}{CONTROL}{0xFF04}{W-Only $|$ Reads 0}
+\bfield{1.4}{15}{2}{crsvd}{csub}{\footnotesize Reserved}{14b \texttt{[15:2]} (Write 0; Non-Zero Sets \texttt{ERR=3})}
+\bfieldone{1.4}{1}{1}{clight}{cnavy}{\scriptsize\bfseries ACK}
+\bfieldone{1.4}{0}{0}{clight}{cnavy}{\scriptsize\bfseries ST}
+
+\reglbl{0.3}{STATUS}{0xFF05}{R-Only $|$ Sticky}
+\bfield{0.3}{15}{6}{crsvd}{csub}{\footnotesize Unused}{10b \texttt{[15:6]} (Reads 0)}
+\bfield{0.3}{5}{3}{clight}{cnavy}{\scriptsize\bfseries ERR\_CODE}{3b \texttt{[5:3]}}
+\bfieldone{0.3}{2}{2}{white}{cblk}{\scriptsize\bfseries ERR}
+\bfieldone{0.3}{1}{1}{white}{cblk}{\scriptsize\bfseries DN}
+\bfieldone{0.3}{0}{0}{white}{cblk}{\scriptsize\bfseries BSY}
+
+% Compact footnote aligned with register block
+\node[anchor=west, font=\scriptsize, text=csub] at (-2.75, -0.48)
+  {\textbf{\color{cnavy}Launch:} \texttt{START} (\texttt{ST}) atomically snapshots \texttt{\{PARAM,CMD2,CMD1,CMD0\}} (64b); \texttt{CTRL=0x0003} (\texttt{ACK|ST}) clears sticky \texttt{DN/ERR} and launches in 1 store.};
+
+% ============================================================
+% BOTTOM DECODING TABLES (Generous center gutter, flush margins)
+% ============================================================
+\node[anchor=north west, inner sep=0pt] at (-2.75, -0.95) {%
+  \scriptsize
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabular}{@{}c l l@{}}
+    \toprule
+    \textbf{\color{cnavy}OP} & \textbf{Operation} & \textbf{\texttt{CONFIG[5:0]} Encoding} \\
+    \midrule
+    \texttt{0} & \textbf{DMA} & \texttt{0}: DMEM$\to$SPAD;\; \texttt{1}: SPAD$\to$DMEM \\
+    \texttt{1} & \textbf{MAC\_STREAM} & \texttt{[0]}: NARROW16,\; \texttt{[1]}: SAT16,\; \texttt{[2]}: RND \\
+    \texttt{2} & \textbf{CORDIC} & \texttt{0}: ROTATE,\; \texttt{1}: VECTOR,\; \texttt{2}: ROT\_REC \\
+    \texttt{3} & \textbf{CIM\_RUN} & \texttt{0}: LOAD\_W,\; \texttt{1}: COMPUTE,\; \texttt{2}: CLEAR \\
+    \bottomrule
+  \end{tabular}%
+};
+
+\node[anchor=north east, inner sep=0pt] at (16.0, -0.95) {%
+  \scriptsize
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabular}{@{}c l c l@{}}
+    \toprule
+    \textbf{\color{cnavy}Err} & \textbf{\texttt{ERROR\_CODE}} & \textbf{\color{cnavy}Err} & \textbf{\texttt{ERROR\_CODE}} \\
+    \midrule
+    \texttt{0} & None (Success) & \texttt{4} & Addr out of range \\
+    \texttt{1} & \texttt{START} while busy & \texttt{5} & Invalid length \\
+    \texttt{2} & Cmd FIFO full & \texttt{6} & Bank wrap / conflict \\
+    \texttt{3} & Invalid op / field & \texttt{7} & CIM weights uninit \\
+    \bottomrule
+  \end{tabular}%
+};
+
+\end{tikzpicture}
+\end{document}

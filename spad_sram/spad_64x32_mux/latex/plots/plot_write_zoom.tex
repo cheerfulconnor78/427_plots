@@ -1,0 +1,71 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cred}{HTML}{9E2A2B}
+\definecolor{cgrn}{HTML}{2D6A4F}
+\definecolor{camb}{HTML}{B5651D}
+\definecolor{cpurp}{HTML}{5A3D7A}
+\definecolor{cslat}{HTML}{4A5568}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{cgrid}{HTML}{CBD5E1}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 7, vertical sep=4pt, x descriptions at=edge bottom},
+  width=11.4cm, height=2.65cm,
+  xmin=-35, xmax=1035,
+  ymin=-0.12, ymax=1.18,
+  ytick={0,0.5,1},
+  yticklabels={0.0,0.5,1.0},
+  ylabel style={rotate=-90, anchor=east, font=\small},
+  tick label style={font=\footnotesize},
+  grid=major, grid style={dotted, cgrid},
+  every axis plot/.append style={line width=1.2pt, no markers},
+  legend style={at={(1.02,0.5)}, anchor=west, legend columns=1, font=\scriptsize, draw=none, fill=none, inner sep=1pt},
+]
+\nextgroupplot[ylabel={CLK}, title={Write `0' Waveforms}, title style={font=\normalsize\bfseries}]
+  \addplot[cblk] table[x=t,y=clk] {data/waves_write.dat};
+  \draw[dashed, cgrid] (axis cs:0,-0.12) -- (axis cs:0,1.18);
+  \draw[dotted, cslat] (axis cs:1000,-0.12) -- (axis cs:1000,1.18);
+
+\nextgroupplot[ylabel={PCE / WE}]
+  \addplot[cslat] table[x=t,y=pce] {data/waves_write.dat}; \addlegendentry{PCE}
+  \addplot[camb, dashed] table[x=t,y=we] {data/waves_write.dat}; \addlegendentry{WE}
+  \draw[dashed, cgrid] (axis cs:0,-0.12) -- (axis cs:0,1.18);
+  \draw[dotted, cslat] (axis cs:1000,-0.12) -- (axis cs:1000,1.18);
+
+\nextgroupplot[ylabel={WL[0]}]
+  \addplot[cred] table[x=t,y=wl0] {data/waves_write.dat};
+  \draw[dashed, cgrid] (axis cs:0,-0.12) -- (axis cs:0,1.18);
+  \draw[dotted, cslat] (axis cs:1000,-0.12) -- (axis cs:1000,1.18);
+
+\nextgroupplot[ylabel={RBL}]
+  \addplot[camb] table[x=t,y=rbl] {data/waves_write.dat};
+  \draw[dashed, cgrid] (axis cs:0,-0.12) -- (axis cs:0,1.18);
+  \draw[dotted, cslat] (axis cs:1000,-0.12) -- (axis cs:1000,1.18);
+
+\nextgroupplot[ylabel={SA\_BL}]
+  \addplot[cnavy] table[x=t,y=sabl] {data/waves_write.dat}; \addlegendentry{SA\_BL}
+  \addplot[cgrn, dashed] table[x=t,y=sablb] {data/waves_write.dat}; \addlegendentry{SA\_$\overline{\mathrm{BL}}$}
+  \draw[dashed, cgrid] (axis cs:0,-0.12) -- (axis cs:0,1.18);
+  \draw[dotted, cslat] (axis cs:1000,-0.12) -- (axis cs:1000,1.18);
+
+\nextgroupplot[ylabel={BL}]
+  \addplot[cnavy] table[x=t,y=bla] {data/waves_write.dat}; \addlegendentry{$\mathrm{BL}_{30}$}
+  \addplot[cgrn, dashed] table[x=t,y=blba] {data/waves_write.dat}; \addlegendentry{$\overline{\mathrm{BL}}_{30}$}
+  \draw[dashed, cgrid] (axis cs:0,-0.12) -- (axis cs:0,1.18);
+  \draw[dotted, cslat] (axis cs:1000,-0.12) -- (axis cs:1000,1.18);
+
+\nextgroupplot[ylabel={$Q_{\mathrm{cell}}$}, xlabel={Time [ps]}]
+  \addplot[cpurp] table[x=t,y=qa0] {data/waves_write.dat}; \addlegendentry{$Q_{\mathrm{A},0}$}
+  \addplot[cteal, densely dotted, line width=1.3pt] table[x=t,y=blb] {data/waves_write.dat}; \addlegendentry{$\mathrm{BL}_{31}$}
+  \draw[dashed, cgrid] (axis cs:0,-0.12) -- (axis cs:0,1.18);
+  \draw[dotted, cslat] (axis cs:1000,-0.12) -- (axis cs:1000,1.18);
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

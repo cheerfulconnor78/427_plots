@@ -1,0 +1,128 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{calc}
+
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cslat}{HTML}{64748B}
+\definecolor{cgrid}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\scriptsize,
+    line width=0.8pt,
+    color=cblk
+]
+
+% 12 cycles displayed: C3..C14 -> x = 0..12 (1 cycle = 1.05 cm, 1.00 ns/cycle)
+\def\cw{1.05}
+
+% Helper macros for clean 1-bit waveform and hex bus segments
+% Row y-centers (top to bottom):
+%   CLK          : 7.20
+%   INPUT_VALID  : 6.40
+%   INPUT_READY  : 5.60
+%   CLEAR_ACC    : 4.80
+%   LAST         : 4.00
+%   A[15:0]      : 3.15
+%   B[15:0]      : 2.35
+%   OUTPUT_READY : 1.55
+%   OUTPUT_VALID : 0.75
+%   RESULT[31:0] : -0.10
+
+% Subtle gray stall highlight across cycles 9..10 (indices 6..8 -> x = 6*cw .. 8*cw)
+\fill[black!6] ({6*\cw}, -0.45) rectangle ({8*\cw}, 7.65);
+\node[above=10pt, font=\scriptsize\bfseries, text=cslat] at ({7*\cw}, 7.65) {Backpressure Stall};
+
+% Cycle vertical gridlines and top cycle numbers
+\foreach \i in {0,...,12} {
+    \draw[dashed, color=cgrid, line width=0.5pt] ({\i*\cw}, -0.45) -- ({\i*\cw}, 7.60);
+}
+\foreach \i/\lbl in {0/C1, 1/C2, 2/C3, 3/C4, 4/C5, 5/C6, 6/C7, 7/C8, 8/C9, 9/C10, 10/C11, 11/C12} {
+    \node[above=1pt, font=\tiny, text=cslat] at ({(\i+0.5)*\cw}, 7.55) {\lbl};
+}
+
+% Row labels on left
+\node[anchor=east, font=\scriptsize\bfseries] at (-0.18, 7.20) {\texttt{CLK}};
+\node[anchor=east, font=\scriptsize] at (-0.18, 6.40) {\texttt{IN\_VALID}};
+\node[anchor=east, font=\scriptsize] at (-0.18, 5.60) {\texttt{IN\_READY}};
+\node[anchor=east, font=\scriptsize] at (-0.18, 4.80) {\texttt{CLEAR\_ACC}};
+\node[anchor=east, font=\scriptsize] at (-0.18, 4.00) {\texttt{LAST}};
+\node[anchor=east, font=\scriptsize\bfseries, text=cnavy] at (-0.18, 3.15) {\texttt{A[15:0]}};
+\node[anchor=east, font=\scriptsize\bfseries, text=cnavy] at (-0.18, 2.35) {\texttt{B[15:0]}};
+\node[anchor=east, font=\scriptsize] at (-0.18, 1.55) {\texttt{OUT\_READY}};
+\node[anchor=east, font=\scriptsize] at (-0.18, 0.75) {\texttt{OUT\_VALID}};
+\node[anchor=east, font=\scriptsize\bfseries, text=cnavy] at (-0.18,-0.10) {\texttt{RESULT[31:0]}};
+
+% 1. CLK (12 cycles)
+\draw[cblk, line width=0.85pt]
+  \foreach \i in {0,...,11} {
+    ({\i*\cw}, 6.98) -- ({\i*\cw}, 7.42) -- ({(\i+0.5)*\cw}, 7.42) -- ({(\i+0.5)*\cw}, 6.98) -- ({(\i+1)*\cw}, 6.98)
+  };
+
+% 2. INPUT_VALID: 1 for C1..C9 (0..9), 0 for C10..C12 (9..12)
+\draw[cblk, line width=0.9pt]
+  (0, 6.62) -- ({9*\cw}, 6.62) -- ({9*\cw}, 6.18) -- ({12*\cw}, 6.18);
+
+% 3. INPUT_READY: 1 for C1..C6 (0..6), 0 for C7..C8 (6..8 stall!), 1 for C9..C12 (8..12)
+\draw[cnavy, line width=0.95pt]
+  (0, 5.82) -- ({6*\cw}, 5.82) -- ({6*\cw}, 5.38) -- ({8*\cw}, 5.38) -- ({8*\cw}, 5.82) -- ({12*\cw}, 5.82);
+
+% 4. CLEAR_ACC: 1 at C1 (0..1), 0 at C2..C4 (1..4), 1 at C5 (4..5), 0 at C6 (5..6), 1 at C7..C9 (6..9), 0 at C10..C12
+\draw[cblk, line width=0.9pt]
+  (0, 5.02) -- ({1*\cw}, 5.02) -- ({1*\cw}, 4.58) -- ({4*\cw}, 4.58) -- ({4*\cw}, 5.02)
+  -- ({5*\cw}, 5.02) -- ({5*\cw}, 4.58) -- ({6*\cw}, 4.58) -- ({6*\cw}, 5.02)
+  -- ({9*\cw}, 5.02) -- ({9*\cw}, 4.58) -- ({12*\cw}, 4.58);
+
+% 5. LAST: 1 at C4 (3..4), C6 (5..6), C9 (8..9)
+\draw[cblk, line width=0.9pt]
+  (0, 3.78) -- ({3*\cw}, 3.78) -- ({3*\cw}, 4.22) -- ({4*\cw}, 4.22) -- ({4*\cw}, 3.78)
+  -- ({5*\cw}, 3.78) -- ({5*\cw}, 4.22) -- ({6*\cw}, 4.22) -- ({6*\cw}, 3.78)
+  -- ({8*\cw}, 3.78) -- ({8*\cw}, 4.22) -- ({9*\cw}, 4.22) -- ({9*\cw}, 3.78) -- ({12*\cw}, 3.78);
+
+% Helper for clean sharp-edged bus boxes (x1..x2, yc, label, fill)
+% 6. A[15:0] hex bus
+\foreach \xa/\xb/\txt/\fl in {
+  0/1/7FFF/white, 1/2/8000/white, 2/3/5555/white, 3/4/1234/white,
+  4/5/FFEC/white, 5/6/000A/white, 6/9/0007/white, 9/12/0000/black!3} {
+    \filldraw[fill=\fl, draw=cblk, line width=0.8pt] ({\xa*\cw}, 2.91) rectangle ({\xb*\cw}, 3.39);
+    \node[font=\tiny\ttfamily, text=cblk] at ({(\xa+\xb)*0.5*\cw}, 3.15) {\txt};
+}
+
+% 7. B[15:0] hex bus
+\foreach \xa/\xb/\txt/\fl in {
+  0/1/7FFF/white, 1/2/7FFF/white, 2/3/5555/white, 3/4/5678/white,
+  4/5/001E/white, 5/6/0005/white, 6/9/0009/white, 9/12/0000/black!3} {
+    \filldraw[fill=\fl, draw=cblk, line width=0.8pt] ({\xa*\cw}, 2.11) rectangle ({\xb*\cw}, 2.59);
+    \node[font=\tiny\ttfamily, text=cblk] at ({(\xa+\xb)*0.5*\cw}, 2.35) {\txt};
+}
+
+% 8. OUTPUT_READY: 1 for C1..C6 (0..6), 0 for C7..C8 (6..8), 1 for C9..C12 (8..12)
+\draw[cnavy, line width=0.95pt]
+  (0, 1.77) -- ({6*\cw}, 1.77) -- ({6*\cw}, 1.33) -- ({8*\cw}, 1.33) -- ({8*\cw}, 1.77) -- ({12*\cw}, 1.77);
+
+% 9. OUTPUT_VALID: 0 for C1..C5 (0..5), 1 for C6..C8 (5..8), 0 at C9 (8..9), 1 for C10..C11 (9..11), 0 at C12 (11..12)
+\draw[cnavy, line width=0.95pt]
+  (0, 0.53) -- ({5*\cw}, 0.53) -- ({5*\cw}, 0.97) -- ({8*\cw}, 0.97) -- ({8*\cw}, 0.53)
+  -- ({9*\cw}, 0.53) -- ({9*\cw}, 0.97) -- ({11*\cw}, 0.97) -- ({11*\cw}, 0.53) -- ({12*\cw}, 0.53);
+
+% 10. RESULT[31:0] hex bus (verified exact against golden RTL!)
+\filldraw[fill=black!3, draw=cslat, line width=0.75pt] (0, -0.35) rectangle ({5*\cw}, 0.15);
+\node[font=\tiny, text=cslat] at ({2.5*\cw}, -0.10) {pipeline fill};
+
+\filldraw[fill=cnavy!8, draw=cnavy, line width=0.9pt] ({5*\cw}, -0.35) rectangle ({9*\cw}, 0.15);
+\node[font=\scriptsize\ttfamily\bfseries, text=cnavy] at ({7.0*\cw}, -0.10) {0x22970E9A};
+
+\filldraw[fill=cnavy!8, draw=cnavy, line width=0.9pt] ({9*\cw}, -0.35) rectangle ({10*\cw}, 0.15);
+\node[font=\tiny\ttfamily\bfseries, text=cnavy] at ({9.5*\cw}, -0.10) {FFFFFDDA};
+
+\filldraw[fill=cnavy!8, draw=cnavy, line width=0.9pt] ({10*\cw}, -0.35) rectangle ({12*\cw}, 0.15);
+\node[font=\scriptsize\ttfamily\bfseries, text=cnavy] at ({11.0*\cw}, -0.10) {0x0000003F};
+
+% Clean bottom batch summary annotations
+\node[font=\tiny, text=cslat] at ({7.0*\cw}, -0.62) {Batch 1 ($+580{,}325{,}018$, held on stall)};
+\node[font=\tiny, text=cslat] at ({9.5*\cw}, -0.62) {B2 ($-550$)};
+\node[font=\tiny, text=cslat] at ({11.2*\cw},-0.62) {B3 ($+63$)};
+
+\end{tikzpicture}
+\end{document}

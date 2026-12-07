@@ -1,0 +1,32 @@
+[
+  {
+    "corner": "TT",
+    "temp_C": 25,
+    "vdd_V": 1.0,
+    "p_stby_uW": 6.451,
+    "p_sleep_uW": 2.824,
+    "reduction_x": 2.28,
+    "vvss_stby_mV": null,
+    "vvss_sleep_mV": null
+  },
+  {
+    "corner": "TT",
+    "temp_C": 85,
+    "vdd_V": 1.0,
+    "p_stby_uW": 25.971,
+    "p_sleep_uW": 9.513,
+    "reduction_x": 2.73,
+    "vvss_stby_mV": null,
+    "vvss_sleep_mV": null
+  },
+  {
+    "corner": "FF",
+    "temp_C": 125,
+    "vdd_V": 1.1,
+    "p_stby_uW": 446.964,
+    "p_sleep_uW": 147.136,
+    "reduction_x": 3.04,
+    "vvss_stby_mV": null,
+    "vvss_sleep_mV": null
+  }
+]

@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cred}{HTML}{9E2A2B}
+\definecolor{cgrn}{HTML}{2D6A4F}
+\definecolor{camb}{HTML}{B5651D}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{cgray}{HTML}{64748B}
+\definecolor{cgrid}{HTML}{CBD5E1}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.0cm, height=4.8cm,
+  xmin=4.0, xmax=30.0, xtick={4,6,8,10,12,14,16,18,20,22,24,26,28,30},
+  ymin=-0.12, ymax=2.85, ytick={0,0.5,1.0,1.5,2.0,2.5},
+  xlabel={Time [ns]},
+  ylabel={$I(\mathrm{VDD!})$ [mA]},
+  tick label style={font=\footnotesize}, label style={font=\small},
+  title={Post-PEX Dynamic Supply Current During MAC Compute (Avg $33.6\,\mathrm{fJ/MAC}$, Leakage $1.25\,\mu\mathrm{W}$)},
+  title style={font=\small\bfseries},
+  grid=major, grid style={dotted, cgrid},
+  restrict x to domain=3.8:30.2,
+]
+  \fill[camb!12] (axis cs:18.0,-0.12) rectangle (axis cs:20.1,2.85);
+  \node[font=\scriptsize\bfseries, camb, anchor=north] at (axis cs:19.05,2.75) {Reload $W_2$};
+  \addplot[cgrn, line width=1.15pt] table[x=t_ns, y=ivdd_ma] {data/cim_pex_wave.dat};
+  \node[font=\scriptsize, cgrn, anchor=west] at (axis cs:6.85,2.45) {Peak $2.6\,\mathrm{mA}$ ($72{\to}0$)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

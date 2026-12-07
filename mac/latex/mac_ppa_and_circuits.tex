@@ -1,0 +1,123 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{parskip}
+
+\captionsetup{font=small, labelfont=bf}
+
+\title{\vspace{-1.2cm}\textbf{Custom 1\,GHz Pipelined Carry-Save MAC (TSMC 65\,nm)}\\
+\large Slide Figures: Schematics, HC32 Prefix Tree, Post-PEX Sample Trace, and PPA}
+\author{EECS 427 Final Project --- Group 2}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+\section{Top-Level Architecture}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.95\textwidth]{circuits/arch_mac_topology.pdf}
+\caption{Three-stage pipelined $16\times16\to32$-bit carry-save MAC with Stage-1 pulsed latches.}
+\end{figure}
+
+\section{Slide 1: Radix-4 Booth PP Generation and 4:2 Dadda Tree}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[t]{0.52\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{circuits/circ_booth_enc.pdf}
+  \caption{Radix-4 Booth side encoder (\texttt{USR\_ENCODER}).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.45\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{circuits/circ_booth_pp.pdf}
+  \caption{16T Booth partial-product selector (\texttt{USR\_PP}).}
+\end{subfigure}
+
+\vspace{0.5cm}
+\begin{subfigure}[t]{0.55\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{circuits/circ_fa.pdf}
+  \caption{20T TG-MUX full adder (\texttt{USR\_FA}).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.42\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{circuits/diag_csa42.pdf}
+  \caption{4:2 compressor built from two \texttt{USR\_FA} cells.}
+\end{subfigure}
+
+\vspace{0.4cm}
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{circuits/diag_ha_usage.pdf}
+  \caption{Half-adder (\texttt{USR\_HA\_18}) utilization in Dadda S4 and CSA bit 0.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{circuits/diag_dadda_tree.pdf}
+  \caption{32-bit Dadda compression tree ($9\to6\to4\to3\to2$).}
+\end{subfigure}
+\caption{Booth partial-product generation and Dadda / 4:2 compression circuits.}
+\end{figure}
+
+\clearpage
+\section{Slide 2: Pulsed Latches and Slack Borrowing}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.76\textwidth]{circuits/circ_platch_18.pdf}
+\caption{12T non-inverting static pulsed latch (\texttt{USR\_PLATCH\_18}) and Stage-1 pulse generator.}
+\end{figure}
+
+\vspace{0.3cm}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.80\textwidth]{circuits/diag_slack_borrowing.pdf}
+\caption{Pulsed-latch time borrowing: Stage-1 critical path ($1035\,\text{ps}$) borrows into Stage-2 slack inside the $189\,\text{ps}$ \texttt{PCLK} transparency window.}
+\end{figure}
+
+\clearpage
+\section{Slide 3: 32-Bit Han-Carlson Prefix Adder (HC32)}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.98\textwidth]{circuits/diag_hc32_tree.pdf}
+\caption{32-bit Han-Carlson prefix tree: 32 PG cells, 49 black cells, 31 grey cells across 6 prefix levels (odd-column Kogge-Stone + final even-bit carry fill), and final sum XOR/XNOR stage.}
+\end{figure}
+
+\clearpage
+\section{Slide 4: Post-PEX 1\,GHz Sample Trace}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.95\textwidth]{plots/plot_mac_trace.pdf}
+\caption{Post-PEX (\texttt{-rc}, TT $1.0\,\text{V}$, $25^\circ\text{C}$) HSPICE functional trace at $1.00\,\text{GHz}$ ($T = 1.00\,\text{ns}$) executing 4 consecutive signed MAC cycles and producing exact accumulated output \texttt{0x22970E9A}.}
+\end{figure}
+
+\clearpage
+\section{Slide 5: Final MAC PPA Metrics}
+\begin{table}[h!]
+\centering
+\includegraphics[width=0.82\textwidth]{plots/table_mac_ppa.pdf}
+\caption{Post-PEX (\texttt{-rc}) specification and PPA summary for the final MAC macro.}
+\end{table}
+
+\vspace{0.4cm}
+\begin{figure}[h!]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{plots/plot_mac_stages.pdf}
+  \caption{Effective stage delays vs.\ 1\,GHz target (TT $1.0\,\text{V}$).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{plots/plot_pvt_margins.pdf}
+  \caption{TT vs.\ FF pulse width and hold margins.}
+\end{subfigure}
+\caption{Final MAC post-PEX stage timing and PVT margin verification.}
+\end{figure}
+
+\end{document}

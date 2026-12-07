@@ -1,0 +1,24 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\begin{document}
+\renewcommand{\arraystretch}{1.24}
+\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Parameter} & \textbf{Measured Value (Post-PEX \texttt{-rc})} \\
+\midrule
+Technology / Architecture       & TSMC 65\,nm, 3-Stage $16\times16\to32$-bit Signed MAC \\
+Datapath Topology               & Radix-4 Booth + 4:2 Dadda + Pulsed Latches + 32-bit HC32 \\
+Macro Dimensions ($W \times H$) & $79.6 \times 55.0\,\mu\text{m}$ \\
+Total Macro Area                & $4{,}378\,\mu\text{m}^2$ ($0.00438\,\text{mm}^2$) \\
+Target / Verified Frequency     & $1.00\,\text{GHz}$ ($T = 1.00\,\text{ns}$, bit-exact functional pass) \\
+Max Frequency (TT $1.0\,\text{V},\,25^\circ\text{C}$) & $1.22\,\text{GHz}$ (critical stage: $819\,\text{ps}$) \\
+Stage 1 / Stage 2 / Stage 3 Delay & $806\,\text{ps}$ (eff.) / $463\,\text{ps}$ / $819\,\text{ps}$ \\
+Pulsed-Latch Window (TT / FF)   & $189\,\text{ps}$ / $133\,\text{ps}$ \\
+Worst-Case Hold Margin (TT / FF)& $+97\,\text{ps}$ / $+67\,\text{ps}$ \\
+Active Energy per MAC (TT $1.0\,\text{V}$) & $4.17\,\text{pJ/MAC}$ ($4.17\,\text{mW}$ at $1\,\text{GHz}$) \\
+Physical Signoff                & Calibre DRC = 0, LVS = Clean, M1--M6 Power = Pass \\
+\bottomrule
+\end{tabular}
+\end{document}

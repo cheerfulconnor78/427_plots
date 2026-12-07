@@ -1,0 +1,47 @@
+[
+  {
+    "corner": "TT",
+    "temp_C": 25,
+    "vdd_V": 1.0,
+    "n_bitcells_init": 2048,
+    "p_stby_uW": 23.294,
+    "p_sleep_uW": 8.714,
+    "reduction_x": 2.67,
+    "vvss_stby_mV": 0.076,
+    "vvss_sleep_mV": 300.6,
+    "q_stby_mV": 0.1,
+    "qb_stby_mV": 1000.0,
+    "q_sleep_mV": 300.6,
+    "qb_sleep_mV": 1000.0
+  },
+  {
+    "corner": "TT",
+    "temp_C": 85,
+    "vdd_V": 1.0,
+    "n_bitcells_init": 2048,
+    "p_stby_uW": 95.146,
+    "p_sleep_uW": 27.895,
+    "reduction_x": 3.41,
+    "vvss_stby_mV": 0.387,
+    "vvss_sleep_mV": 329.9,
+    "q_stby_mV": 0.4,
+    "qb_stby_mV": 999.9,
+    "q_sleep_mV": 329.9,
+    "qb_sleep_mV": 1000.0
+  },
+  {
+    "corner": "FF",
+    "temp_C": 125,
+    "vdd_V": 1.1,
+    "n_bitcells_init": 2048,
+    "p_stby_uW": 1647.239,
+    "p_sleep_uW": 391.655,
+    "reduction_x": 4.21,
+    "vvss_stby_mV": 5.487,
+    "vvss_sleep_mV": 457.5,
+    "q_stby_mV": 5.8,
+    "qb_stby_mV": 1098.8,
+    "q_sleep_mV": 457.6,
+    "qb_sleep_mV": 1099.7
+  }
+]

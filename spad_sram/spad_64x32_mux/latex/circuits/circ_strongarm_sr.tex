@@ -1,0 +1,113 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{amsmath}
+\usepackage[RPvoltages]{circuitikz}
+\usetikzlibrary{positioning,calc}
+
+\begin{document}
+\begin{circuitikz}[
+    scale=0.95, transform shape,
+    every node/.style={font=\small, text=black},
+    line width=0.8pt
+]
+\ctikzset{
+    tripoles/mos style/arrows,
+    tripoles/pmos style/emptycircle,
+    transistors/scale=0.92,
+    logic ports=ieee,
+    logic ports/scale=0.85
+}
+
+% ==================== STRONGARM SENSE AMPLIFIER ====================
+% Tail NMOS
+\draw (0,0) node[nmos] (mtail) {};
+\draw (mtail.S) node[ground] {};
+\draw (mtail.G) -- ++(-0.6,0) node[left] {SAE};
+
+% Differential input pair
+\draw (mtail.D) -- ++(0,0.45) coordinate (ntail) node[circ] {};
+\draw (-1.8,2.0) node[nmos] (minL) {};
+\draw ( 1.8,2.0) node[nmos, xscale=-1] (minR) {};
+\draw (ntail) -| (minL.S);
+\draw (ntail) -| (minR.S);
+\draw (minL.G) -- ++(-0.6,0) node[left] {SA\_BL};
+\draw (minR.G) -- ++( 0.6,0) node[right] {$\text{SA\_}\overline{\text{BL}}$};
+
+% Internal nodes diL, diR
+\coordinate (diL) at (-1.8,3.15);
+\coordinate (diR) at ( 1.8,3.15);
+\draw (minL.D) -- (diL) node[circ] {};
+\draw (minR.D) -- (diR) node[circ] {};
+
+% Cross-coupled CMOS latch (pure orthogonal 90-deg textbook cross-coupling)
+\draw (-1.8,4.25) node[nmos, xscale=-1] (mnL) {};
+\draw ( 1.8,4.25) node[nmos]            (mnR) {};
+\draw (-1.8,6.55) node[pmos, xscale=-1] (mpL) {};
+\draw ( 1.8,6.55) node[pmos]            (mpR) {};
+\draw (diL) -- (mnL.S);
+\draw (diR) -- (mnR.S);
+
+% Latch output rails SA_Q (left) and SA_QB (right)
+\coordinate (saQ)  at (-1.8,5.40);
+\coordinate (saQB) at ( 1.8,5.40);
+\draw (mnL.D) -- (mpL.D);
+\draw (mnR.D) -- (mpR.D);
+\node[circ] at (saQ)  {};
+\node[circ] at (saQB) {};
+
+% Vertical gate ties for left & right inverters
+\draw (mnL.G) -- (mpL.G);
+\draw (mnR.G) -- (mpR.G);
+
+% Clean 90-degree orthogonal cross-coupling (no diagonals!)
+\draw (saQ)  -- (-1.25,5.40) |- (mnR.G |- 0,5.70) node[circ] {};
+\draw (saQB) -- ( 1.25,5.40) |- (mnL.G |- 0,5.10) node[circ] {};
+
+% Output port taps SA_Q and SA_QB cleanly labeled
+\draw (saQ)  -- ++(-0.55,0) node[below=2pt] {SA\_Q};
+\draw (saQB) -- ++( 0.55,0) node[below=2pt] {SA\_QB};
+
+% 4 Precharge PMOS transistors evenly spaced with generous SAE clearance
+\draw (-5.3,6.55) node[pmos]            (mpc1) {};
+\draw (-3.2,6.55) node[pmos]            (mpc2) {};
+\draw ( 3.2,6.55) node[pmos, xscale=-1] (mpc3) {};
+\draw ( 5.3,6.55) node[pmos, xscale=-1] (mpc4) {};
+
+\draw (mpc1.D) |- (diL);
+\draw (mpc2.D) |- (saQ);
+\draw (mpc3.D) |- (saQB);
+\draw (mpc4.D) |- (diR);
+
+\draw (mpc1.G) -- ++(-0.22,0) node[left]  {SAE};
+\draw (mpc2.G) -- ++(-0.22,0) node[left]  {SAE};
+\draw (mpc3.G) -- ++( 0.22,0) node[right] {SAE};
+\draw (mpc4.G) -- ++( 0.22,0) node[right] {SAE};
+
+% Top VDD rail
+\draw (-5.6,7.65) -- (5.6,7.65) node[midway, above=3pt] {$V_{\text{DD}}$};
+\foreach \p in {mpc1, mpc2, mpL, mpR, mpc3, mpc4} {
+    \draw (\p.S) -- (\p.S |- 0,7.65) node[circ] {};
+}
+
+% ==================== SR OUTPUT LATCH (CLEAN NAMED-PORT CONNECTION) ====================
+\begin{scope}[shift={(9.6, 3.3)}]
+  \draw (0, 2.2) node[nand port] (nand1) {};
+  \draw (0, 0.0) node[nand port] (nand2) {};
+  \draw (2.6, 0.0) node[not port] (invout) {};
+
+  % Named inputs matching SA_Q / SA_QB
+  \draw (nand1.in 1) -- ++(-0.75,0) node[left] {SA\_Q};
+  \draw (nand2.in 2) -- ++(-0.75,0) node[left] {SA\_QB};
+
+  % Clean textbook cross-coupling for NAND SR latch (clearly separate non-merging wires!)
+  \draw (nand1.out) -- ++(0.35,0) coordinate (qint) node[circ] {};
+  \draw (nand2.out) -- ++(0.35,0) coordinate (qblat) node[circ] {};
+  \draw (qint)  -- ++(0,-0.65) -- ($(nand2.in 1)+(-0.35,0.65)$) |- (nand2.in 1);
+  \draw (qblat) -- ++(0, 0.65) -- ($(nand1.in 2)+(-0.35,-0.65)$) |- (nand1.in 2);
+
+  % Output buffer inverter
+  \draw (qblat) -- (invout.in);
+  \draw (invout.out) -- ++(0.55,0) node[right] {$Q_{\text{out}}$};
+\end{scope}
+
+\end{circuitikz}
+\end{document}

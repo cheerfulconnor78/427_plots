@@ -1,0 +1,36 @@
+{
+  "logic_um2": {
+    "cpu": 6945.840146,
+    "accel": 23600.880432
+  },
+  "shared_macros": {
+    "imem": {
+      "source": "/afs/umich.edu/class/eecs427/tsmc65/resources/i_mem_files/LEF/ROM16x1024.lef",
+      "width_um": 85.77,
+      "height_um": 80.445,
+      "area_um2": 6899.767649999999
+    },
+    "dmem": {
+      "source": "/afs/umich.edu/class/eecs427/tsmc65/resources/d_mem_files/LEF/RAM16x512.lef",
+      "width_um": 109.565,
+      "height_um": 115.955,
+      "area_um2": 12704.609575
+    }
+  },
+  "spad": {
+    "source": "Calibre/LVS_spad/one/lvs_check.log",
+    "bbox_um": [
+      -0.145,
+      -5.835,
+      28.44,
+      52.3
+    ],
+    "bank_area_um2": 1661.788975,
+    "banks": 4
+  },
+  "cpu_total_um2": 26550.217371,
+  "accel_total_um2": 49852.413557,
+  "area_ratio": 1.8776649870841466,
+  "aggregate_speedup": 2.1762756792577864,
+  "normalized_performance_per_area": 1.1590329980202467
+}

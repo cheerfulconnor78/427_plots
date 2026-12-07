@@ -1,0 +1,76 @@
+{
+  "top": "accel_timing_top",
+  "resolution_ns": 0.1,
+  "best_passing": {
+    "top": "accel_timing_top",
+    "inputs_hash": "14a51fb7771fa3a7e34ca21bb790aeeb0dea2e77abcea62824bcaf9860d33623",
+    "period_ns": 1.0,
+    "frequency_mhz": 1000.0,
+    "setup_slack_ns": 0.000363,
+    "register_setup_slack_ns": 0.001213,
+    "passed": true,
+    "worst_reported_hold_slack_ns": -0.013826,
+    "area_um2": 10556.640151,
+    "startpoint": "sequencer_cmd_reg_param__4_",
+    "endpoint": "spad_req_wdata[62]",
+    "directory": "build/accel_timing/accel_timing_top/1.00ns"
+  },
+  "adjacent_failing": {
+    "top": "accel_timing_top",
+    "inputs_hash": "14a51fb7771fa3a7e34ca21bb790aeeb0dea2e77abcea62824bcaf9860d33623",
+    "period_ns": 0.9,
+    "frequency_mhz": 1111.111111111111,
+    "setup_slack_ns": -0.052341,
+    "register_setup_slack_ns": -0.000552,
+    "passed": false,
+    "worst_reported_hold_slack_ns": -0.013778,
+    "area_um2": 11988.720156,
+    "startpoint": "sequencer_cmd_reg_param__1_",
+    "endpoint": "spad_req_wdata[59]",
+    "directory": "build/accel_timing/accel_timing_top/0.90ns"
+  },
+  "points": [
+    {
+      "top": "accel_timing_top",
+      "inputs_hash": "14a51fb7771fa3a7e34ca21bb790aeeb0dea2e77abcea62824bcaf9860d33623",
+      "period_ns": 0.9,
+      "frequency_mhz": 1111.111111111111,
+      "setup_slack_ns": -0.052341,
+      "register_setup_slack_ns": -0.000552,
+      "passed": false,
+      "worst_reported_hold_slack_ns": -0.013778,
+      "area_um2": 11988.720156,
+      "startpoint": "sequencer_cmd_reg_param__1_",
+      "endpoint": "spad_req_wdata[59]",
+      "directory": "build/accel_timing/accel_timing_top/0.90ns"
+    },
+    {
+      "top": "accel_timing_top",
+      "inputs_hash": "14a51fb7771fa3a7e34ca21bb790aeeb0dea2e77abcea62824bcaf9860d33623",
+      "period_ns": 1.0,
+      "frequency_mhz": 1000.0,
+      "setup_slack_ns": 0.000363,
+      "register_setup_slack_ns": 0.001213,
+      "passed": true,
+      "worst_reported_hold_slack_ns": -0.013826,
+      "area_um2": 10556.640151,
+      "startpoint": "sequencer_cmd_reg_param__4_",
+      "endpoint": "spad_req_wdata[62]",
+      "directory": "build/accel_timing/accel_timing_top/1.00ns"
+    },
+    {
+      "top": "accel_timing_top",
+      "inputs_hash": "14a51fb7771fa3a7e34ca21bb790aeeb0dea2e77abcea62824bcaf9860d33623",
+      "period_ns": 1.25,
+      "frequency_mhz": 800.0,
+      "setup_slack_ns": 0.001758,
+      "register_setup_slack_ns": 0.002278,
+      "passed": true,
+      "worst_reported_hold_slack_ns": -0.013826,
+      "area_um2": 9081.360121,
+      "startpoint": "sequencer_result_buf_reg_31_",
+      "endpoint": "spad_req_wdata[48]",
+      "directory": "build/accel_timing/accel_timing_top/1.25ns"
+    }
+  ]
+}

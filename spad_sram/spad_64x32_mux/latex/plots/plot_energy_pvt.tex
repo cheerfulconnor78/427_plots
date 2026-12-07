@@ -1,0 +1,40 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cred}{HTML}{9E2A2B}
+\definecolor{cgrn}{HTML}{2D6A4F}
+\definecolor{camb}{HTML}{B5651D}
+\definecolor{cpurp}{HTML}{5A3D7A}
+\definecolor{cslat}{HTML}{4A5568}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{cgrid}{HTML}{CBD5E1}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar=3pt, bar width=18pt, area legend,
+  width=8.6cm, height=5.4cm,
+  ymin=0, ymax=3.1,
+  enlarge x limits=0.28,
+  ylabel={Energy [pJ/op]},
+  title={Dynamic Energy Across PVT},
+  title style={font=\normalsize\bfseries},
+  xtick={0,1,2},
+  xticklabels={{FF\\(0$^\circ$C, 1.1\,V)},{TT\\(25$^\circ$C, 1.0\,V)},{SS\\(125$^\circ$C, 0.9\,V)}},
+  xticklabel style={align=center, font=\footnotesize},
+  yticklabel style={font=\footnotesize},
+  ymajorgrids=true, grid style={dotted, cgrid},
+  axis lines*=left,
+  nodes near coords,
+  nodes near coords style={font=\scriptsize\bfseries, color=cblk, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2},
+  legend style={at={(0.97,0.97)}, anchor=north east, legend columns=2, /tikz/every even column/.append style={column sep=6pt}, font=\footnotesize, draw=cgrid, fill=white},
+]
+\addplot[fill=cred,  draw=none] coordinates {(0,2.58) (1,1.88) (2,1.61)}; \addlegendentry{Write}
+\addplot[fill=cteal, draw=none] coordinates {(0,1.90) (1,1.48) (2,1.20)}; \addlegendentry{Read}
+\end{axis}
+\end{tikzpicture}
+\end{document}

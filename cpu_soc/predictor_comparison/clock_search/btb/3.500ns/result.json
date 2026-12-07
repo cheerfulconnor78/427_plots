@@ -1,0 +1,12 @@
+{
+  "predictor": "btb",
+  "period_ns": 3.5,
+  "frequency_mhz": 285.7142857142857,
+  "setup_slack_ns": 0.101944,
+  "worst_reported_hold_slack_ns": 0.0,
+  "clock_violations": [],
+  "passed": true,
+  "total_area_um2": 29374.417151,
+  "standard_cell_area_um2": 9770.040198000002,
+  "directory": "build/predictor_comparison/clock_search/btb/3.500ns"
+}

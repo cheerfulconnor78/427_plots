@@ -1,0 +1,117 @@
+{
+  "status": "PARTIAL_CUSTOM_BLOCK_MODEL",
+  "blocks": [
+    {
+      "block": "RF",
+      "cell": "RF",
+      "metrics_ps": {
+        "read_rise": 106.829,
+        "read_fall": 171.239,
+        "write_rise": 91.5764,
+        "write_fall": 85.7769,
+        "setup": 2.88,
+        "hold": 21.0
+      },
+      "drc_results": 0,
+      "lvs": "CORRECT",
+      "scope": "Archived submitted block measurements; not recharacterized at integrated load/slew",
+      "sources": [
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD3/README",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD3/SUBMIT/RF.drc.summary",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD3/SUBMIT/RF.lvs.report",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD3/SUBMIT/hspiceD_postPexRF_read_fall_delay.png",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD3/SUBMIT/hspiceD_postPexRF_setup.png",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD3/SUBMIT/hspiceD_postPexRF_hold.png"
+      ]
+    },
+    {
+      "block": "ALU",
+      "cell": "TOP_routefixer",
+      "metrics_ps": {
+        "operand_to_N_rise": 572.5116,
+        "operand_to_N_fall": 461.1256
+      },
+      "drc_results": 0,
+      "lvs": "CORRECT",
+      "scope": "Archived submitted block measurements; not recharacterized at integrated load/slew",
+      "sources": [
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD4/README",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD4/SUBMIT/TOP_routefixer.drc.summary",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD4/SUBMIT/TOP_routefixer.lvs.report",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD4/SUBMIT/ALU_risedelay.png",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD4/SUBMIT/ALU_falldelay.png"
+      ]
+    },
+    {
+      "block": "Shifter",
+      "cell": "R4_SHIFTER16",
+      "metrics_ps": {
+        "shamt_to_out_rise": 443.338,
+        "shamt_to_out_fall": 342.623
+      },
+      "drc_results": 0,
+      "lvs": "CORRECT",
+      "scope": "Archived submitted block measurements; not recharacterized at integrated load/slew",
+      "sources": [
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD5/README",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD5/SUBMIT/R4_SHIFTER16.drc.summary",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD5/SUBMIT/R4_SHIFTER16.lvs.report",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD5/SUBMIT/hspiceD_postPexShifter_worst_case_rising.png",
+        "/afs/umich.edu/class/eecs427/f26/group2/CAD5/SUBMIT/hspiceD_postPexShifter_worst_case_falling.png"
+      ]
+    }
+  ],
+  "physical_results": {
+    "multiplier": {
+      "status": "PASS",
+      "corner": "TT",
+      "vdd": 1.0,
+      "temp_c": 25,
+      "vectors": 12,
+      "stage1_input_to_d_ps": 947.7199999999968,
+      "stage2_clock_to_d_ps": 1406.4000000000015,
+      "output_clock_to_q_ps": 361.4179999999987,
+      "scope": "12-vector full-PEX characterization; sampled maximum, not exhaustive worst case or setup/hold characterization",
+      "pex_sha256": {
+        "BOOTHPP_ACC.pex.netlist": "3aaa8b405368a42d53e47c8a599d0d2c10d61805e99879db36e5e8f794b3feb7",
+        "BOOTHPP_ACC.pex.netlist.BOOTHPP_ACC.pxi": "e1e89087393755ec5214a376f222c785ef5909d07945a6a5b4856162818cb848",
+        "BOOTHPP_ACC.pex.netlist.pex": "2cf3a5b5bbbb9e3fcec129d7ce07e05b780fab1262ee3d23501f5fdbf2764ea8"
+      },
+      "inputs": {
+        "cell": "multiplier",
+        "top": "BOOTHPP_ACC",
+        "inputs": {
+          "Calibre/LVS/BOOTHPP_ACC_RUN/BOOTHPP_ACC.calibre.db": "698df2f9391b610b24f33aa9bfafa8928833b5aa5a5969ca2ad5d306ec773d54",
+          "Calibre/LVS/BOOTHPP_ACC_RUN/BOOTHPP_ACC.src.net": "b96edfe72a0e6c9e608c91fe82aa085861ebc479b20ea3cc3454e14c65e1146e"
+        },
+        "snapshots": {
+          "layout.gds": "698df2f9391b610b24f33aa9bfafa8928833b5aa5a5969ca2ad5d306ec773d54",
+          "source.net": "b96edfe72a0e6c9e608c91fe82aa085861ebc479b20ea3cc3454e14c65e1146e"
+        }
+      }
+    }
+  },
+  "illustrative_subtotals_ps": {
+    "rf_to_alu_N": 743.7506000000001,
+    "rf_to_shifter": 614.577
+  },
+  "source_sha256": {
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD3/README": "5cc5162294adf3160827dded2b7b3330d3a8dc69d6152f8ecc3a9bf0eddd4609",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD3/SUBMIT/RF.drc.summary": "1260791070d4cbf4a27af7d998829809d8cd25afd5dfe62304f25d5a6d742e97",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD3/SUBMIT/RF.lvs.report": "a263165cc78ebf6e626ed54ee8c36970178ff083f5e208188c57cb9788436c6a",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD3/SUBMIT/hspiceD_postPexRF_read_fall_delay.png": "021a92c671d07b1ab5085d5e4c5d0536ae176bbdda90c1f91fee5baa36235ca5",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD3/SUBMIT/hspiceD_postPexRF_setup.png": "b0e6c24ad4ffe3b8878b638c644e23cfe2eeaccea1ffe00bc907d687992b3990",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD3/SUBMIT/hspiceD_postPexRF_hold.png": "20b4bcc3ca388ab7b19aa82efd9d8beb7e8c7a1637e8235890176e1b34d1ac38",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD4/README": "0486c76e0364e685746c6c27407a36aa73cd08eb54e41791b473bb02581b1a39",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD4/SUBMIT/TOP_routefixer.drc.summary": "1e25aba2d40704b5065f8bf8539e4da7b1a9596481a69c440c7688f138051630",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD4/SUBMIT/TOP_routefixer.lvs.report": "31bfa9125611af8ed1d98279461073b1168266c216f4158a96b516b8a8a85862",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD4/SUBMIT/ALU_risedelay.png": "485c0f104967fc9185c8b1d6fc87c1f7cc6ba56c7b8722ba73e3067270716afd",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD4/SUBMIT/ALU_falldelay.png": "a422db86e1e71f6447d555d5656b03d14dca780c4695de4f316c0a02da91b9ff",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD5/README": "bb323cb923205ea16ddf5c36d30014b03dafa46d028255fa8c29c913f9042ac6",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD5/SUBMIT/R4_SHIFTER16.drc.summary": "19916c736e94b3d8c8ed58533a5731949ae3b503362fff6ce3ca1c2b76b051a9",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD5/SUBMIT/R4_SHIFTER16.lvs.report": "eb663c8e92bdc91b134f9db7cc107fd198cb2f64a0fb3972bc6f4b72daaeba89",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD5/SUBMIT/hspiceD_postPexShifter_worst_case_rising.png": "1a04cf7011493545ddeef7ae883267412709a9410377eebf8f25ada3765745d8",
+    "/afs/umich.edu/class/eecs427/f26/group2/CAD5/SUBMIT/hspiceD_postPexShifter_worst_case_falling.png": "c178a5d7cc4420b53b38f98a69cd05d7159dfa92f01ad65ad5a66eae853476ca",
+    "/afs/umich.edu/class/eecs427/f26/group2/FINAL/verilog/build/postpex_delay/multiplier/results.json": "b0f1c4dc23eab8239fa71fa55b54063e64598fdb63c9f5b710cebabe8daccd28"
+  }
+}

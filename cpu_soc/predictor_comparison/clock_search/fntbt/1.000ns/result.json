@@ -1,0 +1,17 @@
+{
+  "predictor": "fntbt",
+  "period_ns": 1.0,
+  "frequency_mhz": 1000.0,
+  "setup_slack_ns": -1.26315,
+  "worst_reported_hold_slack_ns": 0.0,
+  "clock_violations": [
+    "min_period: imem_0/macro_0/CLK(high)  1.92            1.00            -0.92 (VIOLATED)",
+    "min_period: imem_0/macro_0/CLK(low)   1.92            1.00            -0.92 (VIOLATED)",
+    "min_period: dmem_0/macro_0/CLK(high)  1.34            1.00            -0.34 (VIOLATED)",
+    "min_period: dmem_0/macro_0/CLK(low)   1.34            1.00            -0.34 (VIOLATED)"
+  ],
+  "passed": false,
+  "total_area_um2": 27923.256974,
+  "standard_cell_area_um2": 8318.880021,
+  "directory": "build/predictor_comparison/clock_search/fntbt/1.000ns"
+}

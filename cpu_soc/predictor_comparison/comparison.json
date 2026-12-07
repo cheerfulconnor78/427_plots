@@ -1,0 +1,520 @@
+{
+  "btb": {
+    "predictor": "btb",
+    "total_instructions": 7287,
+    "total_cycles": 7774,
+    "weighted_cpi": 1.066831343488404,
+    "arithmetic_mean_cpi": 1.0695140880998115,
+    "pc_area_10ns_um2": 4415.040087,
+    "cpu_area_10ns_um2": 9653.400203,
+    "system_area_10ns_um2": 29358.217159,
+    "minimum_passing_period_ns": 3.2,
+    "frequency_mhz": 312.5,
+    "adjacent_failing_period_ns": 3.1,
+    "setup_slack_at_minimum_ns": 0.003163,
+    "area_at_minimum_um2": 29483.497138,
+    "suite_time_at_minimum_us": 24.876800000000003,
+    "throughput_at_minimum_mips": 292.9235271417545,
+    "programs": {
+      "btest1": {
+        "program": "btest1",
+        "status": "PASS",
+        "reference_instructions": 177,
+        "cycles": 187
+      },
+      "btest2": {
+        "program": "btest2",
+        "status": "PASS",
+        "reference_instructions": 351,
+        "cycles": 369
+      },
+      "copy": {
+        "program": "copy",
+        "status": "PASS",
+        "reference_instructions": 154,
+        "cycles": 157
+      },
+      "copy_long": {
+        "program": "copy_long",
+        "status": "PASS",
+        "reference_instructions": 420,
+        "cycles": 423
+      },
+      "evens": {
+        "program": "evens",
+        "status": "PASS",
+        "reference_instructions": 135,
+        "cycles": 153
+      },
+      "evens_long": {
+        "program": "evens_long",
+        "status": "PASS",
+        "reference_instructions": 349,
+        "cycles": 367
+      },
+      "fc_forward": {
+        "program": "fc_forward",
+        "status": "PASS",
+        "reference_instructions": 117,
+        "cycles": 130
+      },
+      "fib": {
+        "program": "fib",
+        "status": "PASS",
+        "reference_instructions": 154,
+        "cycles": 157
+      },
+      "fib_long": {
+        "program": "fib_long",
+        "status": "PASS",
+        "reference_instructions": 426,
+        "cycles": 429
+      },
+      "fib_rec": {
+        "program": "fib_rec",
+        "status": "PASS",
+        "reference_instructions": 2217,
+        "cycles": 2526
+      },
+      "haha": {
+        "program": "haha",
+        "status": "PASS",
+        "reference_instructions": 23,
+        "cycles": 24
+      },
+      "halt": {
+        "program": "halt",
+        "status": "PASS",
+        "reference_instructions": 4,
+        "cycles": 5
+      },
+      "insertion": {
+        "program": "insertion",
+        "status": "PASS",
+        "reference_instructions": 507,
+        "cycles": 529
+      },
+      "mult_no_lsq": {
+        "program": "mult_no_lsq",
+        "status": "PASS",
+        "reference_instructions": 457,
+        "cycles": 460
+      },
+      "mult_orig": {
+        "program": "mult_orig",
+        "status": "PASS",
+        "reference_instructions": 584,
+        "cycles": 587
+      },
+      "no_hazard": {
+        "program": "no_hazard",
+        "status": "PASS",
+        "reference_instructions": 19,
+        "cycles": 20
+      },
+      "outer_product": {
+        "program": "outer_product",
+        "status": "PASS",
+        "reference_instructions": 514,
+        "cycles": 539
+      },
+      "parallel": {
+        "program": "parallel",
+        "status": "PASS",
+        "reference_instructions": 263,
+        "cycles": 266
+      },
+      "sampler": {
+        "program": "sampler",
+        "status": "PASS",
+        "reference_instructions": 29,
+        "cycles": 37
+      },
+      "saxpy": {
+        "program": "saxpy",
+        "status": "PASS",
+        "reference_instructions": 387,
+        "cycles": 409
+      }
+    },
+    "clock_search": {
+      "predictor": "btb",
+      "resolution_ns": 0.1,
+      "best_passing": {
+        "predictor": "btb",
+        "period_ns": 3.2,
+        "frequency_mhz": 312.5,
+        "setup_slack_ns": 0.003163,
+        "worst_reported_hold_slack_ns": 0.01,
+        "clock_violations": [],
+        "passed": true,
+        "total_area_um2": 29483.497138,
+        "standard_cell_area_um2": 9879.120185,
+        "directory": "build/predictor_comparison/clock_search/btb/3.200ns"
+      },
+      "adjacent_failing": {
+        "predictor": "btb",
+        "period_ns": 3.1,
+        "frequency_mhz": 322.5806451612903,
+        "setup_slack_ns": -0.046625,
+        "worst_reported_hold_slack_ns": 0.01,
+        "clock_violations": [],
+        "passed": false,
+        "total_area_um2": 29550.097139,
+        "standard_cell_area_um2": 9945.720186000002,
+        "directory": "build/predictor_comparison/clock_search/btb/3.100ns"
+      },
+      "points": [
+        {
+          "predictor": "btb",
+          "period_ns": 1.0,
+          "frequency_mhz": 1000.0,
+          "setup_slack_ns": -1.096854,
+          "worst_reported_hold_slack_ns": 0.01,
+          "clock_violations": [
+            "min_period: imem_0/macro_0/CLK(high)  1.92            1.00            -0.92 (VIOLATED)",
+            "min_period: imem_0/macro_0/CLK(low)   1.92            1.00            -0.92 (VIOLATED)",
+            "min_period: dmem_0/macro_0/CLK(high)  1.34            1.00            -0.34 (VIOLATED)",
+            "min_period: dmem_0/macro_0/CLK(low)   1.34            1.00            -0.34 (VIOLATED)"
+          ],
+          "passed": false,
+          "total_area_um2": 30530.736946,
+          "standard_cell_area_um2": 10926.359993000002,
+          "directory": "build/predictor_comparison/clock_search/btb/1.000ns"
+        },
+        {
+          "predictor": "btb",
+          "period_ns": 3.0,
+          "frequency_mhz": 333.3333333333333,
+          "setup_slack_ns": -0.096634,
+          "worst_reported_hold_slack_ns": 0.01,
+          "clock_violations": [],
+          "passed": false,
+          "total_area_um2": 29852.13718,
+          "standard_cell_area_um2": 10247.760227000002,
+          "directory": "build/predictor_comparison/clock_search/btb/3.000ns"
+        },
+        {
+          "predictor": "btb",
+          "period_ns": 3.1,
+          "frequency_mhz": 322.5806451612903,
+          "setup_slack_ns": -0.046625,
+          "worst_reported_hold_slack_ns": 0.01,
+          "clock_violations": [],
+          "passed": false,
+          "total_area_um2": 29550.097139,
+          "standard_cell_area_um2": 9945.720186000002,
+          "directory": "build/predictor_comparison/clock_search/btb/3.100ns"
+        },
+        {
+          "predictor": "btb",
+          "period_ns": 3.2,
+          "frequency_mhz": 312.5,
+          "setup_slack_ns": 0.003163,
+          "worst_reported_hold_slack_ns": 0.01,
+          "clock_violations": [],
+          "passed": true,
+          "total_area_um2": 29483.497138,
+          "standard_cell_area_um2": 9879.120185,
+          "directory": "build/predictor_comparison/clock_search/btb/3.200ns"
+        },
+        {
+          "predictor": "btb",
+          "period_ns": 3.5,
+          "frequency_mhz": 285.7142857142857,
+          "setup_slack_ns": 0.101944,
+          "worst_reported_hold_slack_ns": 0.0,
+          "clock_violations": [],
+          "passed": true,
+          "total_area_um2": 29374.417151,
+          "standard_cell_area_um2": 9770.040198000002,
+          "directory": "build/predictor_comparison/clock_search/btb/3.500ns"
+        },
+        {
+          "predictor": "btb",
+          "period_ns": 4.0,
+          "frequency_mhz": 250.0,
+          "setup_slack_ns": 0.362545,
+          "worst_reported_hold_slack_ns": 0.0,
+          "clock_violations": [],
+          "passed": true,
+          "total_area_um2": 29370.817152,
+          "standard_cell_area_um2": 9766.440199,
+          "directory": "build/predictor_comparison/clock_search/btb/4.000ns"
+        },
+        {
+          "predictor": "btb",
+          "period_ns": 5.0,
+          "frequency_mhz": 200.0,
+          "setup_slack_ns": 0.85,
+          "worst_reported_hold_slack_ns": 0.0,
+          "clock_violations": [],
+          "passed": true,
+          "total_area_um2": 29365.417152,
+          "standard_cell_area_um2": 9761.040199000003,
+          "directory": "build/predictor_comparison/clock_search/btb/5.000ns"
+        }
+      ],
+      "qualification": "Pre-layout synthesis setup/min-clock estimate; mixed 1.0V logic / 1.2V memory characterization. No voltage interface/physical signoff."
+    }
+  },
+  "fntbt": {
+    "predictor": "fntbt",
+    "total_instructions": 7287,
+    "total_cycles": 7864,
+    "weighted_cpi": 1.0791821051187045,
+    "arithmetic_mean_cpi": 1.0626575817252677,
+    "pc_area_10ns_um2": 910.440016,
+    "cpu_area_10ns_um2": 6145.20013,
+    "system_area_10ns_um2": 25869.817064,
+    "minimum_passing_period_ns": 3.6,
+    "frequency_mhz": 277.77777777777777,
+    "adjacent_failing_period_ns": 3.5,
+    "setup_slack_at_minimum_ns": 0.000196,
+    "area_at_minimum_um2": 26153.497057,
+    "suite_time_at_minimum_us": 28.3104,
+    "throughput_at_minimum_mips": 257.39657511020687,
+    "programs": {
+      "btest1": {
+        "program": "btest1",
+        "status": "PASS",
+        "reference_instructions": 177,
+        "cycles": 187
+      },
+      "btest2": {
+        "program": "btest2",
+        "status": "PASS",
+        "reference_instructions": 351,
+        "cycles": 369
+      },
+      "copy": {
+        "program": "copy",
+        "status": "PASS",
+        "reference_instructions": 154,
+        "cycles": 156
+      },
+      "copy_long": {
+        "program": "copy_long",
+        "status": "PASS",
+        "reference_instructions": 420,
+        "cycles": 422
+      },
+      "evens": {
+        "program": "evens",
+        "status": "PASS",
+        "reference_instructions": 135,
+        "cycles": 145
+      },
+      "evens_long": {
+        "program": "evens_long",
+        "status": "PASS",
+        "reference_instructions": 349,
+        "cycles": 359
+      },
+      "fc_forward": {
+        "program": "fc_forward",
+        "status": "PASS",
+        "reference_instructions": 117,
+        "cycles": 123
+      },
+      "fib": {
+        "program": "fib",
+        "status": "PASS",
+        "reference_instructions": 154,
+        "cycles": 156
+      },
+      "fib_long": {
+        "program": "fib_long",
+        "status": "PASS",
+        "reference_instructions": 426,
+        "cycles": 428
+      },
+      "fib_rec": {
+        "program": "fib_rec",
+        "status": "PASS",
+        "reference_instructions": 2217,
+        "cycles": 2661
+      },
+      "haha": {
+        "program": "haha",
+        "status": "PASS",
+        "reference_instructions": 23,
+        "cycles": 24
+      },
+      "halt": {
+        "program": "halt",
+        "status": "PASS",
+        "reference_instructions": 4,
+        "cycles": 5
+      },
+      "insertion": {
+        "program": "insertion",
+        "status": "PASS",
+        "reference_instructions": 507,
+        "cycles": 524
+      },
+      "mult_no_lsq": {
+        "program": "mult_no_lsq",
+        "status": "PASS",
+        "reference_instructions": 457,
+        "cycles": 459
+      },
+      "mult_orig": {
+        "program": "mult_orig",
+        "status": "PASS",
+        "reference_instructions": 584,
+        "cycles": 586
+      },
+      "no_hazard": {
+        "program": "no_hazard",
+        "status": "PASS",
+        "reference_instructions": 19,
+        "cycles": 20
+      },
+      "outer_product": {
+        "program": "outer_product",
+        "status": "PASS",
+        "reference_instructions": 514,
+        "cycles": 531
+      },
+      "parallel": {
+        "program": "parallel",
+        "status": "PASS",
+        "reference_instructions": 263,
+        "cycles": 265
+      },
+      "sampler": {
+        "program": "sampler",
+        "status": "PASS",
+        "reference_instructions": 29,
+        "cycles": 37
+      },
+      "saxpy": {
+        "program": "saxpy",
+        "status": "PASS",
+        "reference_instructions": 387,
+        "cycles": 407
+      }
+    },
+    "clock_search": {
+      "predictor": "fntbt",
+      "resolution_ns": 0.1,
+      "best_passing": {
+        "predictor": "fntbt",
+        "period_ns": 3.6,
+        "frequency_mhz": 277.77777777777777,
+        "setup_slack_ns": 0.000196,
+        "worst_reported_hold_slack_ns": 0.0,
+        "clock_violations": [],
+        "passed": true,
+        "total_area_um2": 26153.497057,
+        "standard_cell_area_um2": 6549.120104000001,
+        "directory": "build/predictor_comparison/clock_search/fntbt/3.600ns"
+      },
+      "adjacent_failing": {
+        "predictor": "fntbt",
+        "period_ns": 3.5,
+        "frequency_mhz": 285.7142857142857,
+        "setup_slack_ns": -0.01175,
+        "worst_reported_hold_slack_ns": 0.0,
+        "clock_violations": [],
+        "passed": false,
+        "total_area_um2": 26282.01706,
+        "standard_cell_area_um2": 6677.640106999999,
+        "directory": "build/predictor_comparison/clock_search/fntbt/3.500ns"
+      },
+      "points": [
+        {
+          "predictor": "fntbt",
+          "period_ns": 1.0,
+          "frequency_mhz": 1000.0,
+          "setup_slack_ns": -1.26315,
+          "worst_reported_hold_slack_ns": 0.0,
+          "clock_violations": [
+            "min_period: imem_0/macro_0/CLK(high)  1.92            1.00            -0.92 (VIOLATED)",
+            "min_period: imem_0/macro_0/CLK(low)   1.92            1.00            -0.92 (VIOLATED)",
+            "min_period: dmem_0/macro_0/CLK(high)  1.34            1.00            -0.34 (VIOLATED)",
+            "min_period: dmem_0/macro_0/CLK(low)   1.34            1.00            -0.34 (VIOLATED)"
+          ],
+          "passed": false,
+          "total_area_um2": 27923.256974,
+          "standard_cell_area_um2": 8318.880021,
+          "directory": "build/predictor_comparison/clock_search/fntbt/1.000ns"
+        },
+        {
+          "predictor": "fntbt",
+          "period_ns": 3.0,
+          "frequency_mhz": 333.3333333333333,
+          "setup_slack_ns": -0.257955,
+          "worst_reported_hold_slack_ns": 0.0,
+          "clock_violations": [],
+          "passed": false,
+          "total_area_um2": 26600.61698,
+          "standard_cell_area_um2": 6996.240027,
+          "directory": "build/predictor_comparison/clock_search/fntbt/3.000ns"
+        },
+        {
+          "predictor": "fntbt",
+          "period_ns": 3.5,
+          "frequency_mhz": 285.7142857142857,
+          "setup_slack_ns": -0.01175,
+          "worst_reported_hold_slack_ns": 0.0,
+          "clock_violations": [],
+          "passed": false,
+          "total_area_um2": 26282.01706,
+          "standard_cell_area_um2": 6677.640106999999,
+          "directory": "build/predictor_comparison/clock_search/fntbt/3.500ns"
+        },
+        {
+          "predictor": "fntbt",
+          "period_ns": 3.6,
+          "frequency_mhz": 277.77777777777777,
+          "setup_slack_ns": 0.000196,
+          "worst_reported_hold_slack_ns": 0.0,
+          "clock_violations": [],
+          "passed": true,
+          "total_area_um2": 26153.497057,
+          "standard_cell_area_um2": 6549.120104000001,
+          "directory": "build/predictor_comparison/clock_search/fntbt/3.600ns"
+        },
+        {
+          "predictor": "fntbt",
+          "period_ns": 3.7,
+          "frequency_mhz": 270.27027027027026,
+          "setup_slack_ns": 0.001019,
+          "worst_reported_hold_slack_ns": 0.0,
+          "clock_violations": [],
+          "passed": true,
+          "total_area_um2": 26078.617062,
+          "standard_cell_area_um2": 6474.240109000002,
+          "directory": "build/predictor_comparison/clock_search/fntbt/3.700ns"
+        },
+        {
+          "predictor": "fntbt",
+          "period_ns": 4.0,
+          "frequency_mhz": 250.0,
+          "setup_slack_ns": 0.00331,
+          "worst_reported_hold_slack_ns": 0.01,
+          "clock_violations": [],
+          "passed": true,
+          "total_area_um2": 26059.897063,
+          "standard_cell_area_um2": 6455.520110000001,
+          "directory": "build/predictor_comparison/clock_search/fntbt/4.000ns"
+        },
+        {
+          "predictor": "fntbt",
+          "period_ns": 5.0,
+          "frequency_mhz": 200.0,
+          "setup_slack_ns": 0.49,
+          "worst_reported_hold_slack_ns": 0.01,
+          "clock_violations": [],
+          "passed": true,
+          "total_area_um2": 26059.897062,
+          "standard_cell_area_um2": 6455.520109000001,
+          "directory": "build/predictor_comparison/clock_search/fntbt/5.000ns"
+        }
+      ],
+      "qualification": "Pre-layout synthesis setup/min-clock estimate; mixed 1.0V logic / 1.2V memory characterization. No voltage interface/physical signoff."
+    }
+  }
+}

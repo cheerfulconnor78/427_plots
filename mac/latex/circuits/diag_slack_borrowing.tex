@@ -1,0 +1,98 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cred}{HTML}{9E2A2B}
+\definecolor{cslat}{HTML}{64748B}
+\definecolor{cgrid}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    line width=0.85pt,
+    color=cblk
+]
+
+% Scale: 1.0 ns = 5.0 cm (x = 0 -> 0 ns, x = 5.0 -> 1.0 ns, x = 10.0 -> 2.0 ns)
+
+% ==================== TOP: EDGE-TRIGGERED DFF ====================
+\begin{scope}[yshift=4.60cm]
+\node[anchor=west, font=\footnotesize\bfseries] at (-1.40, 3.00) {(a) Edge-Triggered DFF};
+
+\foreach \t in {0, 5.0, 10.0} {
+    \draw[dashed, color=cgrid, line width=0.7pt] (\t, -0.25) -- (\t, 2.35);
+}
+
+\node[left, font=\footnotesize] at (-0.2, 1.95) {\texttt{CLK}};
+\draw[cblk, line width=0.95pt]
+    (-0.15,1.70) -- (0,1.70) -- (0,2.20) -- (2.5,2.20) -- (2.5,1.70)
+    -- (5.0,1.70) -- (5.0,2.20) -- (7.5,2.20) -- (7.5,1.70)
+    -- (10.0,1.70) -- (10.0,2.20) -- (10.6,2.20);
+\draw[<->, color=cblk, line width=0.7pt] (0, 2.40) -- (5.0, 2.40)
+    node[midway, above=1pt, font=\scriptsize] {$T = 1.00\,\text{ns}$};
+
+% Stage 1 (Booth + Dadda: 1060 ps -> -60 ps setup violation)
+\node[left, font=\footnotesize] at (-0.2, 1.05) {Stage 1};
+\fill[white, draw=cblk, line width=0.9pt] (0.0, 0.80) rectangle (5.0, 1.30);
+\fill[cred!22, draw=cred, line width=0.9pt] (5.0, 0.80) rectangle (5.30, 1.30);
+\node[font=\footnotesize] at (2.50, 1.05) {Booth + Dadda ($1060\,\text{ps}$)};
+\draw[<-, color=cred, line width=0.8pt] (5.35, 1.05) -- ++(0.55, 0)
+    node[right, font=\scriptsize\bfseries, text=cred] {$-60\,\text{ps}$ setup};
+
+% Stage 2 (4:2 CSA: 463 ps)
+\node[left, font=\footnotesize] at (-0.2, 0.20) {Stage 2};
+\fill[white, draw=cblk, line width=0.9pt] (5.0, -0.05) rectangle (7.315, 0.45);
+\node[font=\scriptsize] at (6.16, 0.20) {4:2 CSA ($463\,\text{ps}$)};
+\draw[<->, color=cslat, line width=0.7pt] (7.36, 0.20) -- (9.96, 0.20)
+    node[midway, above=1pt, font=\scriptsize, text=cslat] {$537\,\text{ps}$ slack};
+\end{scope}
+
+% Divider
+\draw[color=cgrid, line width=0.65pt] (-1.40, 4.05) -- (10.65, 4.05);
+
+% ==================== BOTTOM: STAGE-1 PULSED LATCH ====================
+\node[anchor=west, font=\footnotesize\bfseries] at (-1.40, 3.65) {(b) Stage-1 Pulsed Latch};
+
+\foreach \t/\lbl in {0/0\,ns, 5.0/1.0\,ns, 10.0/2.0\,ns} {
+    \draw[dashed, color=cgrid, line width=0.7pt] (\t, -0.25) -- (\t, 3.30);
+    \node[below, font=\footnotesize] at (\t, -0.30) {\lbl};
+}
+
+% Subtle gray transparent pulse windows
+\fill[black!6] (0.925, -0.20) rectangle (1.870, 3.25);
+\fill[black!6] (5.925, -0.20) rectangle (6.870, 3.25);
+
+\node[left, font=\footnotesize] at (-0.2, 2.95) {\texttt{CLK}};
+\draw[cblk, line width=0.95pt]
+    (-0.15,2.70) -- (0,2.70) -- (0,3.20) -- (2.5,3.20) -- (2.5,2.70)
+    -- (5.0,2.70) -- (5.0,3.20) -- (7.5,3.20) -- (7.5,2.70)
+    -- (10.0,2.70) -- (10.0,3.20) -- (10.6,3.20);
+
+\node[left, font=\footnotesize] at (-0.2, 2.05) {\texttt{PCLK}};
+\draw[cblk, line width=0.95pt]
+    (-0.15,1.80) -- (0.925,1.80) -- (0.925,2.30) -- (1.870,2.30) -- (1.870,1.80)
+    -- (5.925,1.80) -- (5.925,2.30) -- (6.870,2.30) -- (6.870,1.80) -- (10.6,1.80);
+\draw[<->, color=cblk, line width=0.7pt] (5.925, 2.44) -- (6.870, 2.44)
+    node[midway, above=1pt, font=\scriptsize] {$189\,\text{ps}$ pulse};
+\node[right=6pt, font=\scriptsize, text=cslat] at (6.87, 2.05) {hold margin: $+149\,\text{ps}$};
+
+% Stage 1 (Booth + Dadda: 1035 ps -> +194 ps setup margin before pulse close)
+\node[left, font=\footnotesize] at (-0.2, 1.05) {Stage 1};
+\fill[white, draw=cblk, line width=0.9pt] (0.0, 0.80) rectangle (5.175, 1.30);
+\node[font=\footnotesize] at (2.58, 1.05) {Booth + Dadda ($1035\,\text{ps}$)};
+\draw[<->, color=cblk, line width=0.75pt] (5.22, 1.05) -- (6.870, 1.05);
+\node[right=3pt, font=\scriptsize\bfseries] at (6.87, 1.05) {$+194\,\text{ps}$ setup};
+
+\draw[->, color=cblk, line width=0.85pt] (5.175, 0.80) -- (5.175, 0.45);
+
+% Stage 2 (4:2 CSA: 463 ps -> 502 ps slack)
+\node[left, font=\footnotesize] at (-0.2, 0.20) {Stage 2};
+\fill[white, draw=cblk, line width=0.9pt] (5.175, -0.05) rectangle (7.490, 0.45);
+\node[font=\scriptsize] at (6.33, 0.20) {4:2 CSA ($463\,\text{ps}$)};
+\draw[<->, color=cslat, line width=0.7pt] (7.54, 0.20) -- (9.96, 0.20)
+    node[midway, above=1pt, font=\scriptsize, text=cslat] {$502\,\text{ps}$ slack};
+
+\end{tikzpicture}
+\end{document}

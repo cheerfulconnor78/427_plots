@@ -1,0 +1,76 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+
+\definecolor{cblk}{HTML}{1F2328}
+\definecolor{cnavy}{HTML}{1B3B6F}
+\definecolor{cred}{HTML}{9E2A2B}
+\definecolor{cgrn}{HTML}{2D6A4F}
+\definecolor{camb}{HTML}{B5651D}
+\definecolor{cpurp}{HTML}{5A3D7A}
+\definecolor{cslat}{HTML}{4A5568}
+\definecolor{cteal}{HTML}{0E7490}
+\definecolor{cgrid}{HTML}{CBD5E1}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 7, vertical sep=4pt, x descriptions at=edge bottom},
+  width=12.4cm, height=2.55cm,
+  xmin=1.85, xmax=9.35,
+  ymin=-0.12, ymax=1.18,
+  ytick={0,0.5,1},
+  yticklabels={0.0,0.5,1.0},
+  xtick={2,3,4,5,6,7,8,9},
+  ylabel style={rotate=-90, anchor=east, font=\small},
+  tick label style={font=\footnotesize},
+  grid=major, grid style={dotted, cgrid},
+  every axis plot/.append style={line width=1.15pt, no markers},
+  legend style={at={(1.02,0.5)}, anchor=west, legend columns=1, font=\scriptsize, draw=none, fill=none, inner sep=1pt},
+]
+
+\nextgroupplot[ylabel={CLK}, title={Post-PEX 1.00\,GHz HSPICE Sample Trace (4-Cycle Signed MAC $\to$ \texttt{0x22970E9A})}, title style={font=\normalsize\bfseries, yshift=14pt}, clip=false]
+  \addplot[cblk, restrict x to domain=1.85:9.35] table[x=t,y=clk] {data/mac_trace_1ghz.dat};
+  \node[above, font=\scriptsize\bfseries, cnavy] at (axis cs:2.5,1.22) {MAC 1};
+  \node[above, font=\scriptsize\bfseries, cnavy] at (axis cs:3.5,1.22) {MAC 2};
+  \node[above, font=\scriptsize\bfseries, cnavy] at (axis cs:4.5,1.22) {MAC 3};
+  \node[above, font=\scriptsize\bfseries, cnavy] at (axis cs:5.5,1.22) {MAC 4};
+  \node[above, font=\scriptsize, cslat]          at (axis cs:6.5,1.22) {S2};
+  \node[above, font=\scriptsize, cslat]          at (axis cs:7.5,1.22) {S3};
+  \node[above, font=\scriptsize\bfseries, cgrn]  at (axis cs:8.5,1.22) {Out};
+  \pgfplotsinvokeforeach{2,3,4,5,6,7,8,9}{\draw[dashed, cgrid, line width=0.5pt] (axis cs:#1,-0.12) -- (axis cs:#1,1.18);}
+
+\nextgroupplot[ylabel={Control}]
+  \addplot[cnavy]        table[x=t,y=iv]   {data/mac_trace_1ghz.dat}; \addlegendentry{INPUT\_VALID}
+  \addplot[cteal,dashed] table[x=t,y=clr]  {data/mac_trace_1ghz.dat}; \addlegendentry{CLEAR\_ACC}
+  \addplot[cred, dotted, line width=1.35pt] table[x=t,y=last] {data/mac_trace_1ghz.dat}; \addlegendentry{LAST}
+  \pgfplotsinvokeforeach{2,3,4,5,6,7,8,9}{\draw[dashed, cgrid, line width=0.5pt] (axis cs:#1,-0.12) -- (axis cs:#1,1.18);}
+
+\nextgroupplot[ylabel={PCLK}]
+  \addplot[cpurp] table[x=t,y=pclk] {data/mac_trace_1ghz.dat}; \addlegendentry{Stage-1 Latch}
+  \pgfplotsinvokeforeach{2,3,4,5,6,7,8,9}{\draw[dashed, cgrid, line width=0.5pt] (axis cs:#1,-0.12) -- (axis cs:#1,1.18);}
+
+\nextgroupplot[ylabel={CLK\_S2}]
+  \addplot[camb] table[x=t,y=clks2] {data/mac_trace_1ghz.dat}; \addlegendentry{Stage-2 Reg}
+  \pgfplotsinvokeforeach{2,3,4,5,6,7,8,9}{\draw[dashed, cgrid, line width=0.5pt] (axis cs:#1,-0.12) -- (axis cs:#1,1.18);}
+
+\nextgroupplot[ylabel={CLK\_OUT}]
+  \addplot[cgrn] table[x=t,y=clkout] {data/mac_trace_1ghz.dat}; \addlegendentry{Output Reg}
+  \pgfplotsinvokeforeach{2,3,4,5,6,7,8,9}{\draw[dashed, cgrid, line width=0.5pt] (axis cs:#1,-0.12) -- (axis cs:#1,1.18);}
+
+\nextgroupplot[ylabel={OUT\_VALID}]
+  \addplot[cred] table[x=t,y=ov] {data/mac_trace_1ghz.dat};
+  \pgfplotsinvokeforeach{2,3,4,5,6,7,8,9}{\draw[dashed, cgrid, line width=0.5pt] (axis cs:#1,-0.12) -- (axis cs:#1,1.18);}
+
+\nextgroupplot[ylabel={RESULT}, xlabel={Time [ns]}]
+  \addplot[cnavy]        table[x=t,y=r_rise] {data/mac_trace_1ghz.dat}; \addlegendentry{RESULT[1]}
+  \addplot[cteal,dashed] table[x=t,y=r_fall] {data/mac_trace_1ghz.dat}; \addlegendentry{RESULT[28]}
+  \node[font=\scriptsize\bfseries, cgrn, fill=white, inner sep=1.5pt] at (axis cs:8.80,0.50) {\texttt{0x22970E9A}};
+  \pgfplotsinvokeforeach{2,3,4,5,6,7,8,9}{\draw[dashed, cgrid, line width=0.5pt] (axis cs:#1,-0.12) -- (axis cs:#1,1.18);}
+
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
